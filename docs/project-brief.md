@@ -29,7 +29,7 @@ Determine financial viability of an online shop selling illustrations as:
 - [Marketing](marketing/marketing.md)
 - [E-commerce](ecommerce/ecommerce.md)
 - [Business — registration & taxes](business/business.md)
-- [Website](website/website.md)
+- [Website](website/website.md), with its [development plan](website/development-plan.md)
 - [Legal & Compliance](legal/legal.md)
 
 ## Plan

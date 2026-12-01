@@ -9,6 +9,7 @@ Plan for a custom-built site to showcase and sell the illustrations (posters, me
 - **Custom-built site**, not a marketplace (Etsy) or hosted platform (Shopify/WooCommerce) — owner's call, 2026-12-01 (**not sourced** — decision, not a research finding). Supersedes the Etsy/Shopify/WooCommerce options previously considered in [ecommerce.md](../ecommerce/ecommerce.md).
 - **Fulfillment partner: Prodigi** (see [Sales Scope & Fulfillment Partner — Decision](../ecommerce/sales-scope-and-fulfillment.md#decision)). Prodigi has a print API, so a custom site needs to integrate against that API directly rather than a pre-built storefront connector.
 - **Hosting: Vercel** — owner's call, 2026-12-01 (**not sourced** — decision, not a research finding).
+- **Framework: Next.js, React, TypeScript, Tailwind CSS** — owner's call, 2026-12-01 (**not sourced** — decision, not a research finding), matching `cataplasma.net`, the Studio Cataplasma design-system project — its component library and tokens can be reused rather than re-implemented. (Briefly decided as SvelteKit earlier the same day; changed once the mismatch with cataplasma.net's stack was flagged.) See [development-plan.md](development-plan.md) for the detailed build sequencing.
 - **Datastore: Neon**, via the Vercel Marketplace integration — owner's call, 2026-12-01, picked as a free alternative after hitting the 2-project limit on Supabase's free tier. Confirmed compatible with Vercel's free Hobby plan. See findings below.
 
 ## Questions to answer
@@ -91,7 +92,7 @@ Reasoning below is sequencing/scoping judgment, not researched fact (**not sourc
 ## Build plan
 Reasoning (**not sourced — sequencing judgment**), based on the stack decided above (Vercel + Neon) and the [v1 scope](#launch-scope-v1). Payment processor (Stripe vs. Mollie) is being researched separately — steps below assume Stripe since it's the current lean, swap if that changes.
 
-1. **Scaffold.** Next.js app on Vercel (Hobby plan), repo-based catalog data (JSON/MDX) for the illustrations × variants.
+1. **Scaffold.** Next.js app on Vercel (Hobby plan), repo-based catalog data (JSON/MDX) for the illustrations × variants. See [development-plan.md](development-plan.md) for the detailed scaffold/design-system/test-infra passes ahead of this build plan.
 2. **Provision Neon.** Install via Vercel Marketplace (`vercel install neon`), free billing plan; create the `orders` table (Stripe session ID, Prodigi order ID, status, timestamps).
 3. **Prodigi sandbox integration.** Get a sandbox `X-API-Key`; wire the Quotes API into product pages for live pricing; confirm request/response shapes against the v5 reference directly (still unverified — v4 is what's confirmed so far).
 4. **Cart + checkout.** Client-side cart (localStorage) → Stripe Checkout session creation, restricted to Portugal + EU shipping addresses.
