@@ -7,7 +7,7 @@ Short follow-up to session 10's Home page hygiene audit in the [Studio Cataplasm
 
 ## Done this session
 - Removed the two red flag-box rectangles session 10 drew on the canvas over the Home frame's `itemSpacing: 27` / `paddingRight: 33`. Owner clarified both values are caused by viewport scaling, not missed token bindings — so there was nothing to reconcile against the spacing scale. Full detail: decision log "Root frame's two unbound spacing values explained as viewport-scaling artifacts, not token gaps."
-- Committed and pushed this session's and session 10's agent/docs changes (see below).
+- Committed and pushed this session's and session 10's docs/agent changes (see below).
 
 ## Not done / explicitly flagged
 - Tablet and Mobile views for the Home page are still not built — still the next task, per session 10's handover.
@@ -17,4 +17,4 @@ Short follow-up to session 10's Home page hygiene audit in the [Studio Cataplasm
 Build Tablet and Mobile views of the Home page in the Store Figma file, referencing the cleaned-up Desktop Home frame and cataplasma.net directly, applying the design-system hygiene checklist while building.
 
 ## Resume line
-"Read agent/handover.md and agent/tasks.md. Build the Tablet and Mobile views of the Home page in the Studio Cataplasma — Store Figma file, referencing the cleaned-up Desktop Home frame and cataplasma.net. Apply the design-system hygiene checklist (semantic naming, no stray fills, minimal nesting, tokens) while building, not after."
+"Read docs/agent/handover.md and docs/agent/tasks.md. Build the Tablet and Mobile views of the Home page in the Studio Cataplasma — Store Figma file, referencing the cleaned-up Desktop Home frame and cataplasma.net. Apply the design-system hygiene checklist (semantic naming, no stray fills, minimal nesting, tokens) while building, not after."

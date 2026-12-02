@@ -16,5 +16,5 @@ Start here: [project-brief.md](project-brief.md) (goal, open strategic questions
 See [conventions.md](conventions.md).
 
 ## Not here
-- Session/handover state and decision history: `../agent/` (not for casual reading).
-- Scratch research notes not yet promoted into a topic: `../notes/`.
+- Session/handover state and decision history: `agent/` (not for casual reading).
+- Scratch research notes not yet promoted into a topic: `notes/`.

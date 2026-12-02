@@ -10,6 +10,4 @@ Example of illustrations:
 All characteres are very stylized and the art is usually low-poly, but the lighting is naturalistc.
 The tone is always fun and light. There's never violence or guns.
 
-These illustrations are inspired a lot for my time in Japan. We lived there for 10 years and I miss the feeling of living in an incredibly interesting place where there's always something new and you barely speak the language. Everything is new and different.
-
-The feeling of walking around in Tokyo, heavily jetlaged. Getting some coffee and just walking around looking at stuff.
+These illustrations are inspired a lot by my time in Japan. We lived there for 10 years and I very much miss the feeling of being in this incredibly interesting place where there's always something wild going on and you barely speak the language. That feeling of stumbling about, heavily jetlaged, just looking at stuff, trying to find some coffee.

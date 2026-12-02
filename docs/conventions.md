@@ -4,11 +4,11 @@ How this project's docs and agent files are organized and written.
 
 ## Layout
 - `docs/` — human-facing reference pages, one topic per folder (`marketing/`, `ecommerce/`, `business/`, `legal/`, `website/`). Each page describes **how things are now**, not a dated narrative.
-- `agent/` — not for casual reading. Working memory for the assistant.
+- `docs/agent/` — not for casual reading. Working memory for the assistant.
   - `context.md` — owner profile + house rules + pointers. Overwritten, not appended to; kept short.
   - `decision-log.md` — one entry per real decision: what, why, what it replaced. Routine fixes aren't logged.
   - `tasks.md` — current, active work only. Finished/deferred items are removed, not left ticked.
-- `notes/` — ad hoc research notes not yet promoted into a `docs/` topic.
+- `docs/notes/` — ad hoc research notes not yet promoted into a `docs/` topic.
 - `site/` — the Next.js implementation (own git history, see its own `CLAUDE.md`/`AGENTS.md`).
 
 ## Writing rules
@@ -17,7 +17,7 @@ How this project's docs and agent files are organized and written.
 - A claim can be correctly cited and still be circular — check that a research angle can actually answer the question before writing it up (see `audience-description.md`'s keyword-matching problem for an example of what to avoid).
 - File naming: lowercase-hyphenated.
 - Links: plain relative Markdown links (not wiki-links), so they render on GitHub and for any agent.
-- Decisions get logged in `agent/decision-log.md`; the *current state* that resulted goes in the relevant `docs/` topic page, not inline history.
+- Decisions get logged in `docs/agent/decision-log.md`; the *current state* that resulted goes in the relevant `docs/` topic page, not inline history.
 
 ## Git
 - Never commit, stage, or push in this outer repo unless explicitly asked that turn — standing approval from an earlier commit doesn't carry over.

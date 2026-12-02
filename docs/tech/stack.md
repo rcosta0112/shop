@@ -1,6 +1,6 @@
 # Tech stack
 
-Status: decided for the website build; e-commerce integrations (Prodigi, payments) are in progress. See `agent/decision-log.md` for the history behind each choice below.
+Status: decided for the website build; e-commerce integrations (Prodigi, payments) are in progress. See `../agent/decision-log.md` for the history behind each choice below.
 
 | Layer | Choice | Why |
 |---|---|---|
