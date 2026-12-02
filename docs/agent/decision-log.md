@@ -4,6 +4,75 @@ Not for human reading — see `docs/` topic pages for current state. One entry p
 
 ---
 
+### 2026-12-02 — Real Figma illustrations added to the catalog; penguin video sizing bug fixed
+**Decision:** Fixed the About section's penguin bio video rendering far larger than intended
+(filled the whole content column instead of 256px): `cataplasma-ui-kit`'s `ProjectVideo` hardcodes
+`size-full` on its own wrapper `div`, and passing override size classes via its `className` prop
+loses the Tailwind cascade battle (source order in the generated CSS, not HTML class order, which
+can't be controlled from the call site) — so `size-64` never won. Fixed by wrapping `ProjectVideo`
+in a separate fixed `size-64 overflow-hidden rounded-sm` `div` instead of passing those classes
+into it directly, matching how cataplasma.net's own `ProjectMedia`'s `Slot` wrapper does it.
+Separately, pulled the real illustration images and titles out of the Store Figma file's two
+Collection `Grid` instances (`2007:1103`, `2026:1298` — 8 `ProductCard` instances total, confirmed
+to be the owner's actual Blender renders via embedded file metadata, not Figma mockup filler) into
+`site/content/media/products/`, and replaced the old 4-product lorem-ipsum placeholder catalog
+with all 8 real ones (4 per collection). `ProductCard` and the product detail page
+(`app/shop/[illustration]/page.tsx`) now render the real image via `next/image`/`object-cover`
+instead of a gray placeholder box. Each product's `aspectRatio` is estimated from its Figma card's
+box dimensions (card height minus the grid's `captionHeight` estimate), not measured from the
+downloaded image, since cards crop with `object-cover` same as Figma's own image fill.
+**Why:** Owner caught the video sizing bug by eye and asked for it fixed, and separately asked to
+bring over the Figma illustrations rather than keep running the grid on invented placeholder
+products.
+**Instead of:** Keeping the 4 invented lorem-ipsum products (`coastal-cliffs`, `lisbon-rooftops`,
+`harbor-cat`, `morning-espresso`) that had no Figma counterpart and no real images.
+**Status:** Done. Pricing/variants are still placeholder (A4/A3/A2 at €25/€35/€48 flat across all 8,
+copied from the pre-existing pattern) — no real SKUs/pricing exist yet. Titles and images are real
+(one title, "Let's densha!", is reused by two different illustrations across the two collections —
+carried over as-is from Figma, not resolved). `tests/layout.spec.ts`'s product-page smoke check
+updated to a new slug; `visual.spec.ts`/`a11y.spec.ts` snapshots not regenerated.
+
+### 2026-12-02 — Home page media grid implemented in code; penguin bio animation added to About
+**Decision:** Implemented the equal-area skyline-packing grid design (see the entry below) in
+`site/`: `lib/skylinePack.ts` (pure packing function, ported from `masonry-demo.html`) plus a
+`SkylineGrid` client component and a `CollectionGrid` wrapper (needed because `renderItem`/
+`getKey`/`getRatio` are functions, which can't be passed as props from the Home page server
+component into a client component — `CollectionGrid` takes only serializable `products` and
+builds those callbacks itself), replacing the placeholder `Grid cols={2}` in both Collection
+sections. Added an `aspectRatio` field to `Product` to drive it. Separately, copied the "penguin"
+bio video (`bio-480.mp4`/`bio.jpg`, two penguin characters at a desk) from cataplasma.net into
+`site/public/media/bio/` and `site/content/media/bio/`, with a `content/videos.ts`/`videos.json`
+manifest mirroring cataplasma.net's own, and swapped the About section's static avatar image for
+`cataplasma-ui-kit`'s existing `ProjectVideo` component (muted autoplay loop, pause/play control,
+respects reduced motion — already built for this exact use case, just unused in this repo so far).
+**Why:** Owner asked to finally land the grid work that had been blocked/deferred across prior
+sessions, and to carry over the penguin animation as part of filling out the About section.
+**Instead of:** Leaving the grid as the `Grid cols={2}` placeholder, or reinventing a video-loop
+component instead of reusing `cataplasma-ui-kit`'s existing `ProjectVideo`/`VideoSource` types.
+**Status:** Done (then refined further the same session — see the entry above for the video sizing
+fix and real illustrations). `docs/website/home-media-grid.md` and `tasks.md` updated to drop the
+now-resolved "blocked" status.
+
+### 2026-12-02 — Desktop sidebar rebuilt to match Store Figma Nav
+**Decision:** Rebuilt `site/components/SiteNav.tsx` (desktop fixed sidebar only — `SiteMobileNav`
+left untouched, no Figma mockup exists yet for its side-drawer menu) to structurally match the
+Store Figma file's "Desktop – 1440 · Home" Nav frame (`2006:1238`): Profile + a standalone "About
+me" link, then Collections and Legal link lists pinned to the top/bottom of the remaining height
+via `justify-between`. Both group headings are hidden in Figma, so these render as plain `<ul>`
+lists rather than `cataplasma-ui-kit`'s `NavGroup` (which always shows its title, and is an
+external git-dependency package not editable from this repo). Dropped the old "Shop" NavGroup
+(routes to Shop/About/Cart) entirely — Figma's sidebar has no "Shop" or Cart link, which an earlier
+session's decision log entry already confirmed intentional, not a gap. Exported `collectionOrder`
+from `content/products.ts` so the sidebar and Home page share one source for collection ordering.
+**Why:** Owner asked to update the sidebar to match Figma, overriding the prior session's
+intentional decision to keep it as real page routes instead of in-page anchors.
+**Instead of:** Keeping the "Shop" NavGroup with `mainLinks` (Shop/About/Cart routes), or editing
+`cataplasma-ui-kit`'s `NavGroup` to support a hidden-heading variant.
+**Status:** Done. Flagged, not resolved: desktop now has no cart entry point anywhere above
+1280px (mobile's `SiteMobileNav` still has one) — owner's call whether that's acceptable for v1.
+Collections/About links are plain route/anchor links (`/#the-baka-gaijin-years`, `/about`), not
+Figma's SCROLL_TO prototype reactions — ties into the existing open cross-page scroll-to question.
+
 ### 2026-12-02 — Home page rebuilt in code to match Figma Collections layout
 **Decision:** Implemented the Home page (`site/app/page.tsx`) to match the Store Figma file's
 current "Desktop – 1440 · Home" frame: two Collection sections (title, product grid, two-column

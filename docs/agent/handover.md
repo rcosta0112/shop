@@ -1,30 +1,67 @@
-# Handover — 2026-12-02 (session 14)
+# Handover — 2026-12-02 (session 15)
 
 Read this first in a new session. Decision history: [decision-log.md](decision-log.md). Active work: [tasks.md](tasks.md). Owner profile/house rules: [context.md](context.md).
 
 ## Where we are
-Code session in `site/`. Rebuilt the Home page (`app/page.tsx`) to match the Store Figma file's current Collections layout (two Collection sections + About section), replacing the old single-grid + type-filter page. Committed (`6a837df`).
+Code session in `site/`. Landed three things that had been pending across prior sessions: the
+Home page media grid (equal-area skyline packing), the penguin bio animation in the About section,
+and the desktop sidebar matching the Store Figma Nav — then fixed a sizing bug in the video and
+replaced the placeholder product catalog with the real illustrations from Figma.
 
 ## Done this session
-- Looked at the Figma Store file's "Desktop – 1440 · Home" frame via `get_design_context` and rebuilt the equivalent in code: two Collection sections (title, product grid, two-column description) + an About section (portrait photo, title, two-column description).
-- Added a `collection` field to the product content model (`content/products.ts`: `CollectionSlug`, `collectionLabels`, `getCollectionProducts()`), split the existing 4 placeholder products 2/2 between "The baka gaijin years" and "Eigodojo".
-- New `components/ProductCard.tsx` (image placeholder, title, "from €X") — no such component existed in code yet.
-- New `content/home.ts` with the per-collection and About copy, carried over verbatim from Figma (owner's own draft narrative text, not lorem ipsum).
-- Used a plain `Grid cols={2}` for the product grids rather than the equal-area skyline-packing design from the prior session's "Home page media grid" decision — explicit owner instruction, since that grid work is still being iterated in a separate session.
-- Dropped the type-filter nav and its filtering logic from Home, matching Figma's hidden "Filter nav".
-- Left `SiteNav`/`SiteMobileNav` untouched (still "Shop" as a routed NavGroup) and skipped the duplicated-description-copy question and cross-page nav follow-ups — both explicitly out of scope per owner this session.
-- Verified with `tsc --noEmit`, `eslint`, and Playwright screenshots at 1440px and 390px against the existing dev server (port 3000).
-- Full detail: decision log "Home page rebuilt in code to match Figma Collections layout."
+- **Grid.** `lib/skylinePack.ts` (ported from `masonry-demo.html`) + `components/SkylineGrid.tsx`
+  + `components/CollectionGrid.tsx` (client wrapper, needed since functions can't cross the
+  server→client prop boundary), replacing the placeholder `Grid cols={2}` in both Collection
+  sections. Each collection packs independently.
+- **Penguin video.** Copied cataplasma.net's bio video/poster into `site/public/media/bio/` and
+  `site/content/media/bio/` with a `videos.ts`/`videos.json` manifest, and used
+  `cataplasma-ui-kit`'s existing `ProjectVideo` in the About section. Initially rendered way too
+  big — `ProjectVideo` hardcodes `size-full` and passing override size classes via its own
+  `className` prop loses the Tailwind cascade (source order, not HTML order); fixed by wrapping it
+  in a separate fixed-size `div` instead, matching cataplasma.net's own `Slot` wrapper pattern.
+- **Sidebar.** Rebuilt `SiteNav.tsx` (desktop only) to match the Store Figma Nav frame exactly:
+  Profile + standalone "About me" link, then Collections/Legal link lists (headings hidden in
+  Figma, so plain `<ul>`s, not `NavGroup`) pinned top/bottom via `justify-between`. Dropped the old
+  "Shop" NavGroup and its Cart link entirely, matching Figma. `SiteMobileNav` untouched (no Figma
+  mockup for its menu yet).
+- **Real catalog.** Pulled the actual illustration images + titles from the Store Figma file's two
+  Collection `Grid`s (8 `ProductCard` instances — confirmed real Blender renders via embedded file
+  metadata, not mockup filler) into `content/media/products/`, replacing the 4 invented
+  lorem-ipsum products with all 8 real ones. `ProductCard` and the product detail page now render
+  real images via `next/image`/`object-cover`.
+- Full detail in decision log: "Real Figma illustrations added to the catalog; penguin video
+  sizing bug fixed", "Home page media grid implemented in code; penguin bio animation added to
+  About", "Desktop sidebar rebuilt to match Store Figma Nav".
+- Verified via `tsc --noEmit`, `eslint`, and manual Playwright screenshots (own script, not the
+  `tests/` suite — see below) at 1440px and 390px against a locally-run dev server.
 
 ## Not done / explicitly flagged
-- `/shop?type=...` now redirects into a page with no filter UI or logic — the query param does nothing. Dead functionality, not removed; owner's call.
-- Catalog is thin for the grid: only 2 products per collection (4 total, split 2/2).
-- Nav sidebar still says "Shop" with page routes, not "Collections" with scroll anchors — unchanged, consistent with `SiteNav.tsx`'s existing intentional multi-page-routes decision.
-- Mobile 3-column product-grid bug (`tasks.md`) looks incidentally fixed by the new flat 2-column grid, but that wasn't the target and it's only checked via a visual screenshot so far.
-- `docs/notes/pieces.md` (untracked) — still unexplained/unresolved from a prior session; left alone again.
+- Desktop now has **no cart entry point** anywhere above 1280px (sidebar has neither "Shop" nor
+  Cart; mobile's `SiteMobileNav` still does) — matches Figma exactly, but owner's call whether
+  that's acceptable for v1.
+- Sidebar/Collections links are plain route/anchor links, not Figma's SCROLL_TO prototype
+  reactions — ties into the long-standing open cross-page scroll-to question.
+- Catalog pricing/variants are still flat placeholder numbers (€25/€35/€48 A4/A3/A2 across all 8
+  products) — no real SKUs/pricing exist yet. One title, "Let's densha!", is duplicated across two
+  different illustrations (carried over as-is from Figma, not resolved).
+- `Product.aspectRatio` is estimated from each Figma card's box size, not measured from the real
+  downloaded image (images crop with `object-cover`, so this is a deliberate approximation, not a
+  bug) — see `docs/website/home-media-grid.md`'s open items.
+- `tests/visual.spec.ts` and `tests/a11y.spec.ts` snapshots are now stale against this session's UI
+  changes — not regenerated. `tests/layout.spec.ts` had its one hardcoded product slug updated.
+  Playwright's own webserver (port 3100 via `pnpm dev -- --port 3100`) failed to start in this
+  environment with an unrelated-looking arg-parsing error; verification this session used a
+  separate manual script against a dev server already running on port 3000 instead.
+- `docs/notes/pieces.md` (untracked) — still unexplained/unresolved from a prior session; left
+  alone again.
 
 ## Next task
-No single committed next step. Candidates: swap the placeholder 2-column grid for the skyline-packing layout once that work lands (`tasks.md`'s "Active — site/ (blocked)"); decide the `/shop?type=` dead-redirect question; or pick up the still-open Figma-page hygiene work (product detail/cart/about/legal) that was explicitly deferred this session.
+No single committed next step. Candidates: resolve the cart-entry-point gap on desktop; decide
+the `/shop?type=` dead-redirect question; write real pricing/variants once positioning lands; or
+regenerate the stale Playwright visual/a11y snapshots.
 
 ## Resume line
-"Read docs/agent/handover.md and docs/agent/tasks.md. Home page's Collections layout is now in code (site/app/page.tsx) with a plain 2-column grid as a placeholder — check whether the skyline-packing grid design (docs/website/home-media-grid.md) is ready to swap in, otherwise continue with the next open item in tasks.md."
+"Read docs/agent/handover.md and docs/agent/tasks.md. The Home grid, penguin About video, desktop
+sidebar, and real product catalog all landed this session (see decision log, 2026-12-02). Next:
+check tasks.md for the open items — cart-entry-point gap on desktop and the stale Playwright
+snapshots are good places to start if the owner doesn't have a preference."

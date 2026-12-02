@@ -7,10 +7,13 @@ Owner hasn't picked which of these to do next (as of 2026-12-02 handover):
 - [ ] Write real copy for `/about`, `/privacy`, `/terms`, `/shipping-returns`, `/legal-notice` — all now use the shared `TextPage` template (see decision log "Shared `TextPage` template for secondary pages") but every meta/body field is lorem ipsum placeholder, by owner's explicit instruction not to write copy.
 - [ ] Decide where the Portuguese legal-notice content goes now that `SiteFooter` (its only home) has been removed: RAL/ADR dispute-resolution disclosure, Livro de Reclamações Eletrónico line, copyright. See `../docs/legal/portugal-specific.md` and `../docs/legal/consumer-protection.md` for what's required; `/legal-notice` page is the likely new home but currently has none of this. See decision log entry "Remove the site footer entirely."
 - [ ] Switch internal nav links from plain `<a>` to `next/link` (currently full page reload on every sidebar click — inherited from `cataplasma-ui-kit`'s `NavLink`, built for cataplasma.net's anchor-only nav).
-- [ ] Verify the mobile product grid 3-column bug (390px width) — looks incidentally fixed by the new flat `Grid cols={2}` on Home (see decision log "Home page rebuilt in code to match Figma Collections layout"), but wasn't the target of that change and is only checked via a visual screenshot so far.
+- [ ] Desktop sidebar (`SiteNav.tsx`) now matches the Store Figma Nav exactly (Collections/Legal link lists, no "Shop" group, no Cart link — confirmed intentional in Figma per decision log) — but this leaves desktop with no cart entry point at all above 1280px (mobile's `SiteMobileNav` still has one via `mainLinks`). Owner's call whether that's acceptable for v1 or needs a cart icon added somewhere not yet in the Figma file.
+- [ ] Sidebar's "About me" link and Collections links now point at `/about` and `/#the-baka-gaijin-years`/`/#eigodojo` (plain anchors, not the Figma prototype's SCROLL_TO reactions) — ties into the existing open question above about cross-page scroll-to-Home-section behavior.
+- [ ] Verify the mobile product grid 3-column bug (390px width) — the Home grid is now the skyline-packing `SkylineGrid` (not a fixed-column grid), so this needs re-checking against the new layout rather than assumed fixed.
 - [ ] `/shop?type=...` redirect is now dead: Home's type-filter UI and filtering logic were removed to match Figma's hidden filter nav, so the query param has no effect. Decide whether to drop the redirect or reinstate filtering elsewhere.
-- [ ] Catalog only has 2 products per Collection (4 total, split 2/2) — thin for the 2-column grid. Add more placeholder products if a fuller grid is wanted before real artwork lands.
-- [ ] Extend Playwright visual/a11y coverage beyond `/` to the rest of the v1 sitemap pages — partially done this session: `tests/layout.spec.ts` now sweeps the sidebar/main-column layout (no overlap, no horizontal scroll) across `/`, `/shop`, `/shop/coastal-cliffs`, `/about`, `/cart` at 1024–1920px. `visual.spec.ts` and `a11y.spec.ts` still only cover `/`.
+- [ ] Catalog now has all 8 real Figma illustrations (4 per collection, see decision log) but pricing/variants are still placeholder (flat A4/A3/A2 €25/€35/€48 copied from the old lorem-ipsum pattern) — no real SKUs/pricing exist yet. One title ("Let's densha!") is duplicated across two different illustrations, carried over as-is from Figma.
+- [ ] `Product.aspectRatio` (`content/products.ts`) is estimated from each Figma card's box dimensions, not measured from the real downloaded images — see `../website/home-media-grid.md`'s open items.
+- [ ] Extend Playwright visual/a11y coverage beyond `/` to the rest of the v1 sitemap pages — partially done this session: `tests/layout.spec.ts` now sweeps the sidebar/main-column layout (no overlap, no horizontal scroll) across `/`, `/shop`, `/shop/broth-is-the-soul-of-ramen`, `/about`, `/cart` at 1024–1920px. `visual.spec.ts` and `a11y.spec.ts` still only cover `/`, and their snapshots are now stale against this session's UI changes (grid, sidebar, About video, real images) — not regenerated.
 
 ## Active — project-level (see `../docs/plan.md` for full sequencing)
 - [ ] Positioning/audience decision — blocks real pricing, ad tests, marketing doc.
@@ -18,13 +21,6 @@ Owner hasn't picked which of these to do next (as of 2026-12-02 handover):
 
 ## Active — project-level (continued)
 - [ ] Decide how to stop the stale port-3100 dev server from masking code changes in local Playwright runs (`reuseExistingServer: false`, or just manual discipline) — see decision log "Stale port-3100 dev server was serving pre-rebuild markup."
-
-## Active — site/ (blocked)
-- [ ] Implement the Home page media grid (equal-area skyline packing) in `site/` — design decided
-  and prototyped (`masonry-demo.html`, repo root; writeup in `../website/home-media-grid.md`). The
-  Collections layout now exists in code using a plain `Grid cols={2}` placeholder (see decision
-  log "Home page rebuilt in code to match Figma Collections layout"); swap in the skyline-packing
-  layout once that work is ready to land.
 
 ## Active — design (Figma)
 - [ ] Owner to confirm whether the Home page's per-collection "Description" copy (identical Japan/Pikachu paragraph duplicated across both Collection sections and the About section) is placeholder left over from duplicating the About block, or intentional reuse for now — see decision log "Collections added to Home page; sidebar scroll-to links and hygiene fixes."
