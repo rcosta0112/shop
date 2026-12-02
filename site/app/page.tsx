@@ -1,46 +1,64 @@
-import Link from "next/link";
+import Image from "next/image";
 import { Container, Grid, Section, Stack } from "cataplasma-ui-kit";
-import { productTypeLabels, products, type ProductType } from "@/content/products";
+import { ProductCard } from "@/components/ProductCard";
+import { about, collectionCopy } from "@/content/home";
+import { collectionLabels, getCollectionProducts, type CollectionSlug } from "@/content/products";
+import { profile } from "@/content/site";
 
-type HomePageProps = {
-  searchParams: Promise<{ type?: string }>;
-};
+const collectionOrder: CollectionSlug[] = ["the-baka-gaijin-years", "eigodojo"];
 
-export default async function Home({ searchParams }: HomePageProps) {
-  const { type } = await searchParams;
-  const activeType = type as ProductType | undefined;
-  const filtered = activeType ? products.filter((p) => p.type === activeType) : products;
-
+export default function Home() {
   return (
     <Section py="2xl">
       <Container>
         <Stack gap="xl">
-          <h1 className="text-heading-project">Shop</h1>
-          <nav aria-label="Filter by product type" className="flex flex-wrap gap-md text-label">
-            <Link href="/" className={!activeType ? "text-link" : undefined}>
-              All
-            </Link>
-            {(Object.entries(productTypeLabels) as [ProductType, string][]).map(([key, label]) => (
-              <Link
-                key={key}
-                href={`/?type=${key}`}
-                className={activeType === key ? "text-link" : undefined}
-              >
-                {label}
-              </Link>
-            ))}
-          </nav>
-          <Grid cols={3} gap="lg">
-            {filtered.map((product) => (
-              <Link key={product.slug} href={`/shop/${product.slug}`} className="flex flex-col gap-xs">
-                <div className="aspect-square bg-disabled/20" aria-hidden />
-                <p className="text-body-strong">{product.title}</p>
-                <p className="text-caption">
-                  from €{Math.min(...product.variants.map((v) => v.price))}
-                </p>
-              </Link>
-            ))}
-          </Grid>
+          {collectionOrder.map((slug) => {
+            const copy = collectionCopy[slug];
+            const collectionProducts = getCollectionProducts(slug);
+            return (
+              <section key={slug} id={slug} className="flex w-full flex-col gap-lg">
+                <h2 className="text-heading-project">{collectionLabels[slug]}</h2>
+                <Grid cols={2} gap="lg">
+                  {collectionProducts.map((product) => (
+                    <ProductCard key={product.slug} product={product} />
+                  ))}
+                </Grid>
+                <div className="grid w-full gap-x-2xl gap-y-md pb-lg sm:grid-cols-[1.4fr_2.5fr]">
+                  <p className="text-body">{copy.note}</p>
+                  <div className="flex max-w-[59ch] flex-col gap-paragraph">
+                    {copy.body.map((paragraph, i) => (
+                      <p key={i} className="text-body">
+                        {paragraph}
+                      </p>
+                    ))}
+                  </div>
+                </div>
+              </section>
+            );
+          })}
+
+          <section id="about" className="flex w-full flex-col gap-lg">
+            <div className="flex w-full items-center justify-center">
+              <Image
+                src={profile.avatar}
+                alt=""
+                width={256}
+                height={256}
+                className="size-64 rounded-sm object-cover"
+              />
+            </div>
+            <h2 className="text-heading-project">{about.title}</h2>
+            <div className="grid w-full gap-x-2xl gap-y-md pb-lg sm:grid-cols-[1.4fr_2.5fr]">
+              <p className="text-body">{about.note}</p>
+              <div className="flex max-w-[59ch] flex-col gap-paragraph">
+                {about.body.map((paragraph, i) => (
+                  <p key={i} className="text-body">
+                    {paragraph}
+                  </p>
+                ))}
+              </div>
+            </div>
+          </section>
         </Stack>
       </Container>
     </Section>

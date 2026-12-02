@@ -1,5 +1,14 @@
 export type ProductType = "poster" | "t-shirt" | "mug";
 
+// Figma: Home groups products into named "Collection" sections (Store file, "Desktop – 1440 ·
+// Home"), replacing the old single-grid + type-filter layout. Slugs double as in-page anchors.
+export type CollectionSlug = "the-baka-gaijin-years" | "eigodojo";
+
+export const collectionLabels: Record<CollectionSlug, string> = {
+  "the-baka-gaijin-years": "The baka gaijin years",
+  eigodojo: "Eigodojo",
+};
+
 export type ProductVariant = {
   id: string;
   label: string;
@@ -11,6 +20,7 @@ export type Product = {
   title: string;
   blurb: string;
   type: ProductType;
+  collection: CollectionSlug;
   variants: ProductVariant[];
 };
 
@@ -25,6 +35,7 @@ export const products: Product[] = [
     title: "Lorem Ipsum",
     blurb: "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
     type: "poster",
+    collection: "the-baka-gaijin-years",
     variants: [
       { id: "coastal-cliffs-a4", label: "A4", price: 25 },
       { id: "coastal-cliffs-a3", label: "A3", price: 35 },
@@ -36,6 +47,7 @@ export const products: Product[] = [
     title: "Dolor Sit Amet",
     blurb: "Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
     type: "poster",
+    collection: "the-baka-gaijin-years",
     variants: [
       { id: "lisbon-rooftops-a4", label: "A4", price: 25 },
       { id: "lisbon-rooftops-a3", label: "A3", price: 35 },
@@ -47,6 +59,7 @@ export const products: Product[] = [
     title: "Consectetur Adipiscing",
     blurb: "Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris.",
     type: "t-shirt",
+    collection: "eigodojo",
     variants: [
       { id: "harbor-cat-s", label: "S", price: 22 },
       { id: "harbor-cat-m", label: "M", price: 22 },
@@ -59,12 +72,17 @@ export const products: Product[] = [
     title: "Elit Sed Do",
     blurb: "Duis aute irure dolor in reprehenderit in voluptate velit esse cillum.",
     type: "mug",
+    collection: "eigodojo",
     variants: [{ id: "morning-espresso-mug", label: "Standard mug", price: 16 }],
   },
 ];
 
 export function getProduct(slug: string): Product | undefined {
   return products.find((p) => p.slug === slug);
+}
+
+export function getCollectionProducts(collection: CollectionSlug): Product[] {
+  return products.filter((p) => p.collection === collection);
 }
 
 export const productTypeLabels: Record<ProductType, string> = {
