@@ -12,6 +12,11 @@ e-commerce build itself (that's in [website.md](website.md)).
 - **Form primitives:** Headless UI, styled from the design-system tokens.
 - Fully responsive, all breakpoints.
 
+## Home page media grid
+
+Layout approach for the Home page's illustration grid (equal-area skyline packing) is decided —
+see [home-media-grid.md](home-media-grid.md). Not yet implemented.
+
 ## Design system
 
 Source: `C:\Users\31658\Work\cataplasma.net` (`doc/design-system.md`, `styles/tokens.css`,

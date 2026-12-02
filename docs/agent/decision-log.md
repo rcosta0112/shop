@@ -4,6 +4,26 @@ Not for human reading — see `docs/` topic pages for current state. One entry p
 
 ---
 
+### 2026-12-02 — Home page media grid: equal-area skyline packing
+**Decision:** Settled on a layout approach for the Home page's illustration grid: each image's
+width/height is derived from its own aspect ratio against a shared target area
+(`width = sqrt(targetArea × ratio)`, `height = width / ratio`), placed via a skyline algorithm
+(lowest-open-slot, not fixed rows/columns) with a shelf-snapping refinement to close avoidable
+gaps, responsive target area (% of viewport, re-packed on resize), and a consistent gap margin
+between boxes. Full writeup and rejected alternatives in
+[home-media-grid.md](../website/home-media-grid.md). Prototyped in `masonry-demo.html` at the
+repo root.
+**Why:** Owner needs illustrations at wildly different native aspect ratios to render at
+similar visual area, stay large (2–3 per row), keep their proportions (minimal cropping only),
+and look organic rather than locked to rigid rows/columns — ruled out fixed-column masonry,
+justified rows, and bucketed-span CSS Grid in that order while iterating on the prototype (see
+the doc for why each was rejected).
+**Instead of:** Any of the rejected approaches above, or a static/bucketed sizing scheme that
+would snap images into pre-defined size tiers rather than deriving size continuously from each
+image's actual ratio.
+**Status:** Design decided and working in the prototype. Not yet implemented in `site/` —
+holding until the other in-progress session's Home page Figma update lands (see `tasks.md`).
+
 ### 2026-12-02 — Collections added to Home page; sidebar scroll-to links, hygiene fixes, and Tablet/Mobile Home rebuilt
 **Decision:** In the [Store Figma file](https://www.figma.com/design/b6QNMDyMBQeYT4ymCfE0ly/Studio-Cataplasma---Store): the owner had already restructured Desktop Home's single product grid into two named "Collection" sections ("The baka gaijin years", "Eigodojo", each with its own title/grid/description) plus the existing About/artist-statement block. On top of that: (1) renamed each collection's product-grid frame from "Media" back to "Grid" (the "Media" name collided with the design system's singular Media/Image-Video component family); (2) rebuilt the sidebar's first "Legal" NavGroup instance, which the owner's in-progress edit had left broken — a stray raw "Collections" text standing in for the component's real Heading property, three misplaced duplicate Legal/Terms/Shipping links, and an unrelated stray "Big Moon Tiny Moon" text — into a clean "Collections" NavGroup (real Heading property set) with two proper NavLink instances labeled from each collection's own title; (3) set the Home frame to `VERTICAL` overflow scrolling and wired `ON_CLICK` → `SCROLL_TO` prototype reactions on the "About" nav link and the two new Collections links, targeting the About/Collection section frames directly, matching cataplasma.net's in-page anchor-link behavior. Then rebuilt the stale Tablet (768) and Mobile (375) Home frames — which still showed the old pre-collections "Shop" placeholder content (gray boxes, "Lorem Ipsum", visible filter nav) — to mirror current Desktop: both collections' real product images/titles/prices (reusing the existing "ProductCard (local) / Tablet" and "/ Mobile" components via new instances), the hidden filter nav, and the About section, each adapted to a single stacked column instead of Desktop's two-column description split. While doing this, found and fixed an unrelated bug: the loose "ProductCard (local) / Tablet" and "/ Mobile" main components sat at fixed canvas positions that fell inside the Tablet/Mobile frames once those frames grew taller, causing a visible gray-placeholder overlap; moved both onto the Store file's "Components" page (alongside the existing "ProductCard (local) / Desktop" one) and gave that page a Library-style treatment — gray background, Eyebrow/Title/Description header, labeled Desktop/Tablet/Mobile specimens — matching the Library file's own Components-page format.
 **Why:** Owner asked for the collections' sidebar links to behave like cataplasma.net's anchor nav (click → scroll to section, not a page navigation), for the About link to match, and for a hygiene pass (odd names, component reuse, variable bindings) on Home before moving to Tablet/Mobile.

@@ -17,6 +17,12 @@ Owner hasn't picked which of these to do next (as of 2026-12-02 handover):
 ## Active — project-level (continued)
 - [ ] Decide how to stop the stale port-3100 dev server from masking code changes in local Playwright runs (`reuseExistingServer: false`, or just manual discipline) — see decision log "Stale port-3100 dev server was serving pre-rebuild markup."
 
+## Active — site/ (blocked)
+- [ ] Implement the Home page media grid (equal-area skyline packing) in `site/` — design decided
+  and prototyped (`masonry-demo.html`, repo root; writeup in `../website/home-media-grid.md`).
+  Blocked until the other in-progress session's Home page Figma update finishes, to avoid
+  conflicting with that work.
+
 ## Active — design (Figma)
 - [ ] Owner to confirm whether the Home page's per-collection "Description" copy (identical Japan/Pikachu paragraph duplicated across both Collection sections and the About section) is placeholder left over from duplicating the About block, or intentional reuse for now — see decision log "Collections added to Home page; sidebar scroll-to links and hygiene fixes."
 - [ ] Run the same Figma-hygiene audit (naming/fills/nesting/tokens) on every subsequent page as it's built — not started: product detail (`/shop/[slug]`), cart, about, and the four legal pages.

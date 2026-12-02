@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Grid demo — equal-area skyline packing, continuous aspect ratios</title>
+<style>
+  :root { --gap: 16px; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 32px;
+    background: #f7f6f3;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    color: #222;
+  }
+  h1 { font-size: 20px; margin: 0 0 4px; }
+  p.sub { margin: 0 0 24px; color: #666; font-size: 14px; max-width: 800px; margin-left: auto; margin-right: auto; }
+  .controls {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+    margin-bottom: 24px;
+    font-size: 14px;
+    max-width: 800px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .controls input[type="range"] { width: 160px; }
+  .controls button {
+    border: 1px solid #ccc;
+    background: #fff;
+    padding: 6px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
+  }
+  .controls button:hover { background: #f0f0f0; }
+  .wrap {
+    max-width: 52vw;
+    margin: 0 auto;
+  }
+  .grid {
+    position: relative;
+    width: 100%;
+  }
+  .box {
+    position: absolute;
+    border-radius: 8px;
+    display: flex;
+    align-items: flex-end;
+    padding: 8px 10px;
+    color: rgba(0,0,0,0.55);
+    font-size: 11px;
+    font-variant-numeric: tabular-nums;
+  }
+</style>
+</head>
+<body>
+
+<h1>Equal-area skyline packing</h1>
+<p class="sub">Every box targets the same visual area regardless of aspect ratio: <code>width = &radic;(area &times; ratio)</code>, <code>height = width / ratio</code>. Placement uses a skyline algorithm — each box drops into the lowest open slot wide enough for it, so the grid is uneven both horizontally and vertically, with gaps where nothing fits cleanly.</p>
+
+<div class="controls">
+  <label>Target area: <input type="range" id="area" min="2" max="10" step="0.5" value="5"></label>
+  <span id="areaVal"></span>
+  <button id="randomize">Randomize</button>
+</div>
+
+<div class="wrap">
+  <div class="grid" id="grid"></div>
+</div>
+
+<script>
+  // Continuous aspect ratios (width / height) — tall portrait through wide landscape
+  let ratios = [
+    0.75, 1.78, 0.56, 1.33, 1.0, 1.91, 0.67, 1.45,
+    0.82, 1.2, 0.5, 2.1, 0.9, 1.6, 0.7, 1.05,
+    1.35, 0.6, 1.9, 0.85, 1.15, 0.78, 1.5, 1.0
+  ];
+
+  function shuffle(arr) {
+    for (let i = arr.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [arr[i], arr[j]] = [arr[j], arr[i]];
+    }
+    return arr;
+  }
+  const palette = ["#e8c4b8","#b8d4c8","#c8b8d4","#d4cab8","#b8c4d4","#d4b8c0","#c0d4b8","#cbb8d4"];
+
+  const GAP = 16;
+  const UNIT = 4; // px resolution for the skyline scan — finer = more precise placement, slower
+
+  function render(areaPct) {
+    const grid = document.getElementById('grid');
+    grid.innerHTML = '';
+    const containerWidth = grid.getBoundingClientRect().width;
+    const totalUnits = Math.floor(containerWidth / UNIT);
+    const heights = new Array(totalUnits).fill(0);
+
+    // Target area as a percentage of viewport area, so boxes scale with the
+    // screen instead of staying fixed-px when the window is resized.
+    const targetArea = (areaPct / 100) * window.innerWidth * window.innerHeight;
+    // No box may exceed the container itself, regardless of target area —
+    // this is what was causing overflow at narrower viewports / wide ratios.
+    const maxBoxWidth = containerWidth - GAP;
+
+    // Group the skyline into shelves (contiguous runs at the same height).
+    // A shelf narrower than a box's ideal width but still close to it is a
+    // candidate for "shrink to fit" — much better than forcing the box to
+    // span into a taller neighboring shelf just because it's wide enough to.
+    function getShelves() {
+      const shelves = [];
+      let start = 0;
+      for (let u = 1; u <= totalUnits; u++) {
+        if (u === totalUnits || heights[u] !== heights[start]) {
+          shelves.push({ start, end: u, height: heights[start] });
+          start = u;
+        }
+      }
+      return shelves;
+    }
+
+    const SNAP_MIN_RATIO = 0.7; // don't shrink a box below 70% of its ideal width to snap
+
+    function placeBox(idealWidthPx, ratio) {
+      const shelves = getShelves();
+      let snapped = null;
+      for (const shelf of shelves) {
+        const shelfFootprintPx = (shelf.end - shelf.start) * UNIT;
+        const renderWidthPx = shelfFootprintPx - GAP; // leave room for this box's own margin
+        if (renderWidthPx <= 0) continue;
+        if (shelfFootprintPx >= idealWidthPx + GAP) continue; // shelf fits the full box anyway, let the normal scan handle it
+        if (renderWidthPx < idealWidthPx * SNAP_MIN_RATIO) continue; // too narrow, would distort too much
+        if (!snapped || shelf.height < snapped.shelf.height) {
+          snapped = { shelf, widthPx: renderWidthPx };
+        }
+      }
+
+      const footprintH = (w) => (w / ratio) + GAP;
+
+      // Compare the best snap candidate against the normal full-width scan,
+      // and take whichever lands lower (shorter resulting stack).
+      const widthUnitsFull = Math.min(totalUnits, Math.max(1, Math.round((idealWidthPx + GAP) / UNIT)));
+      let bestX = 0, bestY = Infinity;
+      for (let x = 0; x <= totalUnits - widthUnitsFull; x++) {
+        let maxH = 0;
+        for (let u = x; u < x + widthUnitsFull; u++) {
+          if (heights[u] > maxH) maxH = heights[u];
+        }
+        if (maxH < bestY) { bestY = maxH; bestX = x; }
+      }
+
+      let chosenWidthPx = idealWidthPx, chosenX = bestX, chosenY = bestY, widthUnits = widthUnitsFull;
+      if (snapped && snapped.shelf.height < bestY) {
+        chosenWidthPx = snapped.widthPx;
+        chosenX = snapped.shelf.start;
+        chosenY = snapped.shelf.height;
+        widthUnits = snapped.shelf.end - snapped.shelf.start;
+      }
+
+      const heightPx = chosenWidthPx / ratio;
+      for (let u = chosenX; u < chosenX + widthUnits; u++) {
+        heights[u] = chosenY + heightPx + GAP;
+      }
+      return { x: chosenX * UNIT + GAP / 2, y: chosenY + GAP / 2, width: chosenWidthPx, height: heightPx };
+    }
+
+    let maxBottom = 0;
+    ratios.forEach((ratio, i) => {
+      const idealWidth = Math.min(Math.sqrt(targetArea * ratio), maxBoxWidth);
+      const { x, y, width, height } = placeBox(idealWidth, ratio);
+
+      const box = document.createElement('div');
+      box.className = 'box';
+      box.style.left = x + 'px';
+      box.style.top = y + 'px';
+      box.style.width = width + 'px';
+      box.style.height = height + 'px';
+      box.style.background = palette[i % palette.length];
+      box.textContent = ratio.toFixed(2) + ':1';
+      grid.appendChild(box);
+
+      maxBottom = Math.max(maxBottom, y + height);
+    });
+
+    grid.style.height = (maxBottom + GAP) + 'px';
+  }
+
+  const slider = document.getElementById('area');
+  const areaVal = document.getElementById('areaVal');
+  function update() {
+    areaVal.textContent = slider.value + '% of viewport area';
+    render(parseFloat(slider.value));
+  }
+  slider.addEventListener('input', update);
+  document.getElementById('randomize').addEventListener('click', () => {
+    shuffle(ratios);
+    update();
+  });
+
+  let resizeTimer = null;
+  window.addEventListener('resize', () => {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(update, 120);
+  });
+
+  update();
+</script>
+
+</body>
+</html>
