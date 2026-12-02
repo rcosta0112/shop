@@ -4,6 +4,7 @@ Not for human reading. Current, active work only — finished/deferred items are
 
 ## Active — site/ (Part B)
 Owner hasn't picked which of these to do next (as of 2026-12-02 handover):
+- [ ] Write real copy for `/about`, `/privacy`, `/terms`, `/shipping-returns`, `/legal-notice` — all now use the shared `TextPage` template (see decision log "Shared `TextPage` template for secondary pages") but every meta/body field is lorem ipsum placeholder, by owner's explicit instruction not to write copy.
 - [ ] Decide where the Portuguese legal-notice content goes now that `SiteFooter` (its only home) has been removed: RAL/ADR dispute-resolution disclosure, Livro de Reclamações Eletrónico line, copyright. See `../docs/legal/portugal-specific.md` and `../docs/legal/consumer-protection.md` for what's required; `/legal-notice` page is the likely new home but currently has none of this. See decision log entry "Remove the site footer entirely."
 - [ ] Switch internal nav links from plain `<a>` to `next/link` (currently full page reload on every sidebar click — inherited from `cataplasma-ui-kit`'s `NavLink`, built for cataplasma.net's anchor-only nav).
 - [ ] Fix mobile product grid (still 3 columns at 390px width; pre-existing, unrelated to the nav rebuild).
@@ -13,6 +14,14 @@ Owner hasn't picked which of these to do next (as of 2026-12-02 handover):
 - [ ] Positioning/audience decision — blocks real pricing, ad tests, marketing doc.
 - [ ] Branding decision (Studio Cataplasma vs. separate name) — tracked in `../docs/project-brief.md#open-strategic-questions`.
 
+## Active — project-level (continued)
+- [ ] Decide how to stop the stale port-3100 dev server from masking code changes in local Playwright runs (`reuseExistingServer: false`, or just manual discipline) — see decision log "Stale port-3100 dev server was serving pre-rebuild markup."
+
+## Active — design (Figma)
+- [ ] Rebuild Tablet/Mobile Home views in [Studio Cataplasma — Store](https://www.figma.com/design/b6QNMDyMBQeYT4ymCfE0ly/Studio-Cataplasma---Store): Desktop Home is done and hygiene-audited (semantic naming, no stray fills, minimal nesting, tokens); Tablet/Mobile predate the owner's content update and this cleanup pass, so rebuild them from the current Desktop Home + cataplasma.net, applying the same hygiene checklist while building. See decision log "Store positioned as illustration portfolio; Home page Figma-hygiene audit and fixes."
+- [ ] Run the same Figma-hygiene audit (naming/fills/nesting/tokens) on every subsequent page as it's built — not started: product detail (`/shop/[slug]`), cart, about, and the four legal pages.
+- [ ] Mobile/Tablet "Menu open" (side-drawer nav) mockup for the store — deliberately deferred when the old portfolio one was deleted in an earlier session.
+
 ## Watching, not actively worked
 - `a11y.spec.ts` fails on `/`: nav links (`text-link`, coral `#c9404f`) on the dark header background (`#181b20`) measure 3.55:1 contrast, short of WCAG AA's 4.5:1 minimum. Found this session while investigating an unrelated layout report; not fixed, owner's call. (Supersedes the previous footer-text contrast note below — that element no longer exists, see decision log.)
-- Stale dev server on port 3100 may be serving pre-edit markup — check `netstat -ano | grep ':3100'` if `pnpm dev`/`pnpm test` behave oddly.
+- `layout.spec.ts` checks for sidebar/main overlap and horizontal scroll, but not for a missing/zero padding gap between them — the bug fixed this session (`<main>` had no horizontal padding at all) wouldn't have been caught by it. Not extended yet; owner's call whether it's worth a dedicated assertion.
