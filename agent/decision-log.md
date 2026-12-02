@@ -5,10 +5,10 @@ Not for human reading — see `docs/` topic pages for current state. One entry p
 ---
 
 ### 2026-12-02 — Prettier + pre-commit hook + `/handover` skill added to close the remaining scaffolding gaps
-**Decision:** Add Prettier (`pnpm format`/`format:check`) and a Husky pre-commit hook (plain shell script running `prettier --check` on staged files, refuse-only, no auto-rewrite — lint-staged was tried first but needs Git ≥2.32, this machine has 2.31) to `site/`; add a project-level `/handover` skill (`.claude/skills/handover/`) implementing the scaffolding doc's session-end checklist.
+**Decision:** Add Prettier (`pnpm format`/`format:check`) and a Husky pre-commit hook (plain shell script running `prettier --check` on staged files, refuse-only, no auto-rewrite — lint-staged was tried first but needs Git ≥2.32, this machine has 2.31) to `site/`; add a project-level `/handover` skill (`.claude/skills/handover/`, named to match the other projects' convention — tried as `/wrap-up` first, renamed on request) implementing the scaffolding doc's session-end checklist.
 **Why:** Owner asked to apply `project-scaffolding.md` in full; last session's handover had explicitly deferred these three items (Vitest and CI were deferred too, but those are reasoned deviations/open decisions already documented in `docs/tech/stack.md`, not gaps to silently close).
 **Instead of:** Leaving them as open items in `docs/tech/stack.md`'s testing section.
-**Status:** Done. Not done: a repo-wide `pnpm format --write` — it would reformat 19 pre-existing files in one unreviewed diff, which is a scope expansion beyond "add the tooling," so it's flagged in `docs/tech/stack.md` rather than run.
+**Status:** Done, committed on owner's request — `site/` at `6a18c95`, outer repo at `897e081`. Not done: a repo-wide `pnpm format --write` — it would reformat 19 pre-existing files in one unreviewed diff, which is a scope expansion beyond "add the tooling," so it's flagged in `docs/tech/stack.md` rather than run.
 
 ### 2026-12-02 — Adapt cataplasma-ui-kit's `Nav`/`MobileNav` for the shop's real routes
 **Decision:** Replace the shop's standalone `SiteHeader`/`SiteFooter` with cataplasma.net's fixed-sidebar `Nav`/`MobileNav` (ported into `cataplasma-ui-kit` by Part A but never adopted by Part B), adapted from anchor-scroll links to real routes ("Shop" and "Legal" groups), keeping the Profile avatar/name slot.
