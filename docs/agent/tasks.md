@@ -7,7 +7,9 @@ Owner hasn't picked which of these to do next (as of 2026-12-02 handover):
 - [ ] Write real copy for `/about`, `/privacy`, `/terms`, `/shipping-returns`, `/legal-notice` — all now use the shared `TextPage` template (see decision log "Shared `TextPage` template for secondary pages") but every meta/body field is lorem ipsum placeholder, by owner's explicit instruction not to write copy.
 - [ ] Decide where the Portuguese legal-notice content goes now that `SiteFooter` (its only home) has been removed: RAL/ADR dispute-resolution disclosure, Livro de Reclamações Eletrónico line, copyright. See `../docs/legal/portugal-specific.md` and `../docs/legal/consumer-protection.md` for what's required; `/legal-notice` page is the likely new home but currently has none of this. See decision log entry "Remove the site footer entirely."
 - [ ] Switch internal nav links from plain `<a>` to `next/link` (currently full page reload on every sidebar click — inherited from `cataplasma-ui-kit`'s `NavLink`, built for cataplasma.net's anchor-only nav).
-- [ ] Fix mobile product grid (still 3 columns at 390px width; pre-existing, unrelated to the nav rebuild).
+- [ ] Verify the mobile product grid 3-column bug (390px width) — looks incidentally fixed by the new flat `Grid cols={2}` on Home (see decision log "Home page rebuilt in code to match Figma Collections layout"), but wasn't the target of that change and is only checked via a visual screenshot so far.
+- [ ] `/shop?type=...` redirect is now dead: Home's type-filter UI and filtering logic were removed to match Figma's hidden filter nav, so the query param has no effect. Decide whether to drop the redirect or reinstate filtering elsewhere.
+- [ ] Catalog only has 2 products per Collection (4 total, split 2/2) — thin for the 2-column grid. Add more placeholder products if a fuller grid is wanted before real artwork lands.
 - [ ] Extend Playwright visual/a11y coverage beyond `/` to the rest of the v1 sitemap pages — partially done this session: `tests/layout.spec.ts` now sweeps the sidebar/main-column layout (no overlap, no horizontal scroll) across `/`, `/shop`, `/shop/coastal-cliffs`, `/about`, `/cart` at 1024–1920px. `visual.spec.ts` and `a11y.spec.ts` still only cover `/`.
 
 ## Active — project-level (see `../docs/plan.md` for full sequencing)
@@ -19,9 +21,10 @@ Owner hasn't picked which of these to do next (as of 2026-12-02 handover):
 
 ## Active — site/ (blocked)
 - [ ] Implement the Home page media grid (equal-area skyline packing) in `site/` — design decided
-  and prototyped (`masonry-demo.html`, repo root; writeup in `../website/home-media-grid.md`).
-  Blocked until the other in-progress session's Home page Figma update finishes, to avoid
-  conflicting with that work.
+  and prototyped (`masonry-demo.html`, repo root; writeup in `../website/home-media-grid.md`). The
+  Collections layout now exists in code using a plain `Grid cols={2}` placeholder (see decision
+  log "Home page rebuilt in code to match Figma Collections layout"); swap in the skyline-packing
+  layout once that work is ready to land.
 
 ## Active — design (Figma)
 - [ ] Owner to confirm whether the Home page's per-collection "Description" copy (identical Japan/Pikachu paragraph duplicated across both Collection sections and the About section) is placeholder left over from duplicating the About block, or intentional reuse for now — see decision log "Collections added to Home page; sidebar scroll-to links and hygiene fixes."

@@ -4,6 +4,33 @@ Not for human reading — see `docs/` topic pages for current state. One entry p
 
 ---
 
+### 2026-12-02 — Home page rebuilt in code to match Figma Collections layout
+**Decision:** Implemented the Home page (`site/app/page.tsx`) to match the Store Figma file's
+current "Desktop – 1440 · Home" frame: two Collection sections (title, product grid, two-column
+description) plus an About section, replacing the old single-grid + type-filter layout. Added a
+`collection` field to the product content model (`site/content/products.ts`: `CollectionSlug`,
+`collectionLabels`, `getCollectionProducts()`), a local `ProductCard` component
+(`site/components/ProductCard.tsx`), and `site/content/home.ts` holding the per-collection and
+About copy, carried over verbatim from Figma (owner's own draft narrative text). The product grid
+uses a plain `Grid cols={2}` rather than the equal-area skyline-packing design from the entry
+below, by explicit owner instruction, since that grid work is still in progress in a separate
+session.
+**Why:** Owner asked to rebuild the Home page from Figma now, explicitly deferring the final grid
+visual treatment and skipping (for this task) the duplicated-description-copy question and the
+nav-architecture/cross-page scroll-to follow-ups flagged in the prior Figma session.
+**Instead of:** Waiting for the skyline-packing grid work to land first, as the previous
+`tasks.md` entry assumed — owner chose to decouple the Collections content/layout work in code
+from the final grid's visual treatment.
+**Status:** Done, committed (`6a837df`). Flagged, not resolved: `/shop?type=` now redirects into a
+page with no filter UI or filtering logic (Home matches Figma's hidden filter nav), so the
+query param does nothing — dead functionality, not removed. Catalog only has 2 products per
+collection (existing 4 placeholder products split 2/2), so the grid is thin. `SiteNav`/
+`SiteMobileNav` were left untouched (still "Shop" as a routed NavGroup, not "Collections" with
+scroll anchors) — intentional per `SiteNav.tsx`'s existing multi-page-routes decision, not
+addressed this session. The mobile 3-column grid bug (`tasks.md`) looks incidentally fixed by the
+new flat 2-column grid (no responsive override) but wasn't the target and is unverified beyond a
+visual screenshot check at 390px.
+
 ### 2026-12-02 — Home page media grid: equal-area skyline packing
 **Decision:** Settled on a layout approach for the Home page's illustration grid: each image's
 width/height is derived from its own aspect ratio against a shared target area

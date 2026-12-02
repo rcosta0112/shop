@@ -105,8 +105,8 @@ Reasoning (**not sourced — sequencing judgment**), based on the stack decided 
 Reasoning (**not sourced — scoping judgment**), derived directly from the [v1 launch scope](#launch-scope-v1) above — no accounts, no admin UI, no blog/content pages beyond what's needed to sell and satisfy legal requirements.
 
 ```
-/                     Home — featured illustrations, links into catalog
-/shop                 Catalog — all illustrations, filterable by product type (poster/t-shirt/mug)
+/                     Home — illustrations grouped into Collection sections (per Figma), each with its own description + an About section; no type filter currently
+/shop                 Redirects to `/` (legacy `?type=` filter param currently has no effect — filter UI removed from Home, see decision log)
 /shop/[illustration]  Product page — image, variant picker (size/color), live Prodigi price, add to cart
 /cart                 Cart — client-side (localStorage), quantities, proceed to checkout
 /checkout/success     Post-Stripe-redirect confirmation page (order number, what happens next)

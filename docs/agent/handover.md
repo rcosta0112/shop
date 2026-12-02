@@ -1,26 +1,30 @@
-# Handover — 2026-12-02 (session 13)
+# Handover — 2026-12-02 (session 14)
 
 Read this first in a new session. Decision history: [decision-log.md](decision-log.md). Active work: [tasks.md](tasks.md). Owner profile/house rules: [context.md](context.md).
 
 ## Where we are
-Figma-only session in the [Studio Cataplasma — Store](https://www.figma.com/design/b6QNMDyMBQeYT4ymCfE0ly/Studio-Cataplasma---Store) file. No code changes in `site/`. Desktop, Tablet, and Mobile Home are now all in sync with each other and with the owner's in-progress Collections restructuring.
+Code session in `site/`. Rebuilt the Home page (`app/page.tsx`) to match the Store Figma file's current Collections layout (two Collection sections + About section), replacing the old single-grid + type-filter page. Committed (`6a837df`).
 
 ## Done this session
-- Owner had already split Desktop Home's single product grid into two "Collection" sections ("The baka gaijin years", "Eigodojo") plus the existing About block, mid-edit. Cleaned this up: renamed the per-collection grid frames from "Media" back to "Grid" (collided with the design system's Media/Image-Video components); rebuilt the sidebar's first "Legal" NavGroup instance — left broken by the owner's edit (stray raw heading text, three misplaced duplicate Legal/Terms/Shipping links, an unrelated stray "Big Moon Tiny Moon" text) — into a clean "Collections" NavGroup with two real NavLink instances.
-- Wired `ON_CLICK` → `SCROLL_TO` prototype reactions on the "About" nav link and the two new Collections links, targeting their section frames directly (matches cataplasma.net's in-page anchor-link behavior). Set the Home frame to vertical overflow scrolling so this actually works in prototype preview.
-- Rebuilt the stale Tablet (768) and Mobile (375) Home frames, which still had pre-collections "Shop" placeholder content (gray boxes, "Lorem Ipsum", visible filter nav). Both now mirror Desktop: real product images/titles/prices for both collections (new instances of the existing "ProductCard (local) / Tablet" and "/ Mobile" components), hidden filter nav, and the About section — each collapsed to a single stacked column for the narrower width.
-- Found and fixed a side-effect bug while doing that: the loose "ProductCard (local) / Tablet" and "/ Mobile" main components sat at fixed canvas positions that ended up inside the Tablet/Mobile frames once those grew taller, causing a visible gray-placeholder overlap. Moved all three ProductCard components (Desktop/Tablet/Mobile) onto the Store file's "Components" page and gave it the Library file's documentation treatment (gray background, Eyebrow/Title/Description header, labeled breakpoint specimens).
-- Full detail: decision log "Collections added to Home page; sidebar scroll-to links, hygiene fixes, and Tablet/Mobile Home rebuilt."
-- Committed the prior session's uncommitted `docs/agent` + `docs/conventions.md` reorg changes together with this session's decision log entry and task updates (`bf5ede3`).
+- Looked at the Figma Store file's "Desktop – 1440 · Home" frame via `get_design_context` and rebuilt the equivalent in code: two Collection sections (title, product grid, two-column description) + an About section (portrait photo, title, two-column description).
+- Added a `collection` field to the product content model (`content/products.ts`: `CollectionSlug`, `collectionLabels`, `getCollectionProducts()`), split the existing 4 placeholder products 2/2 between "The baka gaijin years" and "Eigodojo".
+- New `components/ProductCard.tsx` (image placeholder, title, "from €X") — no such component existed in code yet.
+- New `content/home.ts` with the per-collection and About copy, carried over verbatim from Figma (owner's own draft narrative text, not lorem ipsum).
+- Used a plain `Grid cols={2}` for the product grids rather than the equal-area skyline-packing design from the prior session's "Home page media grid" decision — explicit owner instruction, since that grid work is still being iterated in a separate session.
+- Dropped the type-filter nav and its filtering logic from Home, matching Figma's hidden "Filter nav".
+- Left `SiteNav`/`SiteMobileNav` untouched (still "Shop" as a routed NavGroup) and skipped the duplicated-description-copy question and cross-page nav follow-ups — both explicitly out of scope per owner this session.
+- Verified with `tsc --noEmit`, `eslint`, and Playwright screenshots at 1440px and 390px against the existing dev server (port 3000).
+- Full detail: decision log "Home page rebuilt in code to match Figma Collections layout."
 
 ## Not done / explicitly flagged
-- The "Sometimes I write stuff..." + Japan/Pikachu description paragraph is duplicated verbatim across both Collection sections and the About section — looks like leftover copy-paste from duplicating the About block, not collection-specific copy. Not rewritten (content is the owner's call); flagged in `tasks.md` for the owner to confirm intentional vs. placeholder.
-- The cross-page part of "if clicked from another page, go to the Home page and scroll" isn't buildable yet — no About/product-detail/legal page exists as its own Figma frame to navigate from. Revisit once those are built.
-- Only the Components page's ProductCard entry got the full Library-style documentation treatment this session; other component families there (if any exist loose) weren't swept.
-- Untracked `docs/notes/pieces.md` and a new untracked `masonry-demo.html` at the repo root — neither is part of any request this session, left alone. Worth asking the owner about `masonry-demo.html`'s origin/purpose next session if still unresolved.
+- `/shop?type=...` now redirects into a page with no filter UI or logic — the query param does nothing. Dead functionality, not removed; owner's call.
+- Catalog is thin for the grid: only 2 products per collection (4 total, split 2/2).
+- Nav sidebar still says "Shop" with page routes, not "Collections" with scroll anchors — unchanged, consistent with `SiteNav.tsx`'s existing intentional multi-page-routes decision.
+- Mobile 3-column product-grid bug (`tasks.md`) looks incidentally fixed by the new flat 2-column grid, but that wasn't the target and it's only checked via a visual screenshot so far.
+- `docs/notes/pieces.md` (untracked) — still unexplained/unresolved from a prior session; left alone again.
 
 ## Next task
-No single committed next step — pick from `tasks.md`'s "Active — design (Figma)" list: the owner's confirmation on the duplicated description copy is the most likely blocker before further Home-page polish; otherwise the next page-level Figma work is product detail, cart, about, or the legal pages (same hygiene checklist as Home).
+No single committed next step. Candidates: swap the placeholder 2-column grid for the skyline-packing layout once that work lands (`tasks.md`'s "Active — site/ (blocked)"); decide the `/shop?type=` dead-redirect question; or pick up the still-open Figma-page hygiene work (product detail/cart/about/legal) that was explicitly deferred this session.
 
 ## Resume line
-"Read docs/agent/handover.md and docs/agent/tasks.md. Ask the owner whether the duplicated 'Sometimes I write stuff...' description copy across both Collections and About is intentional or leftover placeholder, then continue with the next Figma page (product detail / cart / about / legal) in the Studio Cataplasma — Store file, applying the same hygiene checklist (semantic naming, no stray fills, minimal nesting, tokens, component reuse) while building."
+"Read docs/agent/handover.md and docs/agent/tasks.md. Home page's Collections layout is now in code (site/app/page.tsx) with a plain 2-column grid as a placeholder — check whether the skyline-packing grid design (docs/website/home-media-grid.md) is ready to swap in, otherwise continue with the next open item in tasks.md."
