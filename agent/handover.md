@@ -1,24 +1,22 @@
-# Handover — 2026-12-02 (session 3)
+# Handover — 2026-12-02 (session 4)
 
 Read this first in a new session. Decision history: [decision-log.md](decision-log.md). Active work: [tasks.md](tasks.md). Owner profile/house rules: [context.md](context.md).
 
 ## Where we are
-This session applied `C:\Users\31658\Desktop\scaffolding\project-scaffolding.md` to this project (owner reviewed the gap list, then asked to implement it). Everything from the previous session (site/'s sidebar-nav rebuild, at commit `169b9ef`, 5 commits ahead of `origin/master`, unpushed) is unchanged — see `tasks.md` for its open loose ends, carried forward from there rather than repeated here.
+This session continued applying `C:\Users\31658\Desktop\scaffolding\project-scaffolding.md`, closing the three gaps the previous session (session 3) deferred: Prettier, a pre-commit hook, and a `/handover` skill (renamed from the `/wrap-up` placeholder, to match the other projects' naming). Everything else (site/'s sidebar-nav rebuild at `169b9ef`, 5 commits ahead of `origin/master`, unpushed) is unchanged — see `tasks.md`.
 
 ## Done this session
-- Added `docs/README.md` (index), `docs/conventions.md` (doc/git rules), `docs/tech/stack.md` (stack decisions + why, design-system source-of-truth call: code wins over Figma until the sync loop starts).
-- Added `agent/decision-log.md`, extracting real decisions (framework revert, Neon, storefront choice, Part A/B split, nav rebuild, Prodigi) out of `context.md`'s appended status log into dated Decision/Why/Instead-of/Status entries.
-- Added `agent/tasks.md`, scoped to current active work only (the three undecided next-steps for `site/`, plus the two still-open project-level decisions).
-- Trimmed `agent/context.md` from a long appended log to ~25 lines (owner profile, house-rule pointer, links out) — it was past the scaffolding doc's ~40–60 line cap for a current-state file and was being appended to rather than overwritten.
-- Committed in the outer repo (not `site/`, which has its own git history and remote).
+- `site/`: added Prettier (`pnpm format` / `format:check`, `.prettierrc.json` + `.prettierignore`), Husky (`prepare: husky`, `.husky/pre-commit` — a plain shell script running `prettier --check --ignore-unknown` against staged files; lint-staged was tried first but requires Git ≥2.32 and this machine has 2.31.1, so it was dropped), refuse-only, never auto-rewrites.
+- Added project-level `.claude/skills/handover/SKILL.md` implementing the scaffolding doc's session-end checklist (decision log → doc pages → handover → tasks → no commit → report).
+- Logged the above in `agent/decision-log.md`; updated `docs/tech/stack.md`'s testing section to match.
 
-## Not done / explicitly deferred
-Still missing per the scaffolding doc, not done this session because they're infra decisions rather than doc reorganization — see `docs/tech/stack.md`'s "Testing (site/)" section:
-- Prettier, Vitest, a pre-commit hook, CI (`.github/workflows`) for `site/`.
-- A `/wrap-up` or `/handover` skill — this handover is still being written by hand.
+## Not done / explicitly flagged (not silent gaps)
+- **Did not run `pnpm format --write` across the existing codebase.** `format:check` flags 19 pre-existing files (whitespace/quote-style only). Fixing them in one pass is a broad, unreviewed diff beyond "add the tooling" — flagged in `docs/tech/stack.md`, left for the owner to request.
+- Vitest and CI (`.github/workflows`) remain open per `docs/tech/stack.md` — these are reasoned/documented deviations already (not logic-heavy code; CI not yet decided), not things this session closed.
+- No conflicts found between the scaffolding doc and this project's existing conventions — everything scaffolding Part 1 and 2.1–2.2 ask for was already in place from session 3; this session only added the 2.3/2.4 pieces that were still missing.
 
 ## Next task
-Owner's call (unchanged from last session) — see `tasks.md`: switch `site/`'s nav links to `next/link`, fix the mobile product grid, or extend Playwright coverage past `/`. Project-level: positioning/audience and branding decisions are still the two blockers upstream of marketing/pricing.
+Owner's call (unchanged): run `pnpm format` to normalize the 19 flagged files, or move on to `tasks.md`'s site/ items (nav → `next/link`, mobile grid, Playwright coverage) or the project-level positioning/branding decisions.
 
 ## Resume line
 "Read agent/handover.md and agent/tasks.md, then continue."

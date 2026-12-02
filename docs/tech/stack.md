@@ -18,12 +18,12 @@ Source of truth for now: **code** (cataplasma.net's `styles/tokens.css` / `compo
 Refactoring cataplasma.net itself to consume `cataplasma-ui-kit` is out of scope here (deferred to cataplasma.net's next portfolio update).
 
 ## Testing (site/)
-In place: Playwright (visual regression + `@axe-core/playwright` accessibility), ESLint, TypeScript (`tsc` via Next.js build).
+In place: Playwright (visual regression + `@axe-core/playwright` accessibility), ESLint, TypeScript (`tsc` via Next.js build), Prettier (`pnpm format`/`format:check`), a Husky pre-commit hook (shell script, no lint-staged — this machine's Git 2.31 predates lint-staged's 2.32 minimum) running `prettier --check` on staged files (refuses unformatted commits, never auto-rewrites).
 Not yet set up, per the project-scaffolding default stack:
-- Prettier (format check)
 - Vitest (unit tests) — not needed yet; nothing here is logic-heavy enough to warrant it
-- Pre-commit hook (format-check-and-refuse)
 - CI (no `.github/workflows` yet — not an oversight, just not decided; per scaffolding guidance this should be an explicit written call, not a silent gap, once the site has enough surface area to make CI worth the setup cost)
+
+Open: `pnpm format:check` currently flags 19 pre-existing files as unformatted (whitespace/quote-style only, from before Prettier was added). The pre-commit hook only checks files staged in a commit, so this doesn't block anything — but a one-time `pnpm format` across the repo is a broad, unreviewed diff and wasn't run without asking first.
 
 ## Open items
 - [ ] Confirm current Neon free-tier limits directly on Neon's pricing page.
