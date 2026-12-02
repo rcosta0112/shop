@@ -1,0 +1,9 @@
+.next/
+out/
+build/
+node_modules/
+pnpm-lock.yaml
+playwright-report/
+test-results/
+tests/*.spec.ts-snapshots/
+*.tsbuildinfo

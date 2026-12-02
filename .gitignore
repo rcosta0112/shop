@@ -1,0 +1,10 @@
+site/node_modules
+site/.next/
+site/out/
+site/.env*.local
+site/next-env.d.ts
+site/*.tsbuildinfo
+
+# Playwright — baselines in site/tests/*.spec.ts-snapshots/ are committed, these aren't.
+site/playwright-report/
+site/test-results/

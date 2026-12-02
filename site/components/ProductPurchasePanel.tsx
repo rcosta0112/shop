@@ -1,0 +1,48 @@
+"use client";
+
+import { useState } from "react";
+import Link from "next/link";
+import { Button, Stack } from "cataplasma-ui-kit";
+import { VariantPicker } from "@/components/VariantPicker";
+import { QuantityStepper } from "@/components/QuantityStepper";
+import { addToCart } from "@/lib/cart";
+import type { Product } from "@/content/products";
+
+export function ProductPurchasePanel({ product }: { product: Product }) {
+  const [variantId, setVariantId] = useState(product.variants[0].id);
+  const [quantity, setQuantity] = useState(1);
+  const [added, setAdded] = useState(false);
+
+  const variant = product.variants.find((v) => v.id === variantId)!;
+
+  function handleAddToCart() {
+    addToCart({
+      productSlug: product.slug,
+      productTitle: product.title,
+      variantId: variant.id,
+      variantLabel: variant.label,
+      unitPrice: variant.price,
+      quantity,
+    });
+    setAdded(true);
+  }
+
+  return (
+    <Stack gap="lg">
+      <VariantPicker variants={product.variants} selectedId={variantId} onSelect={setVariantId} />
+      <QuantityStepper quantity={quantity} onChange={setQuantity} />
+      <p className="text-heading-name">
+        €{(variant.price * quantity).toFixed(2)}{" "}
+        <span className="text-caption text-primary">incl. VAT, excl. shipping (placeholder price)</span>
+      </p>
+      <Button href="#" onClick={(e) => (e.preventDefault(), handleAddToCart())}>
+        Add to cart
+      </Button>
+      {added && (
+        <p className="text-caption" role="status">
+          Added to cart. <Link href="/cart">View cart</Link>
+        </p>
+      )}
+    </Stack>
+  );
+}
