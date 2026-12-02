@@ -6,7 +6,7 @@ import { test, expect, type Page } from "@playwright/test";
 // change to one without the other would make the main column slide under the sidebar. The existing
 // visual-regression project only covers 1440px desktop + phone presets, which never exercises the
 // 1024–1300px range straddling that breakpoint. This sweeps it explicitly.
-const PAGES = ["/", "/shop", "/shop/coastal-cliffs", "/about", "/cart"];
+const PAGES = ["/", "/shop", "/shop/broth-is-the-soul-of-ramen", "/about", "/cart"];
 const WIDTHS = [
   1024, 1180, 1240, 1270, 1279, 1280, 1281, 1300, 1366, 1440, 1920,
 ];

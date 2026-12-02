@@ -1,11 +1,9 @@
-import Image from "next/image";
-import { Container, Grid, Section, Stack } from "cataplasma-ui-kit";
-import { ProductCard } from "@/components/ProductCard";
+import { Container, ProjectVideo, Section, Stack } from "cataplasma-ui-kit";
+import { CollectionGrid } from "@/components/CollectionGrid";
 import { about, collectionCopy } from "@/content/home";
-import { collectionLabels, getCollectionProducts, type CollectionSlug } from "@/content/products";
-import { profile } from "@/content/site";
-
-const collectionOrder: CollectionSlug[] = ["the-baka-gaijin-years", "eigodojo"];
+import { collectionLabels, collectionOrder, getCollectionProducts } from "@/content/products";
+import bioPoster from "@/content/media/bio/bio.jpg";
+import { videos } from "@/content/videos";
 
 export default function Home() {
   return (
@@ -18,11 +16,7 @@ export default function Home() {
             return (
               <section key={slug} id={slug} className="flex w-full flex-col gap-lg">
                 <h2 className="text-heading-project">{collectionLabels[slug]}</h2>
-                <Grid cols={2} gap="lg">
-                  {collectionProducts.map((product) => (
-                    <ProductCard key={product.slug} product={product} />
-                  ))}
-                </Grid>
+                <CollectionGrid products={collectionProducts} />
                 <div className="grid w-full gap-x-2xl gap-y-md pb-lg sm:grid-cols-[1.4fr_2.5fr]">
                   <p className="text-body">{copy.note}</p>
                   <div className="flex max-w-[59ch] flex-col gap-paragraph">
@@ -39,13 +33,14 @@ export default function Home() {
 
           <section id="about" className="flex w-full flex-col gap-lg">
             <div className="flex w-full items-center justify-center">
-              <Image
-                src={profile.avatar}
-                alt=""
-                width={256}
-                height={256}
-                className="size-64 rounded-sm object-cover"
-              />
+              <div className="size-64 overflow-hidden rounded-sm">
+                <ProjectVideo
+                  video={videos["bio/bio"]}
+                  poster={bioPoster}
+                  alt="Two penguin characters working at a desk"
+                  sizes="256px"
+                />
+              </div>
             </div>
             <h2 className="text-heading-project">{about.title}</h2>
             <div className="grid w-full gap-x-2xl gap-y-md pb-lg sm:grid-cols-[1.4fr_2.5fr]">

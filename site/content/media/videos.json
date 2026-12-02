@@ -1,0 +1,15 @@
+{
+  "bio/bio": {
+    "width": 480,
+    "height": 480,
+    "duration": 10.4,
+    "renditions": [
+      {
+        "width": 480,
+        "height": 480,
+        "src": "/media/bio/bio-480.mp4",
+        "bytes": 58998
+      }
+    ]
+  }
+}

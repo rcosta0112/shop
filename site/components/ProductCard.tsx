@@ -1,15 +1,19 @@
+import Image from "next/image";
 import Link from "next/link";
 import type { Product } from "@/content/products";
 
 /**
- * Figma: ProductCard (local) / Desktop — image placeholder (no real product photography yet)
- * + title + "from €X". Grid layout (masonry sizing per card) is being iterated separately in
- * Figma; this renders in a plain 2-column grid for now (see Grid cols={2} in app/page.tsx).
+ * Figma: ProductCard (local) / Desktop — illustration + title + "from €X". `imageHeight` comes
+ * from the Home grid's skyline packing (`SkylineGrid`/`docs/website/home-media-grid.md`), sized
+ * from the product's own `aspectRatio`; the image crops with `object-cover` to fill it, same as
+ * Figma's own image fill.
  */
-export function ProductCard({ product }: { product: Product }) {
+export function ProductCard({ product, imageHeight }: { product: Product; imageHeight: number }) {
   return (
     <Link href={`/shop/${product.slug}`} className="flex flex-col gap-xs">
-      <div className="aspect-square rounded-sm bg-disabled/20" aria-hidden />
+      <div className="relative w-full overflow-hidden rounded-sm" style={{ height: imageHeight }}>
+        <Image src={product.image} alt="" fill sizes="50vw" className="object-cover" />
+      </div>
       <p className="text-body-strong">{product.title}</p>
       <p className="text-caption">from €{Math.min(...product.variants.map((v) => v.price))}</p>
     </Link>
