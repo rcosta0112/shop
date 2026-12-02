@@ -13,7 +13,7 @@ Feasibility study for an online shop selling the owner's illustrations as poster
 - Budget constraint: $0 to near-$0 at launch. Favor slow/organic approaches over paid ones. Flag any option that requires spend.
 
 ## House rules (apply to all docs in /docs)
-See `../docs/conventions.md` for the full version. Summary: no editorializing; every factual claim sourced or tagged `(not sourced)`; one topic per `/docs/<topic>/` page; working notes stay in `/agent`, not `/docs`; never create a Claude Docs artifact for this project — everything is a local markdown file.
+See `../docs/conventions.md` for the full version. Summary: no editorializing; every factual claim sourced or tagged `(not sourced)`; one topic per `/docs/<topic>/` page; working notes stay in `docs/agent`, not other `docs/` topic pages; never create a Claude Docs artifact for this project — everything is a local markdown file.
 
 ## Source-tracking convention
 When adding findings to a `/docs` file, keep raw source URLs/citations here if a running list is useful, so docs can stay short while sourcing stays verifiable. (No running list needed yet — sources are inline in the docs so far.)

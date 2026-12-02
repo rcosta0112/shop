@@ -9,7 +9,7 @@ How this project's docs and agent files are organized and written.
   - `decision-log.md` — one entry per real decision: what, why, what it replaced. Routine fixes aren't logged.
   - `tasks.md` — current, active work only. Finished/deferred items are removed, not left ticked.
 - `docs/notes/` — ad hoc research notes not yet promoted into a `docs/` topic.
-- `site/` — the Next.js implementation (own git history, see its own `CLAUDE.md`/`AGENTS.md`).
+- `site/` — the Next.js implementation, part of this same repo (see its own `CLAUDE.md`/`AGENTS.md`).
 
 ## Writing rules
 - No editorializing: stick to facts in both docs and chat replies.
@@ -20,5 +20,5 @@ How this project's docs and agent files are organized and written.
 - Decisions get logged in `docs/agent/decision-log.md`; the *current state* that resulted goes in the relevant `docs/` topic page, not inline history.
 
 ## Git
-- Never commit, stage, or push in this outer repo unless explicitly asked that turn — standing approval from an earlier commit doesn't carry over.
-- `site/` is its own nested git repo with its own remote; the outer repo just sees it as an untracked `site/` folder (`?? site/` in `git status`). Don't try to `git add site/` from the outer repo.
+- Never commit, stage, or push unless explicitly asked that turn — standing approval from an earlier commit doesn't carry over.
+- Single repo at the project root (`rcosta0112/shop.git`), `site/` included — `site/` previously had its own nested repo (a byproduct of the Next.js scaffold tool running its own `git init`), folded in on 2026-12-02 (see decision log).
