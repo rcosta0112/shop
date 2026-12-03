@@ -35,7 +35,7 @@ export function ProductPurchasePanel({ product }: { product: Product }) {
         €{(variant.price * quantity).toFixed(2)}{" "}
         <span className="text-caption text-primary">incl. VAT, excl. shipping (placeholder price)</span>
       </p>
-      <Button href="#" onClick={(e) => (e.preventDefault(), handleAddToCart())}>
+      <Button href="#" className="max-w-50" onClick={(e) => (e.preventDefault(), handleAddToCart())}>
         Add to cart
       </Button>
       {added && (
