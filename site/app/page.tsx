@@ -1,7 +1,7 @@
 import { Container, ProjectVideo, Section, Stack } from "cataplasma-ui-kit";
 import { CollectionGrid } from "@/components/CollectionGrid";
 import { about, collectionCopy } from "@/content/home";
-import { collectionLabels, collectionOrder, getCollectionProducts } from "@/content/products";
+import { collectionOrder, getCollectionProducts } from "@/content/products";
 import bioPoster from "@/content/media/bio/bio.jpg";
 import { videos } from "@/content/videos";
 
@@ -15,7 +15,7 @@ export default function Home() {
             const collectionProducts = getCollectionProducts(slug);
             return (
               <section key={slug} id={slug} className="flex w-full flex-col gap-lg">
-                <h2 className="text-heading-project">{collectionLabels[slug]}</h2>
+                <h2 className="text-heading-project">{copy.title}</h2>
                 <CollectionGrid products={collectionProducts} />
                 <div className="grid w-full gap-x-2xl gap-y-md pb-lg sm:grid-cols-[1.4fr_2.5fr]">
                   <p className="text-body">{copy.note}</p>
