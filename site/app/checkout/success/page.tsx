@@ -15,7 +15,9 @@ export default function CheckoutSuccessPage() {
             will show the real order number, a summary of what was ordered, and
             what happens next.
           </p>
-          <Button href="/">Continue shopping</Button>
+          <Button href="/" className="max-w-50">
+            Continue shopping
+          </Button>
         </Stack>
       </Container>
     </Section>

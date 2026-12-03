@@ -27,7 +27,9 @@ export function CartView() {
     return (
       <Stack gap="md">
         <p>Your cart is empty.</p>
-        <Button href="/">Browse the shop</Button>
+        <Button href="/" className="max-w-50">
+          Browse the shop
+        </Button>
       </Stack>
     );
   }
