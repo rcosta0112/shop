@@ -19,16 +19,16 @@ export type ProductType = "poster" | "t-shirt" | "mug";
 
 // Figma: Home groups products into named "Collection" sections (Store file, "Desktop – 1440 ·
 // Home"), replacing the old single-grid + type-filter layout. Slugs double as in-page anchors.
-export type CollectionSlug = "the-baka-gaijin-years" | "eigodojo" | "big-moon-tiny-moon";
+export type CollectionSlug = "baka-kaiju" | "eigodojo" | "big-moon-tiny-moon";
 
 export const collectionOrder: CollectionSlug[] = [
-  "the-baka-gaijin-years",
+  "baka-kaiju",
   "eigodojo",
   "big-moon-tiny-moon",
 ];
 
 export const collectionLabels: Record<CollectionSlug, string> = {
-  "the-baka-gaijin-years": "The baka gaijin years",
+  "baka-kaiju": "Baka Kaiju",
   eigodojo: "Eigodojo",
   "big-moon-tiny-moon": "Big Moon Tiny Moon",
 };
@@ -71,7 +71,7 @@ export const products: Product[] = [
     title: "Broth is the soul of ramen",
     blurb: "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
     type: "poster",
-    collection: "the-baka-gaijin-years",
+    collection: "baka-kaiju",
     image: brothIsTheSoulOfRamen,
     aspectRatio: 1.82,
     variants: [
@@ -85,7 +85,7 @@ export const products: Product[] = [
     title: "Sugarcrush",
     blurb: "Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
     type: "poster",
-    collection: "the-baka-gaijin-years",
+    collection: "baka-kaiju",
     image: sugarcrush,
     aspectRatio: 1.0,
     variants: [
@@ -99,7 +99,7 @@ export const products: Product[] = [
     title: "Skatepark",
     blurb: "Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris.",
     type: "poster",
-    collection: "the-baka-gaijin-years",
+    collection: "baka-kaiju",
     image: skatepark,
     aspectRatio: 1.81,
     variants: [
@@ -113,7 +113,7 @@ export const products: Product[] = [
     title: "Let’s densha!",
     blurb: "Duis aute irure dolor in reprehenderit in voluptate velit esse cillum.",
     type: "poster",
-    collection: "the-baka-gaijin-years",
+    collection: "baka-kaiju",
     image: letsDensha,
     aspectRatio: 1.81,
     variants: [

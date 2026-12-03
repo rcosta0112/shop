@@ -3,7 +3,7 @@
 Status: implemented in `site/` (`lib/skylinePack.ts` + `components/SkylineGrid.tsx`, wired into
 each Collection section via `components/CollectionGrid.tsx`). Each collection gets its own
 independent skyline pack, confirming the "Open items" question below. Now running 19 real
-illustrations across 3 collections (4 baka-gaijin-years, 6 Eigodojo, 5 Big Moon Tiny Moon)
+illustrations across 3 collections (4 baka-kaiju, 6 Eigodojo, 5 Big Moon Tiny Moon)
 carried over from the Store Figma file (`content/products.ts`); `aspectRatio` per product is
 still an estimate (see below), not a measurement of the source image.
 

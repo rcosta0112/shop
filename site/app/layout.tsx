@@ -23,7 +23,7 @@ const poppinsItalic = Poppins({
 
 // Real copy pending — lorem ipsum placeholder only, see docs/website/website.md.
 export const metadata: Metadata = {
-  title: "Print Shop",
+  title: "Studio Cataplasma - Illustrations",
   description: "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
 };
 

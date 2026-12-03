@@ -30,9 +30,14 @@ export const contactLinks = [
   { href: "https://mastodon.art/@rcosta0112", label: "Mastodon", icon: "mastodon" as const },
 ];
 
+// "Livro de Reclamações" links out to the official complaints-book platform rather than an
+// in-site page — required by Portuguese law to be reachable from the site (see
+// docs/legal/portugal-specific.md §1); owner opted for a text-only sidebar entry, not the
+// official icon that DGC guidance otherwise asks for.
 export const legalLinks = [
   { href: "/legal-notice", label: "Legal notice" },
   { href: "/terms", label: "Terms & conditions" },
   { href: "/shipping-returns", label: "Shipping & returns" },
   { href: "/privacy", label: "Privacy policy" },
+  { href: "https://www.livroreclamacoes.pt/inicio", label: "Livro de Reclamações" },
 ];
