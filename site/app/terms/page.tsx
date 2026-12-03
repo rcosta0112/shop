@@ -3,29 +3,77 @@ import { TextPage } from "@/components/TextPage";
 
 export const metadata: Metadata = { title: "Terms & conditions — Print Shop" };
 
-// Real copy pending: Consumer Rights Directive Art. 6(1) pre-contractual disclosure set
-// (identity, main characteristics, total price incl. taxes, payment/delivery/performance
-// arrangements, withdrawal conditions, complaint handling). See docs/legal/legal.md.
-// Lorem ipsum below is placeholder only.
+// Boilerplate covering the CRD Art. 6(1) pre-contractual disclosure set, drafted from
+// docs/legal/consumer-protection.md §§2-4, §8-9. Production/shipping description reflects
+// Prodigi's public FAQ (prodigi.com/faq/shipping) — dispatch within 1-4 days generally, 24-48h
+// for wall art, orders routed to the nearest of its facilities, no guaranteed country-level
+// transit time. Withdrawal rights are covered separately on the shipping-returns page, not
+// duplicated here. Still [pending]: seller identity/address, VAT number, final payment processor.
+// Needs legal sign-off before launch — this is a structural draft, not reviewed copy.
 export default function TermsPage() {
   return (
     <TextPage
       title="Terms & conditions"
       meta={[
-        { label: "Lorem ipsum", value: "Dolor sit amet" },
-        { label: "Lorem ipsum", value: "Consectetur adipiscing" },
+        { label: "Seller", value: "[pending]" },
+        { label: "Governing law", value: "Portuguese and EU consumer law" },
+        { label: "Contact", value: "[pending email]" },
+        { label: "Last updated", value: "[pending]" },
       ]}
     >
       <p>
-        Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod
-        tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim
-        veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea
-        commodo consequat.
+        These terms apply to any order placed on this website with [trading
+        name], NIF [pending], registered at [pending address] ("we," "us"). By
+        placing an order, you agree to them.
       </p>
+      <h2 className="text-heading-name">Products and pricing</h2>
       <p>
-        Duis aute irure dolor in reprehenderit in voluptate velit esse cillum
-        dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non
-        proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
+        We sell original illustration prints (posters, multiple sizes) and
+        related merchandise, produced to order. All prices shown include VAT.
+        The total price shown at checkout — goods, VAT, and shipping — is the
+        full amount you'll be charged; no cost is added after payment.
+      </p>
+      <h2 className="text-heading-name">Payment</h2>
+      <p>
+        Payment is taken at the time of order via [pending — Stripe or Mollie].
+        Clicking the order button confirms an order with an obligation to pay.
+      </p>
+      <h2 className="text-heading-name">Production and delivery</h2>
+      <p>
+        Orders are produced on demand by our print partner and shipped directly
+        to you from the facility nearest your delivery address. Most orders are
+        dispatched within 1–4 days of being placed; we'll show an estimated
+        delivery window at checkout. If we haven't delivered within 30 days of
+        your order and no later date was agreed, you can ask us to deliver
+        within a reasonable extra period, and cancel for a full refund if we
+        still miss it.
+      </p>
+      <h2 className="text-heading-name">Right of withdrawal</h2>
+      <p>
+        See our{" "}
+        <a href="/shipping-returns" className="underline hover:no-underline">
+          Shipping &amp; returns
+        </a>{" "}
+        page for the 14-day right of withdrawal, how to exercise it, and the
+        returns process.
+      </p>
+      <h2 className="text-heading-name">Legal guarantee</h2>
+      <p>
+        Products are covered by the legal guarantee of conformity for 3 years
+        from delivery, as required under Portuguese law. If a product arrives
+        damaged, defective, or not matching its description, contact us and
+        we'll arrange a repair, replacement, or refund.
+      </p>
+      <h2 className="text-heading-name">Complaints</h2>
+      <p>
+        If something goes wrong, contact us first at [pending email]. You can
+        also use our Livro de Reclamações Eletrónico (electronic complaints
+        book, required by Portuguese law) or refer unresolved complaints to an
+        alternative dispute resolution entity — see our{" "}
+        <a href="/legal-notice" className="underline hover:no-underline">
+          Legal notice
+        </a>{" "}
+        page.
       </p>
     </TextPage>
   );
