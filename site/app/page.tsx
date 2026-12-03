@@ -7,14 +7,18 @@ import { videos } from "@/content/videos";
 
 export default function Home() {
   return (
-    <Section py="2xl">
+    <Section py="2xl" className="pt-0">
       <Container>
         <Stack gap="xl">
           {collectionOrder.map((slug) => {
             const copy = collectionCopy[slug];
             const collectionProducts = getCollectionProducts(slug);
             return (
-              <section key={slug} id={slug} className="flex w-full flex-col gap-lg">
+              <section
+                key={slug}
+                id={slug}
+                className="flex w-full flex-col gap-lg"
+              >
                 <h2 className="text-heading-project">{copy.title}</h2>
                 <CollectionGrid products={collectionProducts} />
                 <div className="grid w-full gap-x-2xl gap-y-md pb-lg sm:grid-cols-[1.4fr_2.5fr]">

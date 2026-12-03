@@ -6,7 +6,7 @@ export const metadata: Metadata = { title: "Cart — Print Shop" };
 
 export default function CartPage() {
   return (
-    <Section py="2xl">
+    <Section py="2xl" className="pt-0">
       <Container>
         <h1 className="mb-xl text-heading-project">Cart</h1>
         <CartView />

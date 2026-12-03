@@ -29,7 +29,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
   const isLandscape = product.image.width > product.image.height;
 
   return (
-    <Section py="2xl">
+    <Section py="2xl" className="pt-0">
       <Container>
         <NextLink
           href="/shop"
@@ -38,10 +38,18 @@ export default async function ProductPage({ params }: ProductPageProps) {
           <Icon name="caret-left" size={12} />
           Back
         </NextLink>
-        <div className={`grid grid-cols-1 gap-2xl ${isLandscape ? "" : "sm:grid-cols-2"}`}>
+        <div
+          className={`grid grid-cols-1 gap-2xl ${isLandscape ? "" : "sm:grid-cols-2"}`}
+        >
           <div
             className={`relative overflow-hidden rounded-sm ${isLandscape ? "" : "aspect-square"}`}
-            style={isLandscape ? { aspectRatio: `${product.image.width} / ${product.image.height}` } : undefined}
+            style={
+              isLandscape
+                ? {
+                    aspectRatio: `${product.image.width} / ${product.image.height}`,
+                  }
+                : undefined
+            }
           >
             <Image
               src={product.image}

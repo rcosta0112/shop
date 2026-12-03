@@ -23,7 +23,7 @@ type TextPageProps = {
  */
 export function TextPage({ title, meta, children }: TextPageProps) {
   return (
-    <Section py="2xl">
+    <Section py="2xl" className="pt-0">
       <Container>
         <Stack gap="xl">
           <h1 className="text-heading-project">{title}</h1>

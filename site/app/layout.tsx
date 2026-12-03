@@ -38,11 +38,13 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       className={`${poppins.variable} ${poppinsItalic.variable} antialiased`}
     >
-      <body className="bg-surface">
+      <body className="bg-canvas">
         <SiteNav />
         <SiteMobileNav />
-        <div className="flex min-h-screen flex-col lg:pl-105">
-          <main className="flex-1 px-lg md:px-2xl lg:px-3xl">{children}</main>
+        <div className="lg:pl-105">
+          <main className="flex min-h-screen flex-col bg-surface p-lg md:p-2xl lg:mx-auto lg:max-w-240">
+            {children}
+          </main>
         </div>
         <CookieConsentBanner />
       </body>
