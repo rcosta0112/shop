@@ -2,9 +2,10 @@
 
 Status: implemented in `site/` (`lib/skylinePack.ts` + `components/SkylineGrid.tsx`, wired into
 each Collection section via `components/CollectionGrid.tsx`). Each collection gets its own
-independent skyline pack, confirming the "Open items" question below. Now running the 8 real
-illustrations carried over from the Store Figma file (`content/products.ts`); `aspectRatio` per
-product is still an estimate (see below), not a measurement of the source image.
+independent skyline pack, confirming the "Open items" question below. Now running 19 real
+illustrations across 3 collections (4 baka-gaijin-years, 6 Eigodojo, 5 Big Moon Tiny Moon)
+carried over from the Store Figma file (`content/products.ts`); `aspectRatio` per product is
+still an estimate (see below), not a measurement of the source image.
 
 ## Problem
 The Home page's product grid shows illustrations at a wide range of native aspect ratios
@@ -70,8 +71,8 @@ stress-test the packing), and live resize handling.
   Figma's own placeholder fill, so the box shape is a deliberate per-card choice rather than the
   source image's native ratio. Revisit if real final artwork gets its own intended crop/ratio.
 - [ ] Tune `snapMinRatio` (currently 0.7) and the default target-area percentage (currently 5%,
-  `SkylineGrid`'s `targetAreaPct` prop) against the real catalog now that there are 8 products
-  (4 per collection) instead of 2.
+  `SkylineGrid`'s `targetAreaPct` prop) against the real catalog now that there are 19 products
+  across 3 collections instead of 2.
 - [ ] `SkylineGrid`'s `captionHeight` (56px default) is a fixed estimate of the title + price
   block's rendered height (from `tokens.css`'s `text-body-strong`/`text-caption` line-heights),
   not a measurement — a long wrapped title would make a card taller than the grid reserved space

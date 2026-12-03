@@ -1,67 +1,64 @@
-# Handover — 2026-12-02 (session 15)
+# Handover — 2026-12-03 (session 16)
 
 Read this first in a new session. Decision history: [decision-log.md](decision-log.md). Active work: [tasks.md](tasks.md). Owner profile/house rules: [context.md](context.md).
 
 ## Where we are
-Code session in `site/`. Landed three things that had been pending across prior sessions: the
-Home page media grid (equal-area skyline packing), the penguin bio animation in the About section,
-and the desktop sidebar matching the Store Figma Nav — then fixed a sizing bug in the video and
-replaced the placeholder product catalog with the real illustrations from Figma.
+Code session in `site/`. The owner updated the Store Figma file's "Desktop – 1440 · Home" frame
+since the 2026-12-02 session (new collection, new Eigodojo art, visible nav group headings, real
+bio copy) and asked for the Home page content and images to be resynced to match.
 
 ## Done this session
-- **Grid.** `lib/skylinePack.ts` (ported from `masonry-demo.html`) + `components/SkylineGrid.tsx`
-  + `components/CollectionGrid.tsx` (client wrapper, needed since functions can't cross the
-  server→client prop boundary), replacing the placeholder `Grid cols={2}` in both Collection
-  sections. Each collection packs independently.
-- **Penguin video.** Copied cataplasma.net's bio video/poster into `site/public/media/bio/` and
-  `site/content/media/bio/` with a `videos.ts`/`videos.json` manifest, and used
-  `cataplasma-ui-kit`'s existing `ProjectVideo` in the About section. Initially rendered way too
-  big — `ProjectVideo` hardcodes `size-full` and passing override size classes via its own
-  `className` prop loses the Tailwind cascade (source order, not HTML order); fixed by wrapping it
-  in a separate fixed-size `div` instead, matching cataplasma.net's own `Slot` wrapper pattern.
-- **Sidebar.** Rebuilt `SiteNav.tsx` (desktop only) to match the Store Figma Nav frame exactly:
-  Profile + standalone "About me" link, then Collections/Legal link lists (headings hidden in
-  Figma, so plain `<ul>`s, not `NavGroup`) pinned top/bottom via `justify-between`. Dropped the old
-  "Shop" NavGroup and its Cart link entirely, matching Figma. `SiteMobileNav` untouched (no Figma
-  mockup for its menu yet).
-- **Real catalog.** Pulled the actual illustration images + titles from the Store Figma file's two
-  Collection `Grid`s (8 `ProductCard` instances — confirmed real Blender renders via embedded file
-  metadata, not mockup filler) into `content/media/products/`, replacing the 4 invented
-  lorem-ipsum products with all 8 real ones. `ProductCard` and the product detail page now render
-  real images via `next/image`/`object-cover`.
-- Full detail in decision log: "Real Figma illustrations added to the catalog; penguin video
-  sizing bug fixed", "Home page media grid implemented in code; penguin bio animation added to
-  About", "Desktop sidebar rebuilt to match Store Figma Nav".
-- Verified via `tsc --noEmit`, `eslint`, and manual Playwright screenshots (own script, not the
-  `tests/` suite — see below) at 1440px and 390px against a locally-run dev server.
+- **New collection: Big Moon Tiny Moon.** Added to `content/products.ts` (5 products) and
+  `content/home.ts` (real narrative Description copy), linked from the sidebar's "Prints" group.
+- **Eigodojo refresh.** Added 3 new real products (Ami drinks coffee ×2, Bunny on the phone —
+  downloaded from Figma), dropped the now-gone "Let's densha!" duplicate, recalculated
+  `aspectRatio` for the 3 cards that kept their image but got a new Figma box size, and replaced
+  its placeholder Description with the real "educational app" copy.
+- **Baka-gaijin-years copy fix.** Corrected one word drift against Figma's verbatim text. Added a
+  `title` field to `collectionCopy` so section headings can carry Figma's exact text even where it
+  differs from the nav link label (hyphenated heading vs. unhyphenated nav link — both kept as
+  Figma actually has them).
+- **Sidebar nav rebuilt.** Real "Ricardo Costa" bio (replacing lorem ipsum placeholder);
+  `SiteNav.tsx`'s "Prints"/"Contact"/"Legal stuff" groups switched from plain `<ul>`s to the kit's
+  `NavGroup` since Figma now shows their headings; new "Contact" group (Email, Mastodon — real
+  hrefs confirmed from cataplasma.net's own live site, not in the Figma file); dropped the
+  "About me" link entirely (gone from Figma's current Bio node).
+- **Images.** Downloaded every referenced Figma asset, byte-diffed against the existing catalog,
+  and only added genuinely new files — baka-gaijin-years' 4 images and 3 of Eigodojo's 6 were
+  confirmed unchanged and left alone. Kept the existing high-res `rcosta-avatar.jpg` over Figma's
+  own tiny 80×76 export of the same photo.
+- Full detail in decision log: "Home page content and sidebar nav resynced to the owner's updated
+  Store Figma file" (2026-12-03).
+- Verified via `tsc --noEmit`, `eslint` (both clean), and a throwaway Playwright screenshot script
+  against the dev server already running on port 3000.
+- Committed and pushed at the owner's explicit request: `6ce232f`.
 
 ## Not done / explicitly flagged
-- Desktop now has **no cart entry point** anywhere above 1280px (sidebar has neither "Shop" nor
-  Cart; mobile's `SiteMobileNav` still does) — matches Figma exactly, but owner's call whether
-  that's acceptable for v1.
-- Sidebar/Collections links are plain route/anchor links, not Figma's SCROLL_TO prototype
-  reactions — ties into the long-standing open cross-page scroll-to question.
-- Catalog pricing/variants are still flat placeholder numbers (€25/€35/€48 A4/A3/A2 across all 8
-  products) — no real SKUs/pricing exist yet. One title, "Let's densha!", is duplicated across two
-  different illustrations (carried over as-is from Figma, not resolved).
-- `Product.aspectRatio` is estimated from each Figma card's box size, not measured from the real
-  downloaded image (images crop with `object-cover`, so this is a deliberate approximation, not a
-  bug) — see `docs/website/home-media-grid.md`'s open items.
-- `tests/visual.spec.ts` and `tests/a11y.spec.ts` snapshots are now stale against this session's UI
-  changes — not regenerated. `tests/layout.spec.ts` had its one hardcoded product slug updated.
-  Playwright's own webserver (port 3100 via `pnpm dev -- --port 3100`) failed to start in this
-  environment with an unrelated-looking arg-parsing error; verification this session used a
-  separate manual script against a dev server already running on port 3000 instead.
+- `cataplasma-ui-kit`'s `Profile` always renders a title/tagline row; with the Figma Bio node
+  having none, `title`/`taglines` are left empty, leaving an invisible empty `<p>` in the DOM —
+  not fixable from this repo (separate git-dependency package).
+- Eigodojo's "What's new?" card has a special Figma image crop/offset not reproduced — kept the
+  catalog's uniform `object-cover` instead (see decision log for reasoning).
+- Sidebar's "Prints" group links all 3 collections, including Big Moon Tiny Moon, per owner's
+  explicit request — even though Figma's own Nav still only links 2. Deliberate deviation, not a
+  gap.
+- Same stale-dev-server situation noted in the 2026-12-02 handover (port 3000 vs. Playwright's own
+  webserver) — not re-investigated this session.
+- `tests/visual.spec.ts`/`a11y.spec.ts` snapshots are now further stale against this session's
+  catalog/nav changes — still not regenerated.
 - `docs/notes/pieces.md` (untracked) — still unexplained/unresolved from a prior session; left
   alone again.
 
 ## Next task
-No single committed next step. Candidates: resolve the cart-entry-point gap on desktop; decide
-the `/shop?type=` dead-redirect question; write real pricing/variants once positioning lands; or
-regenerate the stale Playwright visual/a11y snapshots.
+No single committed next step. Candidates: regenerate stale Playwright visual/a11y snapshots;
+decide the About-vs-baka-gaijin-years duplicated-copy question (see tasks.md); write real
+pricing/variants once positioning lands; or add a "show title row" prop to `cataplasma-ui-kit`'s
+`Profile` to close the empty-row imperfection flagged above.
 
 ## Resume line
-"Read docs/agent/handover.md and docs/agent/tasks.md. The Home grid, penguin About video, desktop
-sidebar, and real product catalog all landed this session (see decision log, 2026-12-02). Next:
-check tasks.md for the open items — cart-entry-point gap on desktop and the stale Playwright
-snapshots are good places to start if the owner doesn't have a preference."
+"Read docs/agent/handover.md and docs/agent/tasks.md. The Home page content/images and sidebar
+nav were resynced to the owner's updated Store Figma file this session (see decision log,
+2026-12-03): new Big Moon Tiny Moon collection, refreshed Eigodojo catalog/copy, real bio and
+Contact links in the sidebar. Next: check tasks.md for open items — regenerating stale Playwright
+snapshots and the About/baka-gaijin-years duplicated-copy question are good places to start if the
+owner doesn't have a preference."
