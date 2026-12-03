@@ -2,17 +2,25 @@
 
 import { useRef, useState } from "react";
 import { Avatar, IconButton, NavGroup, NavLink, showModalWithoutRing, cx } from "cataplasma-ui-kit";
-import { legalLinks, mainLinks, profile } from "@/content/site";
+import { collectionLabels, collectionOrder } from "@/content/products";
+import { contactLinks, legalLinks, profile } from "@/content/site";
 
 const SLIDE_MS = 300;
 
 /**
  * Adapted from cataplasma-ui-kit's `MobileNav` (itself ported from cataplasma.net): same sticky
- * TopBar + slide-in SideMenu `<dialog>` structure and animation. Two differences, both because
- * there's no single-page "intro" to scroll past on a multi-route shop:
+ * TopBar + slide-in SideMenu `<dialog>` structure and animation. Differences, all because there's
+ * no single-page "intro" to scroll past on a multi-route shop:
  * - The identity (avatar/name/title) is always shown in the bar, not revealed only once an
  *   `#intro` section scrolls out of view (there's no such section outside the home page).
  * - Links are real routes, so closing the menu on click is enough — no scrollIntoView/pushState.
+ * Content below the identity now mirrors `SiteNav`'s structure (Prints/Contact pinned to the top,
+ * Legal stuff pinned to the bottom via `justify-between`) instead of the old single "Shop"
+ * (mainLinks) + "Legal" layout, so the two menus stay in sync. One deliberate addition `SiteNav`
+ * doesn't have: a standalone "About" link, since `/about` has no other nav entry point on this
+ * site (`SiteNav`'s `Profile` renders it with `showAbout={false}`) — dropping it here would make
+ * the page unreachable from navigation entirely. No "Cart" link either: cart is reachable instead
+ * via the floating `CartButton` (see `layout.tsx`), which replaces the old always-present link.
  */
 export function SiteMobileNav() {
   const dialogRef = useRef<HTMLDialogElement>(null);
@@ -71,7 +79,7 @@ export function SiteMobileNav() {
           shown ? "translate-x-0 backdrop:opacity-100" : "translate-x-full backdrop:opacity-0",
         )}
       >
-        <div className="relative flex h-full flex-col justify-center gap-xl px-lg py-2xl md:px-2xl">
+        <div className="relative flex h-full flex-col gap-xl px-lg py-2xl md:px-2xl">
           <IconButton
             icon="close"
             label="Close menu"
@@ -79,20 +87,41 @@ export function SiteMobileNav() {
             onClick={() => close()}
             className="absolute top-3 right-lg md:right-md"
           />
-          <NavGroup title="Shop">
-            {mainLinks.map((link) => (
-              <NavLink key={link.href} href={link.href} onClick={() => close(true)}>
-                {link.label}
-              </NavLink>
-            ))}
-          </NavGroup>
-          <NavGroup title="Legal">
-            {legalLinks.map((link) => (
-              <NavLink key={link.href} href={link.href} onClick={() => close(true)}>
-                {link.label}
-              </NavLink>
-            ))}
-          </NavGroup>
+          <nav aria-label="Main" className="flex min-h-0 flex-1 flex-col justify-between gap-xl">
+            <div className="flex flex-col gap-xl">
+              <p>
+                <NavLink href="/about" onClick={() => close(true)}>
+                  About
+                </NavLink>
+              </p>
+              <NavGroup title="Prints">
+                {collectionOrder.map((slug) => (
+                  <NavLink key={slug} href={`/#${slug}`} onClick={() => close(true)}>
+                    {collectionLabels[slug]}
+                  </NavLink>
+                ))}
+              </NavGroup>
+              <NavGroup title="Contact">
+                {contactLinks.map((link) => (
+                  <NavLink
+                    key={link.href}
+                    href={link.href}
+                    icon={link.icon}
+                    onClick={() => close(true)}
+                  >
+                    {link.label}
+                  </NavLink>
+                ))}
+              </NavGroup>
+            </div>
+            <NavGroup title="Legal stuff">
+              {legalLinks.map((link) => (
+                <NavLink key={link.href} href={link.href} onClick={() => close(true)}>
+                  {link.label}
+                </NavLink>
+              ))}
+            </NavGroup>
+          </nav>
         </div>
       </dialog>
     </>

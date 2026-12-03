@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Poppins } from "next/font/google";
 import { SiteNav } from "@/components/SiteNav";
 import { SiteMobileNav } from "@/components/SiteMobileNav";
+import { CartButton } from "@/components/CartButton";
 import { CookieConsentBanner } from "@/components/CookieConsentBanner";
 import "./globals.css";
 
@@ -41,6 +42,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body className="bg-canvas">
         <SiteNav />
         <SiteMobileNav />
+        <CartButton />
         <div className="lg:pl-105">
           <main className="flex min-h-screen flex-col bg-surface p-lg md:p-2xl lg:mx-auto lg:max-w-240">
             {children}

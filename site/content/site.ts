@@ -17,12 +17,6 @@ export const profile = {
 
 export const taglines: string[] = [];
 
-export const mainLinks = [
-  { href: "/", label: "Shop" },
-  { href: "/about", label: "About" },
-  { href: "/cart", label: "Cart" },
-];
-
 // Real values, confirmed against cataplasma.net's own live Contact links (Figma's Home nav
 // doesn't carry real hrefs — these buttons had none in the file).
 export const contactLinks = [
