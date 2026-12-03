@@ -1,6 +1,7 @@
 import Image from "next/image";
+import NextLink from "next/link";
 import { notFound } from "next/navigation";
-import { Container, Section } from "cataplasma-ui-kit";
+import { Container, Icon, Section } from "cataplasma-ui-kit";
 import { getProduct, products } from "@/content/products";
 import { ProductPurchasePanel } from "@/components/ProductPurchasePanel";
 
@@ -30,6 +31,13 @@ export default async function ProductPage({ params }: ProductPageProps) {
   return (
     <Section py="2xl">
       <Container>
+        <NextLink
+          href="/shop"
+          className="mb-lg inline-flex items-center gap-xs text-body"
+        >
+          <Icon name="caret-left" size={12} />
+          Back
+        </NextLink>
         <div className={`grid grid-cols-1 gap-2xl ${isLandscape ? "" : "sm:grid-cols-2"}`}>
           <div
             className={`relative overflow-hidden rounded-sm ${isLandscape ? "" : "aspect-square"}`}
