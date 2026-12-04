@@ -9,6 +9,12 @@ import { cx } from "cataplasma-ui-kit";
  * call, that only applies to Home/Store — every other route (cart, checkout, legal pages, product
  * detail) keeps the white surface. Picking the background here, in one shared wrapper, keeps
  * `layout.tsx` as the single source of truth instead of duplicating the surface chrome per page.
+ *
+ * `min-h-screen` keeps short pages full-height on mobile (no footer competing for space there).
+ * On desktop, `layout.tsx` wraps this in a `lg:flex lg:flex-col` column with `SiteFooter`, so
+ * `lg:min-h-0 lg:flex-1` lets this shrink and share height with the footer instead of forcing a
+ * full extra viewport above it — the footer then sits right after short content instead of a full
+ * screen below it, while still never rising above the viewport bottom (sticky-footer layout).
  */
 export function MainSurface({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
@@ -17,7 +23,7 @@ export function MainSurface({ children }: { children: React.ReactNode }) {
   return (
     <main
       className={cx(
-        "flex min-h-screen flex-col p-lg md:p-2xl lg:mx-auto lg:max-w-240",
+        "flex min-h-screen flex-col p-lg md:p-2xl lg:mx-auto lg:min-h-0 lg:max-w-240 lg:flex-1",
         isHome ? "bg-canvas" : "bg-surface",
       )}
     >
