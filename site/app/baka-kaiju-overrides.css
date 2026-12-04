@@ -42,6 +42,12 @@
   --color-accent-default: var(--teal-dark);
   --color-accent-hover: var(--teal-dark-hover);
 
+  /* Lighter teal for `.btn-solid-light`: same hue/saturation as `--teal-dark`, raised in lightness
+     as far as white-text-on-fill AA contrast allows (4.6:1 — see conversation, there's only ~0.1
+     of headroom above 4.5:1 at this hue/saturation). Only safe where the fill sits on a *white*
+     surface, not the dark nav/footer/overlay — use `--teal-dark` there instead. */
+  --teal-light: #18818c;
+
   /* New: white frame around product images (ProductCard). Not part of the kit's token set. */
   --image-border: #ffffff;
 }
@@ -59,6 +65,15 @@
   --color-bg-surface: var(--color-accent-default);
   --color-border-accent: var(--color-accent-default);
   --color-text-link: var(--white);
+}
+
+/* Lighter-teal variant of `.btn-solid`, for solid buttons that sit on the white page body
+   (CartView, ProductPurchasePanel) rather than the dark overlay (CookieConsentBanner, which keeps
+   the default `.btn-solid` teal-dark fill). Apply alongside `btn-solid`, after it, so this
+   override wins; hover feedback still comes from the shared white-wash rule above. */
+.btn-solid-light {
+  --color-bg-surface: var(--teal-light);
+  --color-border-accent: var(--teal-light);
 }
 
 /* Hover feedback for every solid/filled button (CartButton's `bg-accent`, `IconButton`'s filled

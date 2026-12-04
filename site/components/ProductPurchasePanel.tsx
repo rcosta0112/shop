@@ -37,7 +37,7 @@ export function ProductPurchasePanel({ product }: { product: Product }) {
       </p>
       <Button
         href="#"
-        className="btn-solid max-w-50"
+        className="btn-solid btn-solid-light max-w-50"
         onClick={(e) => (e.preventDefault(), handleAddToCart())}
       >
         Add to cart
