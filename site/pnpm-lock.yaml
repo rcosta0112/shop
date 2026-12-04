@@ -4,6 +4,11 @@ settings:
   autoInstallPeers: true
   excludeLinksFromLockfile: false
 
+patchedDependencies:
+  cataplasma-ui-kit@0.1.0:
+    hash: 4609adb6a1f0465e26b0ba65b4eff719e8cd6d8a070889cf68247acbf1afd383
+    path: patches/cataplasma-ui-kit@0.1.0.patch
+
 importers:
 
   .:
@@ -13,7 +18,7 @@ importers:
         version: 2.1.10(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
       cataplasma-ui-kit:
         specifier: git+https://github.com/rcosta0112/cataplasma-ui-kit.git#main
-        version: https://codeload.github.com/rcosta0112/cataplasma-ui-kit/tar.gz/a0a01d8d952b77c41115caa2c5c7c692cd5e83a5(next@16.3.8(@babel/core@7.29.16)(@playwright/test@1.65.2)(@types/node@22.20.7)(react-dom@19.2.8(react@19.2.8))(react@19.2.8))(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
+        version: https://codeload.github.com/rcosta0112/cataplasma-ui-kit/tar.gz/a0a01d8d952b77c41115caa2c5c7c692cd5e83a5(patch_hash=4609adb6a1f0465e26b0ba65b4eff719e8cd6d8a070889cf68247acbf1afd383)(next@16.3.8(@babel/core@7.29.16)(@playwright/test@1.65.2)(@types/node@22.20.7)(react-dom@19.2.8(react@19.2.8))(react@19.2.8))(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
       embla-carousel-react:
         specifier: ^8.6.0
         version: 8.6.0(react@19.2.8)
@@ -2838,7 +2843,7 @@ snapshots:
 
   caniuse-lite@1.0.30001829: {}
 
-  cataplasma-ui-kit@https://codeload.github.com/rcosta0112/cataplasma-ui-kit/tar.gz/a0a01d8d952b77c41115caa2c5c7c692cd5e83a5(next@16.3.8(@babel/core@7.29.16)(@playwright/test@1.65.2)(@types/node@22.20.7)(react-dom@19.2.8(react@19.2.8))(react@19.2.8))(react-dom@19.2.8(react@19.2.8))(react@19.2.8):
+  cataplasma-ui-kit@https://codeload.github.com/rcosta0112/cataplasma-ui-kit/tar.gz/a0a01d8d952b77c41115caa2c5c7c692cd5e83a5(patch_hash=4609adb6a1f0465e26b0ba65b4eff719e8cd6d8a070889cf68247acbf1afd383)(next@16.3.8(@babel/core@7.29.16)(@playwright/test@1.65.2)(@types/node@22.20.7)(react-dom@19.2.8(react@19.2.8))(react@19.2.8))(react-dom@19.2.8(react@19.2.8))(react@19.2.8):
     dependencies:
       '@phosphor-icons/react': 2.1.10(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
       embla-carousel-react: 8.6.0(react@19.2.8)

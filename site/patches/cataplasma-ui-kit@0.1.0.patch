@@ -1,0 +1,22 @@
+diff --git a/src/Icon.tsx b/src/Icon.tsx
+index 31e79dfae5a5177dc0f5d62c599343095aa6c69d..8ad74c2f5ebe818ae9a3b1bb92a786074aa32bb9 100644
+--- a/src/Icon.tsx
++++ b/src/Icon.tsx
+@@ -7,7 +7,7 @@ import {
+ } from "@phosphor-icons/react/dist/ssr";
+ import type { SVGProps } from "react";
+ 
+-/** Contact icons: Phosphor, Light weight (Figma Icon/Email, Icon/LinkedIn, Icon/Mastodon, Icon/Behance). */
++/** Contact icons: Phosphor, Regular weight (Figma Icon/Email, Icon/LinkedIn, Icon/Mastodon, Icon/Behance). */
+ const PHOSPHOR = {
+   email: EnvelopeSimple,
+   linkedin: LinkedinLogo,
+@@ -54,7 +54,7 @@ type IconProps = Omit<SVGProps<SVGSVGElement>, "viewBox"> & {
+ export function Icon({ name, size = 24, ...props }: IconProps) {
+   if (name in PHOSPHOR) {
+     const Glyph = PHOSPHOR[name as keyof typeof PHOSPHOR];
+-    return <Glyph size={size} weight="light" aria-hidden="true" focusable="false" {...props} />;
++    return <Glyph size={size} weight="regular" aria-hidden="true" focusable="false" {...props} />;
+   }
+   const icon: { viewBox: string; d: string; rotate?: number } = ICONS[name as keyof typeof ICONS];
+   const [, , w, h] = icon.viewBox.split(" ").map(Number);

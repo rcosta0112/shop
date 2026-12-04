@@ -24,6 +24,9 @@
   --teal: #72dce7;
   --teal-hover: #4fc3d1;
   --color-text-link-inverse: var(--teal);
+  /* NavLink's icon (sidebar/footer "Contact" group) only ever sits next to text-link-inverse on
+     the dark nav/footer — same token, so the icon always matches its own link's text color. */
+  --color-icon-accent: var(--teal);
 
   /* `--teal` only clears WCAG AA against the dark nav/footer/overlay surfaces (13:1) — against
      white it's 1.6:1. `--teal-dark`/`--teal-dark-hover` are the same hue+saturation, darkened in
@@ -34,7 +37,6 @@
   --teal-dark: #167983;
   --teal-dark-hover: #126169;
   --color-text-link: var(--teal-dark);
-  --color-icon-accent: var(--teal-dark);
   --color-border-accent: var(--teal-dark);
   --color-border-accent-hover: var(--teal-dark-hover);
   --color-accent-default: var(--teal-dark);
