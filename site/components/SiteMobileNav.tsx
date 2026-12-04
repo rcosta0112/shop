@@ -15,8 +15,9 @@ const SLIDE_MS = 300;
  *   `#intro` section scrolls out of view (there's no such section outside the home page).
  * - Links are real routes, so closing the menu on click is enough — no scrollIntoView/pushState.
  * Content below the identity now mirrors `SiteNav`'s structure (Prints/Contact pinned to the top,
- * Legal stuff pinned to the bottom via `justify-between`) instead of the old single "Shop"
- * (mainLinks) + "Legal" layout, so the two menus stay in sync. One deliberate addition `SiteNav`
+ * legal links pinned to the bottom via `justify-between`) instead of the old single "Shop"
+ * (mainLinks) + "Legal" layout, so the two menus stay in sync. The legal-links group renders
+ * without a heading, matching `SiteFooter`. One deliberate addition `SiteNav`
  * doesn't have: a standalone "About" link, since `/about` has no other nav entry point on this
  * site (`SiteNav`'s `Profile` renders it with `showAbout={false}`) — dropping it here would make
  * the page unreachable from navigation entirely. No "Cart" link either: cart is reachable instead
@@ -114,13 +115,15 @@ export function SiteMobileNav() {
                 ))}
               </NavGroup>
             </div>
-            <NavGroup title="Legal stuff">
+            <ul className="flex flex-col items-start gap-nav-item">
               {legalLinks.map((link) => (
-                <NavLink key={link.href} href={link.href} onClick={() => close(true)}>
-                  {link.label}
-                </NavLink>
+                <li key={link.href}>
+                  <NavLink href={link.href} onClick={() => close(true)}>
+                    {link.label}
+                  </NavLink>
+                </li>
               ))}
-            </NavGroup>
+            </ul>
           </nav>
         </div>
       </dialog>

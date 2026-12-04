@@ -26,7 +26,7 @@ export const contactLinks = [
 // docs/legal/portugal-specific.md §1); owner opted for a text-only sidebar entry, not the
 // official icon that DGC guidance otherwise asks for.
 export const legalLinks = [
-  { href: "/legal-notice", label: "Legal notice" },
+  { href: "/legal-notice", label: "Company info" },
   { href: "/terms", label: "Terms & conditions" },
   { href: "/shipping-returns", label: "Shipping & returns" },
   { href: "/privacy", label: "Privacy policy" },

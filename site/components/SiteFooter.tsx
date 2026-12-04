@@ -3,9 +3,10 @@ import { contactLinks, legalLinks } from "@/content/site";
 
 /**
  * Figma: Baka Kaiju Store page, "Footer" node (iUrwNx193V93fuD0vhkrT7, node 67:1230). Built from
- * the same `NavGroup`/`NavLink` pieces as `SiteNav` — the footer's "Contact"/"Legal stuff" groups
+ * the same `NavGroup`/`NavLink` pieces as `SiteNav` — the footer's "Contact"/legal-links groups
  * are the same data, just laid out horizontally on a dark band instead of the sidebar's vertical
- * stack. The Figma footer's "Prints" group is dropped per owner's request. Always dark
+ * stack. The legal-links group renders without a heading, unlike the sidebar's "Legal stuff"
+ * group. The Figma footer's "Prints" group is dropped per owner's request. Always dark
  * (`bg-canvas`), independent of the page surface behind it (`MainSurface` goes white on every
  * route but Home), since the Figma footer is dark on every page it appears on.
  */
@@ -25,13 +26,13 @@ export function SiteFooter() {
             Copyright 2026 Ricardo Costa{"\n"}All Rights Reserved
           </p>
         </div>
-        <NavGroup title="Legal stuff">
+        <ul className="flex flex-col items-start gap-nav-item">
           {legalLinks.map((link) => (
-            <NavLink key={link.href} href={link.href}>
-              {link.label}
-            </NavLink>
+            <li key={link.href}>
+              <NavLink href={link.href}>{link.label}</NavLink>
+            </li>
           ))}
-        </NavGroup>
+        </ul>
       </div>
     </footer>
   );
