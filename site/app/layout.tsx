@@ -7,9 +7,9 @@ import { CookieConsentBanner } from "@/components/CookieConsentBanner";
 import { MainSurface } from "@/components/MainSurface";
 import "./globals.css";
 
-// Figma's Baka Kaiju "PIXY" heading face isn't a Google Font and the only copy found online has
-// a conflicting license (see docs/website/website.md) — substituting Pixelify Sans everywhere
-// pixel-style headings are used, per owner's call, until PIXY is sourced legitimately.
+// Figma's Baka Kaiju "PIXELIFY" heading face isn't a Google Font and the only copy found online
+// has a conflicting license (see docs/website/website.md) — substituting Pixelify Sans everywhere
+// pixel-style headings are used, per owner's call, until PIXELIFY is sourced legitimately.
 const pixelifySans = Pixelify_Sans({
   variable: "--font-pixelify-sans",
   subsets: ["latin", "latin-ext"],

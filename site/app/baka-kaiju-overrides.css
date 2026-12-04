@@ -15,7 +15,7 @@
      font-family slot, so this has to be layered on via explicit selectors instead of a token. */
   --font-sans: var(--font-ibm-plex-mono), monospace;
 
-  /* Figma's "PIXY" pixel face isn't available (not a Google Font, license unclear — see
+  /* Figma's "PIXELIFY" pixel face isn't available (not a Google Font, license unclear — see
      docs/website/website.md) — Pixelify Sans substitutes everywhere, per owner's call. */
   --font-heading-pixel: var(--font-pixelify-sans), sans-serif;
 
@@ -39,4 +39,50 @@
 .text-heading-nav,
 .text-heading-bar {
   font-family: var(--font-heading-pixel);
+}
+
+/* Scrollbars: solid gray (--gray-500) thumb over black (--black) track, per owner's call.
+   Sidebar (`.sidebar-scroll`, SiteNav) gets a thinner bar than the page's main scrollbar. */
+html {
+  scrollbar-color: var(--gray-500) var(--black);
+  scrollbar-width: thin; /* ~4px in Firefox; exact width is set via ::-webkit-scrollbar below */
+}
+
+html::-webkit-scrollbar {
+  width: 4px;
+}
+
+html::-webkit-scrollbar-track {
+  background: var(--black);
+}
+
+html::-webkit-scrollbar-thumb {
+  background: var(--gray-500);
+  border-radius: 0;
+}
+
+html::-webkit-scrollbar-button {
+  display: none;
+}
+
+.sidebar-scroll {
+  scrollbar-color: var(--gray-500) var(--black);
+  scrollbar-width: thin;
+}
+
+.sidebar-scroll::-webkit-scrollbar {
+  width: 2px;
+}
+
+.sidebar-scroll::-webkit-scrollbar-track {
+  background: var(--black);
+}
+
+.sidebar-scroll::-webkit-scrollbar-thumb {
+  background: var(--gray-500);
+  border-radius: 0;
+}
+
+.sidebar-scroll::-webkit-scrollbar-button {
+  display: none;
 }

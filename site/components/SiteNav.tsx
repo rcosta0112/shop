@@ -28,7 +28,7 @@ import { contactLinks, legalLinks, profile } from "@/content/site";
  */
 export function SiteNav() {
   return (
-    <header className="hidden bg-nav lg:fixed lg:inset-y-0 lg:left-0 lg:z-10 lg:flex lg:w-105 lg:flex-col lg:gap-2xl lg:overflow-y-auto lg:p-3xl nav-compact:lg:py-2xl">
+    <header className="sidebar-scroll hidden bg-nav lg:fixed lg:inset-y-0 lg:left-0 lg:z-10 lg:flex lg:w-105 lg:flex-col lg:gap-2xl lg:overflow-y-auto lg:p-3xl nav-compact:lg:py-2xl">
       <div className="flex flex-col gap-sm">
         <BakaKaijuLogo className="mb-xs w-full" />
         <p className="text-body text-inverse whitespace-pre-wrap">{profile.intro}</p>
