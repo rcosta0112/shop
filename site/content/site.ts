@@ -1,21 +1,18 @@
 import avatar from "./media/common/rcosta-avatar.jpg";
 
-// Bio copy carried over verbatim from the Store Figma file's "Desktop – 1440 · Home" Nav/Bio
-// node — real owner copy, not lorem ipsum. That Bio instance has no title/tagline row (just
-// avatar, name, and this one intro paragraph), unlike cataplasma.net's own Profile usage — so
-// `title`/`taglines` are left empty rather than inventing placeholder text for a row Figma
-// doesn't show. `Profile` still renders that row unconditionally (no "hide title" prop), so an
-// empty, invisible row remains in the DOM — a known, flagged imperfection, not a bug to silently
-// work around in this repo (`Profile` lives in the separate `cataplasma-ui-kit` package).
+// Bio copy carried over verbatim from the Baka Kaiju Figma's "Store" page, Nav/Bio node
+// (iUrwNx193V93fuD0vhkrT7, node 36:591) — real owner copy, not lorem ipsum. That Bio node has no
+// avatar photo/name heading at all (just the logo wordmark + this intro, rendered as one
+// paragraph with a blank line in the middle) — see `SiteNav`'s bespoke Bio block, which doesn't
+// use the kit's `Profile` component for this reason. `name`/`avatar` are kept here (still used by
+// `SiteMobileNav`'s sticky bar, which has no Baka Kaiju mobile mockup yet to replace it with).
 export const profile = {
   name: "Ricardo Costa",
   title: "",
   intro:
-    "This page has my recent illustration work. Done mostly in Blender with some bits of Photoshop and Figma here and there.",
+    "This page has some of my illustration work. It’s all done in Blender with some bits of Photoshop and Figma here and there.\n\nThe prints are really nice.",
   avatar,
 };
-
-export const taglines: string[] = [];
 
 // Real values, confirmed against cataplasma.net's own live Contact links (Figma's Home nav
 // doesn't carry real hrefs — these buttons had none in the file).

@@ -1,64 +1,70 @@
-# Handover — 2026-12-03 (session 16)
+# Handover — 2026-12-04 (session 18)
 
 Read this first in a new session. Decision history: [decision-log.md](decision-log.md). Active work: [tasks.md](tasks.md). Owner profile/house rules: [context.md](context.md).
 
 ## Where we are
-Code session in `site/`. The owner updated the Store Figma file's "Desktop – 1440 · Home" frame
-since the 2026-12-02 session (new collection, new Eigodojo art, visible nav group headings, real
-bio copy) and asked for the Home page content and images to be resynced to match.
+Owner is rebranding the shop as **Baka Kaiju**, independent of Studio Cataplasma, with a new
+Figma file ([iUrwNx193V93fuD0vhkrT7](https://www.figma.com/design/iUrwNx193V93fuD0vhkrT7/Baka-Kaiju),
+still being updated in a separate session). This session ported what the new Figma file currently
+shows: fonts, colors, logo, the `ProductCard` component, and page copy — not a new component
+library yet, per owner's explicit "copy what we can for now, update the design system later."
 
 ## Done this session
-- **New collection: Big Moon Tiny Moon.** Added to `content/products.ts` (5 products) and
-  `content/home.ts` (real narrative Description copy), linked from the sidebar's "Prints" group.
-- **Eigodojo refresh.** Added 3 new real products (Ami drinks coffee ×2, Bunny on the phone —
-  downloaded from Figma), dropped the now-gone "Let's densha!" duplicate, recalculated
-  `aspectRatio` for the 3 cards that kept their image but got a new Figma box size, and replaced
-  its placeholder Description with the real "educational app" copy.
-- **Baka-gaijin-years copy fix.** Corrected one word drift against Figma's verbatim text. Added a
-  `title` field to `collectionCopy` so section headings can carry Figma's exact text even where it
-  differs from the nav link label (hyphenated heading vs. unhyphenated nav link — both kept as
-  Figma actually has them).
-- **Sidebar nav rebuilt.** Real "Ricardo Costa" bio (replacing lorem ipsum placeholder);
-  `SiteNav.tsx`'s "Prints"/"Contact"/"Legal stuff" groups switched from plain `<ul>`s to the kit's
-  `NavGroup` since Figma now shows their headings; new "Contact" group (Email, Mastodon — real
-  hrefs confirmed from cataplasma.net's own live site, not in the Figma file); dropped the
-  "About me" link entirely (gone from Figma's current Bio node).
-- **Images.** Downloaded every referenced Figma asset, byte-diffed against the existing catalog,
-  and only added genuinely new files — baka-gaijin-years' 4 images and 3 of Eigodojo's 6 were
-  confirmed unchanged and left alone. Kept the existing high-res `rcosta-avatar.jpg` over Figma's
-  own tiny 80×76 export of the same photo.
-- Full detail in decision log: "Home page content and sidebar nav resynced to the owner's updated
-  Store Figma file" (2026-12-03).
-- Verified via `tsc --noEmit`, `eslint` (both clean), and a throwaway Playwright screenshot script
-  against the dev server already running on port 3000.
-- Committed and pushed at the owner's explicit request: `6ce232f`.
+- Fonts: Poppins/Poppins Italic → IBM Plex Mono (body/price/links) + Pixelify Sans (pixel-style
+  headings), via `next/font/google` in `layout.tsx` plus a new local override file
+  (`app/baka-kaiju-overrides.css`) layered on `cataplasma-ui-kit`'s tokens.
+- Colors: links/icons switched coral → teal (`#72dce7`), same override file.
+- Logo: new pixel wordmark SVG (`content/media/common/baka-kaiju-logo.svg`) replaces the sidebar's
+  photo avatar + name; `SiteNav`'s Bio block no longer uses the kit's `Profile` (structurally
+  couldn't express the new logo-only Bio) — built directly instead.
+- `ProductCard` rebuilt to match the new Figma component: 12px solid white border around the
+  image, Pixelify Sans title, IBM Plex Mono price.
+- Home page (`/`) now runs on the dark canvas end-to-end, matching the new Figma — every other
+  route keeps the white surface. Done via a route-aware wrapper (`components/MainSurface.tsx`),
+  not by duplicating `layout.tsx`'s chrome per page.
+- Bio intro copy and site `<title>`/meta updated to Baka Kaiju's current text; collection
+  names/nav/Home copy were already in sync with this Figma file from the 2026-12-03 resync.
+- Two decisions checked with the owner before implementing (both affected scope materially):
+  dark canvas applies to Home only, not site-wide; Pixelify Sans substitutes for the
+  unavailable/unlicensed "PIXY" heading font.
+- Verified: `tsc --noEmit` clean, `eslint` clean (pre-existing failures are in untouched legal
+  pages), Playwright screenshots of `/`, `/privacy`, `/shop/broth-is-the-soul-of-ramen`, `/cart`.
+- Full detail + everything flagged: decision log "Baka Kaiju rebrand: fonts, colors, logo, and
+  `ProductCard` ported..." (2026-12-04) and `../website/website.md#baka-kaiju-rebrand-2026-12-04`.
 
 ## Not done / explicitly flagged
-- `cataplasma-ui-kit`'s `Profile` always renders a title/tagline row; with the Figma Bio node
-  having none, `title`/`taglines` are left empty, leaving an invisible empty `<p>` in the DOM —
-  not fixable from this repo (separate git-dependency package).
-- Eigodojo's "What's new?" card has a special Figma image crop/offset not reproduced — kept the
-  catalog's uniform `object-cover` instead (see decision log for reasoning).
-- Sidebar's "Prints" group links all 3 collections, including Big Moon Tiny Moon, per owner's
-  explicit request — even though Figma's own Nav still only links 2. Deliberate deviation, not a
-  gap.
-- Same stale-dev-server situation noted in the 2026-12-02 handover (port 3000 vs. Playwright's own
-  webserver) — not re-investigated this session.
-- `tests/visual.spec.ts`/`a11y.spec.ts` snapshots are now further stale against this session's
-  catalog/nav changes — still not regenerated.
-- `docs/notes/pieces.md` (untracked) — still unexplained/unresolved from a prior session; left
-  alone again.
+- **PIXY font license unresolved** — Pixelify Sans is a stand-in everywhere, owner's call, until
+  real font files + cleared license show up.
+- **`--color-accent-default` (coral) left unconfirmed** — nothing in the new Figma renders it;
+  unclear if intentional or an unedited leftover from Cataplasma.
+- **Still depends on `cataplasma-ui-kit`** — "completely independent... separate component
+  library" (owner's stated goal) isn't true at the code level yet; this session only overrides the
+  shared kit's tokens from outside. Building the real independent kit is its own project.
+- **Not covered by the current Figma file**: mobile nav/top bar (still old avatar), product detail
+  page, cart/checkout, buttons/CTAs — all still inherited Cataplasma coral/white surface. Left
+  alone rather than guessed at; needs Figma mockups first.
+- **Typography sizes not ported**, only families (Figma's body text is 16px/24 vs. the kit's 14px
+  `--text-body` token).
+- **Collection/brand name collision**: the shop is "Baka Kaiju"; so is one of its three Home
+  collections (renamed 2026-12-03, before the shop rebrand was decided). Owner's call.
+- `ProductCard`'s Figma-spec 12px transparent "card padding" ring wasn't reproduced (only the
+  white border was) — would add ~24px/card beyond what `SkylineGrid`'s packing math expects.
+- Unrelated to this session, still open from before: `cataplasma-ui-kit` PR #1 (NavLink/Link →
+  `next/link`) not yet merged/pulled in; stale Playwright visual/a11y snapshots; real
+  pricing/variants; see tasks.md for the full standing backlog.
 
 ## Next task
-No single committed next step. Candidates: regenerate stale Playwright visual/a11y snapshots;
-decide the About-vs-baka-gaijin-years duplicated-copy question (see tasks.md); write real
-pricing/variants once positioning lands; or add a "show title row" prop to `cataplasma-ui-kit`'s
-`Profile` to close the empty-row imperfection flagged above.
+No single committed next step from the owner. Immediate candidates: resolve the PIXY font
+licensing question, confirm the accent-coral question, or extend this rebrand pass to the pages
+the current Figma file doesn't cover yet (mobile nav, product detail, cart) once those get Figma
+mockups. Otherwise see tasks.md's standing backlog.
 
 ## Resume line
-"Read docs/agent/handover.md and docs/agent/tasks.md. The Home page content/images and sidebar
-nav were resynced to the owner's updated Store Figma file this session (see decision log,
-2026-12-03): new Big Moon Tiny Moon collection, refreshed Eigodojo catalog/copy, real bio and
-Contact links in the sidebar. Next: check tasks.md for open items — regenerating stale Playwright
-snapshots and the About/baka-gaijin-years duplicated-copy question are good places to start if the
-owner doesn't have a preference."
+"Read docs/agent/handover.md and docs/agent/tasks.md. Last session (2026-12-04) ported the Baka
+Kaiju rebrand's fonts (IBM Plex Mono + Pixelify Sans), colors (teal links), logo, and ProductCard
+from the new Baka Kaiju Figma file (iUrwNx193V93fuD0vhkrT7) into the existing cataplasma-ui-kit-
+based site, via local CSS overrides rather than forking the kit — per owner's 'copy what we can
+for now' instruction. Home page is now dark-canvas end-to-end; every other route still uses the
+white surface. Full flag list (PIXY font license, accent-coral question, component-library
+independence, pages not yet covered by Figma) is in docs/website/website.md's Baka Kaiju rebrand
+section and tasks.md. Next: pick one of those, or check tasks.md's standing backlog."

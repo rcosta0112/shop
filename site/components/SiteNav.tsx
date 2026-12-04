@@ -1,6 +1,7 @@
-import { NavGroup, NavLink, Profile } from "cataplasma-ui-kit";
+import { NavGroup, NavLink } from "cataplasma-ui-kit";
+import { BakaKaijuLogo } from "@/components/BakaKaijuLogo";
 import { collectionLabels, collectionOrder } from "@/content/products";
-import { contactLinks, legalLinks, profile, taglines } from "@/content/site";
+import { contactLinks, legalLinks, profile } from "@/content/site";
 
 /**
  * Store Figma's "Desktop – 1440 · Home" Nav frame (not cataplasma-ui-kit's generic portfolio
@@ -19,11 +20,19 @@ import { contactLinks, legalLinks, profile, taglines } from "@/content/site";
  * Per decision log ("Confirmed the store's direction..."): the sidebar having no "Shop"/Cart
  * link is confirmed intentional in the design, not a gap to fill in — cart is reachable instead
  * via the floating `CartButton` (see `layout.tsx`).
+ *
+ * Bio block: Baka Kaiju's Figma Bio swaps the kit's generic `Profile` (circular photo avatar +
+ * name heading + optional title/tagline/about-link) for a logo wordmark + intro paragraph only —
+ * structurally different enough from what `Profile` renders that reusing it isn't possible here;
+ * built directly instead. See docs/website/website.md for the rebrand write-up.
  */
 export function SiteNav() {
   return (
     <header className="hidden bg-nav lg:fixed lg:inset-y-0 lg:left-0 lg:z-10 lg:flex lg:w-105 lg:flex-col lg:gap-2xl lg:overflow-y-auto lg:p-3xl nav-compact:lg:py-2xl">
-      <Profile {...profile} taglines={taglines} aboutHref="/about" showAbout={false} />
+      <div className="flex flex-col gap-sm">
+        <BakaKaijuLogo className="mb-xs w-full" />
+        <p className="text-body text-inverse whitespace-pre-wrap">{profile.intro}</p>
+      </div>
       <nav aria-label="Main" className="flex min-h-0 flex-1 flex-col justify-between">
         <div className="flex flex-col gap-2xl">
           <NavGroup title="Prints">

@@ -1,0 +1,42 @@
+/*
+ * Baka Kaiju rebrand — local overrides layered on top of cataplasma-ui-kit's tokens.
+ *
+ * The shop is being rebranded independently of Studio Cataplasma and will eventually get its
+ * own component library/design system (see docs/website/website.md). Until that exists, this
+ * file patches the shared kit's CSS custom properties and typography utility classes from the
+ * outside rather than forking it — "copy what we can for now, update the design system later"
+ * per the owner's call. Source: Baka Kaiju Figma (iUrwNx193V93fuD0vhkrT7), "Store" + "Color
+ * Applications" pages, 2026-12-04.
+ */
+
+:root {
+  /* The kit's single `--font-sans` role becomes Baka Kaiju's body/label/price/link face.
+     Headings get their own face below — the kit's type-style tokens don't have a per-style
+     font-family slot, so this has to be layered on via explicit selectors instead of a token. */
+  --font-sans: var(--font-ibm-plex-mono), monospace;
+
+  /* Figma's "PIXY" pixel face isn't available (not a Google Font, license unclear — see
+     docs/website/website.md) — Pixelify Sans substitutes everywhere, per owner's call. */
+  --font-heading-pixel: var(--font-pixelify-sans), sans-serif;
+
+  /* New accent: links/icons are teal in the Baka Kaiju Figma, not the inherited Cataplasma
+     coral. `--color-accent-default` (#f2727f) is left as-is — nothing in the new Figma actually
+     renders it, so it's unclear whether it's an intentional holdover or just unedited; flagged
+     in docs/website/website.md rather than guessed at. */
+  --teal: #72dce7;
+  --teal-hover: #4fc3d1;
+  --color-text-link-inverse: var(--teal);
+  --color-icon-accent: var(--teal);
+  --color-accent-hover: var(--teal-hover);
+
+  /* New: white frame around product images (ProductCard). Not part of the kit's token set. */
+  --image-border: #ffffff;
+}
+
+/* Heading-style utilities switch to the pixel face; everything else inherits --font-sans (mono). */
+.text-heading-project,
+.text-heading-name,
+.text-heading-nav,
+.text-heading-bar {
+  font-family: var(--font-heading-pixel);
+}

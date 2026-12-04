@@ -19,13 +19,13 @@ export default function Home() {
                 id={slug}
                 className="flex w-full flex-col gap-lg"
               >
-                <h2 className="text-heading-project">{copy.title}</h2>
+                <h2 className="text-heading-project text-inverse">{copy.title}</h2>
                 <CollectionGrid products={collectionProducts} />
                 <div className="grid w-full gap-x-2xl gap-y-md pb-lg sm:grid-cols-[1.4fr_2.5fr]">
-                  <p className="text-body">{copy.note}</p>
+                  <p className="text-body text-inverse">{copy.note}</p>
                   <div className="flex max-w-[59ch] flex-col gap-paragraph">
                     {copy.body.map((paragraph, i) => (
-                      <p key={i} className="text-body">
+                      <p key={i} className="text-body text-inverse">
                         {paragraph}
                       </p>
                     ))}
@@ -46,12 +46,12 @@ export default function Home() {
                 />
               </div>
             </div>
-            <h2 className="text-heading-project">{about.title}</h2>
+            <h2 className="text-heading-project text-inverse">{about.title}</h2>
             <div className="grid w-full gap-x-2xl gap-y-md pb-lg sm:grid-cols-[1.4fr_2.5fr]">
-              <p className="text-body">{about.note}</p>
+              <p className="text-body text-inverse">{about.note}</p>
               <div className="flex max-w-[59ch] flex-col gap-paragraph">
                 {about.body.map((paragraph, i) => (
-                  <p key={i} className="text-body">
+                  <p key={i} className="text-body text-inverse">
                     {paragraph}
                   </p>
                 ))}
