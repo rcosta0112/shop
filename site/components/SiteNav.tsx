@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { NavGroup, NavLink } from "cataplasma-ui-kit";
 import { BakaKaijuLogo } from "@/components/BakaKaijuLogo";
 import { collectionLabels, collectionOrder } from "@/content/products";
@@ -32,7 +33,9 @@ export function SiteNav() {
   return (
     <header className="sidebar-scroll hidden bg-nav lg:fixed lg:inset-y-0 lg:left-0 lg:z-10 lg:flex lg:w-105 lg:flex-col lg:gap-2xl lg:overflow-y-auto lg:p-3xl nav-compact:lg:py-2xl">
       <div className="flex flex-col gap-sm">
-        <BakaKaijuLogo className="mb-xs w-full" />
+        <Link href="/" className="mb-xs block w-full">
+          <BakaKaijuLogo className="w-full" />
+        </Link>
         <p className="text-body text-inverse whitespace-pre-wrap">{profile.intro}</p>
       </div>
       <nav aria-label="Main" className="flex min-h-0 flex-1 flex-col gap-2xl">

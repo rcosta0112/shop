@@ -19,18 +19,62 @@
      docs/website/website.md) — Pixelify Sans substitutes everywhere, per owner's call. */
   --font-heading-pixel: var(--font-pixelify-sans), sans-serif;
 
-  /* New accent: links/icons are teal in the Baka Kaiju Figma, not the inherited Cataplasma
-     coral. `--color-accent-default` (#f2727f) is left as-is — nothing in the new Figma actually
-     renders it, so it's unclear whether it's an intentional holdover or just unedited; flagged
-     in docs/website/website.md rather than guessed at. */
+  /* New accent: links/icons/button borders are teal everywhere in the Baka Kaiju Figma, not the
+     inherited Cataplasma coral — on light and dark surfaces alike. */
   --teal: #72dce7;
   --teal-hover: #4fc3d1;
   --color-text-link-inverse: var(--teal);
-  --color-icon-accent: var(--teal);
+
+  /* `--teal` only clears WCAG AA against the dark nav/footer/overlay surfaces (13:1) — against
+     white it's 1.6:1. `--teal-dark`/`--teal-dark-hover` are the same hue+saturation, darkened in
+     HSL lightness only, for every token below that renders on the white page body (text links,
+     button borders/text, filled icon buttons): 5.1:1 on white. `CookieConsentBanner`'s Button
+     sits on the dark overlay but uses `.btn-solid` (below) — its own solid fill, not the
+     surrounding surface, is what the text needs contrast against, so no dark-surface exception
+     is needed there. */
+  --teal-dark: #167983;
+  --teal-dark-hover: #126169;
+  --color-text-link: var(--teal-dark);
+  --color-icon-accent: var(--teal-dark);
+
+  /* Buttons (Button/.btn-solid, VariantPicker, QuantityStepper, IconButton, CartButton) use the
+     light `--teal` instead, per owner's call — the darker shade above is for text links only.
+     Note: this reopens the WCAG gap `--teal-dark` existed to close — light `--teal` is ~1.6:1 on
+     white, under the 3:1 non-text minimum for borders/icons and the 4.5:1 text minimum for the
+     white-on-teal `.btn-solid`/CartButton fill. Flagged, not silently "fixed", since it's a
+     visual call the owner made knowingly. */
+  --color-border-accent: var(--teal);
+  --color-border-accent-hover: var(--teal-hover);
+  --color-accent-default: var(--teal);
   --color-accent-hover: var(--teal-hover);
 
   /* New: white frame around product images (ProductCard). Not part of the kit's token set. */
   --image-border: #ffffff;
+}
+
+/* Solid-teal Button variant (Figma has no CTA mockup yet — see docs/website/website.md — so this
+   is a local addition, not a Figma-sourced style). The kit's default Button is an outline: teal
+   border/text on a white fill (`border-accent text-link` over `bg-surface`). Next to genuinely
+   black text/borders elsewhere on the page, `--teal-dark`'s outline reads too close to black at
+   button size — a solid fill reads as "teal" unambiguously regardless of how dark the accent is.
+   Apply via `className="btn-solid"` alongside `Button`; redefines the same tokens the component
+   already reads (`--color-bg-surface`, `--color-border-accent`, `--color-text-link`) rather than
+   fighting its baked-in `bg-surface`/`text-link` classes, which `cx` can't override cleanly (see
+   Button.tsx's own comment on why colours are set per-state instead of merged). */
+.btn-solid {
+  --color-bg-surface: var(--color-accent-default);
+  --color-border-accent: var(--color-accent-default);
+  --color-text-link: var(--white);
+}
+
+/* Hover feedback for every solid/filled button (CartButton's `bg-accent`, `IconButton`'s filled
+   variant, and `.btn-solid` above): a flat 5%-opacity white wash layered over whatever's already
+   there, instead of a second named hover color per fill. Layering as `background-image` (not
+   `background-color`) means it composites on top of each button's own hover color-swap
+   (`hover:bg-accent-hover`) rather than fighting it. */
+.bg-accent:hover,
+.btn-solid:hover {
+  background-image: linear-gradient(rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.05));
 }
 
 /* Heading-style utilities switch to the pixel face; everything else inherits --font-sans (mono). */
@@ -85,4 +129,13 @@ html::-webkit-scrollbar-button {
 
 .sidebar-scroll::-webkit-scrollbar-button {
   display: none;
+}
+
+/* Tailwind v4's preflight dropped the v3 default that gave `<button>` a pointer cursor (buttons
+   now get the browser's native "default" arrow, matching platform convention) — restored here
+   since every clickable button on this site (QuantityStepper, VariantPicker, CartView's Remove,
+   IconButton, dialog-close, etc.) is a plain `<button>`, not an `<a>` (which is already a pointer
+   natively). Excludes `disabled` so disabled buttons keep the platform's "not-allowed" affordance. */
+button:not(:disabled) {
+  cursor: pointer;
 }

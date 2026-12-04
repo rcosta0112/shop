@@ -1,12 +1,13 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Button } from "cataplasma-ui-kit";
+import { Button, cx } from "cataplasma-ui-kit";
 
 const STORAGE_KEY = "print-shop:cookie-consent";
 
 export function CookieConsentBanner() {
   const [visible, setVisible] = useState(false);
+  const [closing, setClosing] = useState(false);
 
   useEffect(() => {
     // Reads localStorage (unavailable during SSR), so this can't be a lazy useState initializer.
@@ -14,10 +15,10 @@ export function CookieConsentBanner() {
     setVisible(window.localStorage.getItem(STORAGE_KEY) === null);
   }, []);
 
-  function choose(e: React.MouseEvent, value: "necessary-only" | "all") {
+  function acknowledge(e: React.MouseEvent) {
     e.preventDefault();
-    window.localStorage.setItem(STORAGE_KEY, value);
-    setVisible(false);
+    window.localStorage.setItem(STORAGE_KEY, "acknowledged");
+    setClosing(true);
   }
 
   if (!visible) return null;
@@ -26,20 +27,18 @@ export function CookieConsentBanner() {
     <div
       role="dialog"
       aria-label="Cookie consent"
-      className="fixed inset-x-0 bottom-0 z-20 flex flex-wrap items-center justify-between gap-md border-t border-disabled/30 bg-surface p-md text-caption text-primary"
+      className={cx(
+        "fixed inset-x-0 bottom-0 z-20 m-10 flex flex-wrap items-center justify-between gap-md rounded-[12px] bg-overlay py-md pr-md pl-xl text-caption text-inverse shadow-[0_2px_12px_rgba(0,0,0,0.12)] transition-transform duration-300 ease-in lg:inset-x-auto lg:left-105 lg:right-0",
+        closing ? "translate-y-[calc(100%+40px)]" : "translate-y-0",
+      )}
+      onTransitionEnd={() => closing && setVisible(false)}
     >
-      <p className="max-w-[60ch]">
-        We use strictly-necessary cookies to run this site, and optional cookies for analytics —
-        only loaded if you accept them.
+      <p className="whitespace-nowrap">
+        We only use strictly-necessary cookies to run this site — no analytics cookies, ever.
       </p>
-      <div className="flex gap-sm">
-        <Button href="#" onClick={(e) => choose(e, "necessary-only")}>
-          Necessary only
-        </Button>
-        <Button href="#" onClick={(e) => choose(e, "all")}>
-          Accept all
-        </Button>
-      </div>
+      <Button href="#" className="btn-solid" onClick={acknowledge}>
+        Got it
+      </Button>
     </div>
   );
 }

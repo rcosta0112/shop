@@ -27,7 +27,7 @@ export function CartView() {
     return (
       <Stack gap="md">
         <p>Your cart is empty.</p>
-        <Button href="/" className="max-w-50">
+        <Button href="/" className="btn-solid max-w-50">
           Browse the shop
         </Button>
       </Stack>
@@ -63,7 +63,7 @@ export function CartView() {
       </Stack>
       <div className="flex items-center justify-between">
         <p className="text-heading-name">Subtotal: €{cartSubtotal(items).toFixed(2)}</p>
-        <Button href="/checkout/success">Proceed to checkout</Button>
+        <Button href="/checkout/success" className="btn-solid">Proceed to checkout</Button>
       </div>
       <p className="text-caption">
         Checkout wires up to Stripe in a later step — this placeholder goes straight to the

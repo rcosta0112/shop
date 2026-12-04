@@ -25,8 +25,10 @@ export function VariantPicker({ variants, selectedId, onSelect }: VariantPickerP
               aria-checked={selected}
               onClick={() => onSelect(variant.id)}
               className={cx(
-                "min-w-10 rounded-sm border px-3.75 py-xs text-label",
-                selected ? "border-accent text-link" : "border-disabled text-primary",
+                "min-w-10 rounded-sm border border-accent px-3.75 py-xs text-label",
+                // `text-accent` (button accent, light teal), not `text-link` (text-link token,
+                // kept darker for actual hyperlinks) — this is a button, not a link.
+                selected ? "text-accent" : "text-primary",
               )}
             >
               {variant.label}
