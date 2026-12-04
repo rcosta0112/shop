@@ -23,7 +23,7 @@ export function MainSurface({ children }: { children: React.ReactNode }) {
   return (
     <main
       className={cx(
-        "flex min-h-screen flex-col p-lg md:p-2xl lg:mx-auto lg:min-h-0 lg:max-w-240 lg:flex-1",
+        "flex min-h-screen flex-col p-lg md:p-2xl lg:mx-auto lg:min-h-0 lg:w-full lg:max-w-240 lg:flex-1",
         isHome ? "bg-canvas" : "bg-surface",
       )}
     >

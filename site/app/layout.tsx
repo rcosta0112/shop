@@ -41,6 +41,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
+      data-scroll-behavior="smooth"
       className={`${pixelifySans.variable} ${ibmPlexMono.variable} antialiased`}
     >
       <body className="bg-canvas">

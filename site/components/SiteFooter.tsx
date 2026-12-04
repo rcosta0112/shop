@@ -14,7 +14,7 @@ import { contactLinks, legalLinks } from "@/content/site";
  */
 export function SiteFooter() {
   return (
-    <footer className="bg-canvas px-lg pt-4xl pb-2xl md:px-2xl lg:mx-auto lg:max-w-240">
+    <footer className="bg-canvas px-lg pt-4xl pb-2xl md:px-2xl lg:mx-auto lg:w-full lg:max-w-240">
       <div className="flex flex-col items-start justify-between gap-2xl lg:flex-row">
         <div className="flex flex-col items-start gap-2xl">
           <div className="flex flex-col items-start gap-2xl sm:flex-row sm:gap-3xl">
