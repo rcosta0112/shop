@@ -26,9 +26,9 @@ export function VariantPicker({ variants, selectedId, onSelect }: VariantPickerP
               onClick={() => onSelect(variant.id)}
               className={cx(
                 "min-w-10 rounded-sm border border-accent px-3.75 py-xs text-label",
-                // `text-accent` (button accent, light teal), not `text-link` (text-link token,
-                // kept darker for actual hyperlinks) — this is a button, not a link.
-                selected ? "text-accent" : "text-primary",
+                // Selected: solid teal fill, white text — the "teal button" treatment, same as
+                // Add to cart. Unselected: outline only, so the selected size still reads as chosen.
+                selected ? "bg-accent text-icon-inverse" : "text-primary",
               )}
             >
               {variant.label}
