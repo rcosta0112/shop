@@ -18,9 +18,7 @@ export default function Home() {
                 className="flex w-full flex-col gap-lg"
               >
                 <h2 className="text-heading-project text-inverse">{copy.title}</h2>
-                <div className="-mx-lg md:-mx-2xl">
-                  <CollectionGrid products={collectionProducts} />
-                </div>
+                <CollectionGrid products={collectionProducts} />
                 <div className="grid w-full gap-x-2xl gap-y-md pb-lg sm:grid-cols-[1.4fr_2.5fr]">
                   <p className="text-body text-inverse">{copy.note}</p>
                   <div className="flex max-w-[59ch] flex-col gap-paragraph">
