@@ -1,0 +1,40 @@
+import Link from "next/link";
+import { NavGroup, NavLink } from "cataplasma-ui-kit";
+import { BakaKaijuLogo } from "@/components/BakaKaijuLogo";
+import { collectionLabels, collectionOrder } from "@/content/products";
+import { contactLinks, profile } from "@/content/site";
+
+/**
+ * Same sidebar as the real site's `SiteNav` (same logo, bio copy, NavGroup/NavLink components
+ * and tokens) — not a new design. The one difference: "Prints" links are same-page anchors
+ * (`#slug`) instead of `/#slug`, since this draft isn't mounted at `/` and each collection here
+ * is a full-height slider section rather than a grid. `SiteNav` itself is untouched.
+ */
+export function CollectionSliderSidebar({ onNavigate }: { onNavigate?: () => void }) {
+  return (
+    <header className="bg-nav flex h-full w-full flex-col gap-2xl overflow-y-auto p-3xl">
+      <div className="flex flex-col gap-sm">
+        <Link href="/" className="csd-logo mb-xs block w-full" onClick={onNavigate}>
+          <BakaKaijuLogo className="w-full" />
+        </Link>
+        <p className="text-body text-inverse whitespace-pre-wrap">{profile.intro}</p>
+      </div>
+      <nav aria-label="Collections" className="flex min-h-0 flex-1 flex-col gap-2xl">
+        <NavGroup title="Prints">
+          {collectionOrder.map((slug) => (
+            <NavLink key={slug} href={`#${slug}`} onClick={onNavigate}>
+              {collectionLabels[slug]}
+            </NavLink>
+          ))}
+        </NavGroup>
+        <NavGroup title="Contact">
+          {contactLinks.map((link) => (
+            <NavLink key={link.href} href={link.href} icon={link.icon} onClick={onNavigate}>
+              {link.label}
+            </NavLink>
+          ))}
+        </NavGroup>
+      </nav>
+    </header>
+  );
+}

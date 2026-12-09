@@ -1,0 +1,364 @@
+/*
+ * Draft-only styles for the collection-slider homepage variant (app/draft-collection-slider).
+ * Scoped under .csd-* and imported only on this page — not touched: globals.css,
+ * baka-kaiju-overrides.css, or any shared component. Safe to delete wholesale once this draft
+ * is merged or dropped. The sidebar itself (CollectionSliderSidebar) uses the real site's own
+ * classes/tokens (bg-nav, text-inverse, etc.) — nothing scoped here styles it.
+ */
+
+.csd-root {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  /* No background here — <body> already carries `bg-canvas` (var(--color-bg-canvas), same as
+     var(--black)), and every visible area inside this overlay has its own background anyway
+     (sidebar's bg-nav, stage/footer's --gray-dark), so this would only ever be a redundant
+     duplicate of the body's color. */
+  color: var(--white);
+  font-family: var(--font-sans);
+}
+
+@media (min-width: 1024px) {
+  .csd-root {
+    flex-direction: row;
+  }
+}
+
+.csd-sidebar-desktop {
+  display: none;
+}
+
+@media (min-width: 1024px) {
+  .csd-sidebar-desktop {
+    display: block;
+    width: 320px;
+    height: 100%;
+    flex-shrink: 0;
+  }
+}
+
+.csd-mobile-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-shrink: 0;
+  background: var(--gray-dark);
+  padding: var(--spacing-sm) var(--spacing-md);
+}
+
+@media (min-width: 1024px) {
+  .csd-mobile-bar {
+    display: none;
+  }
+}
+
+.csd-mobile-logo {
+  width: 110px;
+}
+
+/*
+ * BakaKaijuLogo's root <svg> has explicit width/height attributes (300x236.842) and
+ * preserveAspectRatio="none" — an inline svg only honors a CSS `width` override by stretching its
+ * content to whatever box height the attribute leaves it with, unlike `<img>`, which derives the
+ * missing dimension from intrinsic aspect ratio automatically. `height: auto` here makes it do
+ * that. This is a pre-existing bug on the real site's SiteNav logo too (same `className="w-full"`
+ * pattern, no height rule) — not fixed there since that file wasn't in scope for this draft.
+ */
+.csd-logo svg {
+  width: 100%;
+  height: auto;
+}
+
+.csd-mobile-drawer {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  overflow-y: auto;
+  background: var(--gray-dark);
+}
+
+.csd-mobile-drawer-close {
+  position: absolute;
+  top: var(--spacing-md);
+  right: var(--spacing-md);
+  z-index: 2;
+}
+
+@media (min-width: 1024px) {
+  .csd-mobile-drawer {
+    display: none;
+  }
+}
+
+.csd-main {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  scroll-behavior: smooth;
+  scroll-snap-type: y mandatory;
+}
+
+.csd-section {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
+
+.csd-stage {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  /* Same background as the real homepage's main content surface (MainSurface's `bg-canvas` on
+     "/") — the sidebar/footer-bar chrome is the darker `--gray-dark` (bg-nav), same split as the
+     real page, not a gray stage behind the images. */
+  background: var(--color-bg-canvas);
+}
+
+.csd-viewport {
+  height: 100%;
+  overflow: hidden;
+  cursor: grab;
+}
+
+.csd-viewport:active {
+  cursor: grabbing;
+}
+
+.csd-track {
+  display: flex;
+  height: 100%;
+}
+
+.csd-slide {
+  position: relative;
+  flex: 0 0 100%;
+  min-width: 0;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  /* --spacing-2xl is an exact 40px in the design system's scale — not just the closest token. */
+  padding: var(--spacing-2xl);
+}
+
+/* Wraps the image in a real link to its /shop/[slug] page without affecting layout at all —
+   `display: contents` drops the link's own box entirely, so every size/position rule below still
+   applies to .csd-slide-img exactly as if the link weren't there; the anchor still receives the
+   click since that's decided by DOM ancestry, not by having a painted box. */
+.csd-slide-img-link {
+  display: contents;
+}
+
+.csd-slide-img {
+  display: block;
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  /*
+   * BakaKaijuLogo's pixel grid is 19 columns × 15 rows across its native 300×236.842 viewBox —
+   * every stroke in the wordmark, including the "i" stem, is exactly one grid cell wide:
+   * 300 / 19 = 15.789px, which rounds to 16px. Using that (not an arbitrary round number) so the
+   * border reads as "drawn with the same pen" as the logo.
+   */
+  border: 16px solid var(--white);
+  box-sizing: border-box;
+  /* Positioned + above the click zones (z-index 1) so clicking the picture itself opens its
+     detail page; the click zones still catch anything outside the image's own box (the gray
+     margin left/right or top/bottom, depending on the image's own aspect ratio). */
+  position: relative;
+  z-index: 2;
+  cursor: pointer;
+}
+
+/* Half-image click zones for prev/next — sit above the viewport's own drag handling, below the
+   image link (z-index 2) and the footer/dots. Dragging still works: the click handlers (see
+   CollectionSliderSection) track pointer displacement themselves and only treat a tap under
+   ~10px of movement as a click, so a drag that ends over one of these buttons (or the image
+   link) doesn't also trigger navigation. */
+.csd-click-zone {
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  bottom: 0;
+  width: 50%;
+  border: none;
+  background: none;
+  padding: 0;
+}
+
+/*
+ * Compound selectors (.csd-click-zone.csd-click-zone--prev, not just the modifier alone) — the
+ * real site's own `button:not(:disabled) { cursor: pointer }` (baka-kaiju-overrides.css, restores
+ * the pointer cursor Tailwind v4's preflight dropped for buttons) has specificity (0,1,1), beating
+ * a single class selector's (0,1,0) outright regardless of source order. Two classes — both of
+ * which this element genuinely has — raise it to (0,2,0), which wins cleanly without needing
+ * !important or touching that shared file.
+ */
+.csd-click-zone.csd-click-zone--prev {
+  left: 0;
+  /* Custom caret cursors (same glyph as the kit's caret-left/caret-right icons) — plain CSS has
+     no single-direction arrow keyword; w-resize/e-resize render as double-headed resize arrows,
+     not "this way". Dual-stroke (black under white) so it stays visible over any image. */
+  cursor:
+    url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'32'%20height%3D'32'%20viewBox%3D'0%200%2032%2032'%3E%3Cpath%20d%3D'M20%205%20L10%2016%20L20%2027'%20fill%3D'none'%20stroke%3D'black'%20stroke-width%3D'7'%20stroke-linecap%3D'round'%20stroke-linejoin%3D'round'%2F%3E%3Cpath%20d%3D'M20%205%20L10%2016%20L20%2027'%20fill%3D'none'%20stroke%3D'white'%20stroke-width%3D'3'%20stroke-linecap%3D'round'%20stroke-linejoin%3D'round'%2F%3E%3C%2Fsvg%3E")
+      16 16,
+    pointer;
+}
+
+.csd-click-zone.csd-click-zone--next {
+  right: 0;
+  cursor:
+    url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'32'%20height%3D'32'%20viewBox%3D'0%200%2032%2032'%3E%3Cpath%20d%3D'M12%205%20L22%2016%20L12%2027'%20fill%3D'none'%20stroke%3D'black'%20stroke-width%3D'7'%20stroke-linecap%3D'round'%20stroke-linejoin%3D'round'%2F%3E%3Cpath%20d%3D'M12%205%20L22%2016%20L12%2027'%20fill%3D'none'%20stroke%3D'white'%20stroke-width%3D'3'%20stroke-linecap%3D'round'%20stroke-linejoin%3D'round'%2F%3E%3C%2Fsvg%3E")
+      16 16,
+    pointer;
+}
+
+.csd-footer {
+  display: flex;
+  /* flex-start, not center: the dots should line up with the collection title (the first line of
+     .csd-footer-info), not sit centered against the whole title+caption+buy-bar stack. */
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--spacing-sm) var(--spacing-md);
+  padding: var(--spacing-md) var(--spacing-xl);
+  /* --spacing-lg is an exact 20px in the design system's scale — not just the closest token. */
+  padding-bottom: var(--spacing-lg);
+  background: var(--gray-dark);
+  /* Same color as .csd-stage's background (--color-bg-canvas), not a contrasting line. */
+  border: 1px solid var(--color-bg-canvas);
+  flex-shrink: 0;
+}
+
+.csd-footer-info {
+  min-width: 0;
+}
+
+.csd-section-title {
+  font-size: var(--text-caption);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--gray-500);
+  margin: 0 0 var(--spacing-xs);
+}
+
+.csd-caption-title {
+  font-family: var(--font-heading-pixel);
+  font-size: 20px;
+  margin: 0;
+}
+
+/* Compact size/price/add-to-cart cluster, under the caption title — see CollectionSliderBuyBar.
+   Deliberately small: native select, no quantity stepper, "Add to cart" as a plain icon+text
+   link (same teal-link convention as NavLink) instead of the full `Button` component (sized for
+   a standalone CTA, not a line under a title). */
+.csd-buy {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--spacing-xs);
+  margin-top: var(--spacing-xs);
+}
+
+.csd-buy-select {
+  /*
+   * The closed control is easy to theme (below), but its dropdown list is OS/browser-native
+   * chrome that plain CSS can't reach — left alone it renders as a plain white panel with a blue
+   * selected-row highlight, clashing hard with everything else here. `color-scheme: dark` tells
+   * the browser to use its own built-in dark-mode rendering for that native UI instead (dark
+   * panel, light text, a muted highlight) — the supported way to theme form-control chrome that
+   * CSS can't otherwise touch, rather than fighting it with `<option>` background-color overrides
+   * that only some browsers partially honor.
+   */
+  color-scheme: dark;
+  background: transparent;
+  color: var(--white);
+  border: var(--stroke-hairline) solid var(--gray-500);
+  border-radius: var(--radius-sm);
+  padding: 2px var(--spacing-xs);
+  font-family: var(--font-sans);
+  font-size: var(--text-caption);
+  cursor: pointer;
+}
+
+.csd-buy-select:focus-visible {
+  outline: 2px solid var(--teal, var(--color-accent-default));
+  outline-offset: 1px;
+}
+
+.csd-buy-price {
+  font-size: var(--text-caption);
+  color: var(--white);
+  white-space: nowrap;
+}
+
+.csd-buy-add {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  border: none;
+  border-bottom: 2px solid transparent;
+  background: none;
+  padding: 0;
+  color: var(--color-text-link-inverse);
+  font-family: var(--font-sans);
+  font-size: var(--text-caption);
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.csd-buy-add:hover {
+  border-bottom-color: var(--color-accent-hover);
+}
+
+.csd-buy-add-icon {
+  flex-shrink: 0;
+}
+
+.csd-dots {
+  display: flex;
+  gap: var(--spacing-xs);
+  /* Optical nudge: .csd-footer aligns this to the top of .csd-section-title's line box, but that
+     box is taller than its own 12px glyph (line-height 1.5 → 18px), so the glyph's visual center
+     sits 6px lower than the box top. This centers the dots on the glyph, not the box. */
+  margin-top: 6px;
+}
+
+.csd-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: var(--radius-full);
+  background: var(--gray-500);
+  border: none;
+  padding: 0;
+  cursor: pointer;
+}
+
+.csd-dot[aria-current="true"] {
+  background: var(--white);
+}
+
+/* Gives the footer a snap point of its own so it's reachable at all (see CollectionSliderHome's
+   doc comment) — no scroll-snap-stop/fixed height, so nothing forces a stop once it's in view. */
+.csd-footer-wrap {
+  scroll-snap-align: start;
+}
+
+/* The real SiteFooter centers itself in a max-w-240 column (so it lines up with MainSurface's
+   own max-width on every other route) — here it's the only thing in `.csd-main`, so that just
+   leaves empty gutters instead of lining up with anything. Cancel it so the footer spans the
+   full slider width instead. Element selector (not !important) beats Tailwind's single-class
+   utilities on specificity alone. */
+.csd-footer-wrap footer {
+  max-width: none;
+  margin-left: 0;
+  margin-right: 0;
+  width: 100%;
+}
