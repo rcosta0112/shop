@@ -1,6 +1,7 @@
 # Website
 
-Status: decided to build custom, not started.
+Status: decided to build custom; e-commerce build in progress (see `docs/plan.md` for the current
+step-by-step launch checklist — Prodigi SKU/pricing done, Stripe Checkout/order pipeline next).
 
 ## Scope
 Plan for a custom-built site to showcase and sell the illustrations (posters, merch), integrated with Prodigi for print fulfillment. Owner is a developer, so build execution isn't the concern — platform/stack choice, payment integration, and Prodigi integration are.
@@ -22,12 +23,24 @@ Plan for a custom-built site to showcase and sell the illustrations (posters, me
 ## Findings
 
 ### Prodigi API (sourced)
-Checked against Prodigi's v4 reference ([prodigi.com/print-api/docs/v4](https://www.prodigi.com/print-api/docs/v4/)); v5 is now the recommended version for new integrations ([prodigi.com/print-api/docs](https://www.prodigi.com/print-api/docs/)) but its endpoint-level reference page returned only a navigation shell when fetched — **not yet verified against v5 directly**.
-- **Auth:** single header, `X-API-Key`, obtained by signing up for a free Prodigi account.
-- **Environments:** separate **Sandbox** (`api.sandbox.prodigi.com`, no fulfillment/no charge) and **Live**. Build and test against sandbox first.
-- **Orders:** `POST /Orders` creates an order. A separate **Quotes API** exists for getting pricing/shipping breakdowns before committing to an order — use this for live cart pricing rather than hardcoding product prices.
-- **Fulfillment status:** Prodigi calls these "Callbacks," not webhooks — you set a `callbackUrl` on the order and Prodigi POSTs CloudEvents to it as status changes (e.g. order enters production, shipment created, order complete/cancelled). This needs a public HTTPS endpoint to receive them — a serverless function route is sufficient.
-- **Open:** confirm the above still holds on v5 (the fetch only got a shell page); get exact callback event-name strings before building the handler.
+Checked against Prodigi's v4 reference ([prodigi.com/print-api/docs/v4](https://www.prodigi.com/print-api/docs/v4/)); v5 is now the recommended version for new integrations ([prodigi.com/print-api/docs](https://www.prodigi.com/print-api/docs/)) but its endpoint-level reference page returns only a navigation shell with no content on fetch — **not verified against v5 directly, still on v4**.
+- **Auth:** single header, `X-API-Key`. Sandbox and Live use separate keys/credentials (confirmed 2026-12-08 — a Live key returns 401 against the Sandbox host and vice versa). Owner's sandbox key is in `site/.env.local` (`PRODIGI_API_KEY`, gitignored); the live key is present there too, commented out, for the go-live step.
+- **Environments:** separate **Sandbox** (`api.sandbox.prodigi.com/v4.0/`, no fulfillment/no charge) and **Live** (`api.prodigi.com/v4.0/`). Build and test against sandbox first.
+- **Orders:** `POST /v4.0/Orders` creates an order. A separate **Quotes API** (`POST /v4.0/quotes`) exists for getting pricing/shipping breakdowns before committing to an order.
+- **Poster SKUs (confirmed 2026-12-08, sandbox):** no poster/SKU catalog is published anywhere on prodigi.com or in the docs — found by probing `GET /v4.0/products/{sku}` against guessed candidates off the one documented example (`GLOBAL-FAP-10x10`). Real, verified SKUs: `GLOBAL-FAP-A4`, `GLOBAL-FAP-A3`, `GLOBAL-FAP-A2` (200gsm Enhanced Matte Art Paper, exact A4/A3/A2 dimensions). Print cost via the Quotes API: €5.00/€7.00/€10.00 respectively, **confirmed destination-independent** (tested PT vs. DE — item cost identical, only shipping and tax differ by country). This means product-page retail pricing doesn't need a live Quotes call per page view; only checkout-time shipping does.
+- **Fulfillment status:** Prodigi calls these "Callbacks," not webhooks — you set a `callbackUrl` on the order and Prodigi POSTs CloudEvents to it as status changes (e.g. order enters production, shipment created, order complete/cancelled). This needs a public HTTPS endpoint to receive them — a serverless function route is sufficient. **No signature header or shared secret is documented for verifying callback authenticity on v4** (confirmed via the docs, not just unfetched) — ask Prodigi support before relying on an unverified callback in production; until then, treat callbacks as untrusted and only act on them if the referenced order ID/merchant reference is already known.
+- **Order creation request shape (confirmed 2026-12-08, sandbox — found by probing, not documented clearly in the v4 reference):**
+  - `items[].sizing` is **required** (e.g. `"fillPrintArea"`) — omitting it fails validation
+    (`items[0].sizing: Required`). Not called out as required anywhere obvious in the v4 docs.
+  - `recipient.address` must be a **nested object** — `{ name, address: { line1, postalOrZipCode,
+    townOrCity, countryCode, ... } }`, not flat fields directly on `recipient`. Getting this wrong
+    doesn't return a helpful validation error — it's a bare `500` with an **empty response body**,
+    which is very hard to debug from a deployed webhook with no visibility into the raw request/
+    response. If a Prodigi order call ever fails with an empty 500, check this first.
+  - Order creation itself doesn't synchronously validate that the asset `url` is reachable — it
+    returns `200 Created` immediately and downloads the asset asynchronously, so a bad/unreachable
+    image URL won't surface until later (the callback, once that's verifiable — see above).
+- **Open:** confirm the above still holds on v5 (the fetch only got a shell page); get exact callback event-name strings before building the handler (seen so far: `com.prodigi.order.status.stage.changed#InProgress`, `com.prodigi.order.shipments.shipment#Complete` — no documented Complete/Cancelled order-level event on v4).
 
 ### Payment processing (sourced)
 EEA standard consumer card rates, compared directly from each provider's own pricing page (fetched 2026-12-01):
@@ -36,7 +49,7 @@ EEA standard consumer card rates, compared directly from each provider's own pri
 | [Stripe](https://stripe.com/en-DE/pricing) | 1.5% + €0.25 | 2.5–3.15% + €0.25 (UK/international cards) | +2% if conversion required |
 | [Mollie](https://www.mollie.com/pricing) | 1.80% + €0.25 (consumer cards); 2.90% + €0.25 (commercial cards) | 3.25% + €0.25 | not listed separately |
 
-For a Portugal-based merchant selling mostly to EU consumers, Stripe's listed EEA rate (1.5% + €0.25) is lower than Mollie's (1.80% + €0.25) on card payments. Neither page gives a Portugal-specific override — both appear to apply the EEA-wide rate regardless of merchant country. Mollie is often recommended for EU-local payment methods (iDEAL, Bancontact, etc.); **not yet checked** whether that matters for this audience, or whether Stripe's own local-method coverage is equivalent.
+For a Portugal-based merchant selling mostly to EU consumers, Stripe's listed EEA rate (1.5% + €0.25) is lower than Mollie's (1.80% + €0.25) on card payments. Neither page gives a Portugal-specific override — both appear to apply the EEA-wide rate regardless of merchant country. **Decided 2026-12-08: Stripe** — owner's call, ending the "still researching" status this section used to carry; the EEA rate comparison above was the deciding factor, no further Mollie-specific-payment-method research was done.
 Both have well-documented hosted-checkout options (Stripe Checkout / Payment Element, Mollie Checkout API) suitable for a custom site without building a PCI-scope payment form from scratch.
 
 ### Open-source storefront platforms (sourced)
@@ -62,9 +75,9 @@ Reasoning below is sequencing/scoping judgment, not researched fact (**not sourc
 
 **Ships in v1:**
 - **Catalog as code/content**, not a CMS or admin UI — small, owner-managed catalog (a handful of illustrations × variants) doesn't justify building/operating an admin panel yet. Product data (images, available sizes/variants, Prodigi SKU mapping) lives in the repo (JSON/MDX), deployed via normal git pushes.
-- **Product pages**: image, variant picker (poster size / t-shirt size+color / mug), live price pulled from Prodigi's Quotes API (cached/revalidated periodically rather than called on every page view, to stay within free-tier function usage).
+- **Product pages**: image, variant picker (poster size / t-shirt size+color / mug). Retail price is a **flat €100 across all sizes** (owner's call, 2026-12-08), not a live Quotes API call per page view — Prodigi's print cost is confirmed destination-independent (see Findings above), so a static retail price is accurate; only checkout-time shipping needs a live quote.
 - **Cart**: client-side only (localStorage) — no server-side cart or accounts needed for a small catalog.
-- **Checkout**: Stripe Checkout (hosted page) — defers PCI scope and UI work to Stripe; collects shipping address directly.
+- **Checkout**: Stripe Checkout (hosted page) — defers PCI scope and UI work to Stripe; collects shipping address directly. **Shipping is free**, absorbed into the flat €100 retail price (owner's call, 2026-12-08) — real Prodigi shipping runs ~€7-11/EU country, comfortably covered by margin; avoids building dynamic per-country shipping pricing into Checkout for v1. The €100 price itself is a placeholder to be revisited later, not a Stripe- or Prodigi-side constraint.
 - **Order pipeline**: Stripe webhook (`checkout.session.completed`) → serverless function on Vercel creates the Prodigi order via `POST /Orders`, using the Quotes API price and the Stripe-collected shipping address → write an order record to Neon (Stripe session ID, Prodigi order ID, status).
 - **Fulfillment tracking**: Prodigi callback endpoint (the `callbackUrl` set on order creation) updates that order record's status as Prodigi's CloudEvents arrive (in production, shipped, cancelled, etc.).
 - **Guest checkout only** — no customer accounts; Stripe's own receipt email covers order confirmation, so no custom email system needed at v1.
@@ -90,11 +103,11 @@ Reasoning below is sequencing/scoping judgment, not researched fact (**not sourc
 - Newsletter/email capture — cheap to add, but not load-bearing for taking a first order; candidate for an early v1.x add rather than true v2. If/when added, needs an explicit unticked opt-in checkbox with logged consent (timestamp, method, wording shown) per [gdpr-and-privacy.md §7](../legal/gdpr-and-privacy.md).
 
 ## Build plan
-Reasoning (**not sourced — sequencing judgment**), based on the stack decided above (Vercel + Neon) and the [v1 scope](#launch-scope-v1). Payment processor (Stripe vs. Mollie) is being researched separately — steps below assume Stripe since it's the current lean, swap if that changes.
+Reasoning (**not sourced — sequencing judgment**), based on the stack decided above (Vercel + Neon) and the [v1 scope](#launch-scope-v1). Payment processor is **Stripe** (decided 2026-12-08). Current progress tracked in `docs/plan.md`, not duplicated here.
 
-1. **Scaffold.** Next.js app on Vercel (Hobby plan), repo-based catalog data (JSON/MDX) for the illustrations × variants. See [development-plan.md](development-plan.md) for the detailed scaffold/design-system/test-infra passes ahead of this build plan.
-2. **Provision Neon.** Install via Vercel Marketplace (`vercel install neon`), free billing plan; create the `orders` table (Stripe session ID, Prodigi order ID, status, timestamps).
-3. **Prodigi sandbox integration.** Get a sandbox `X-API-Key`; wire the Quotes API into product pages for live pricing; confirm request/response shapes against the v5 reference directly (still unverified — v4 is what's confirmed so far).
+1. **Scaffold.** Next.js app on Vercel (Hobby plan), repo-based catalog data (JSON/MDX) for the illustrations × variants. See [development-plan.md](development-plan.md) for the detailed scaffold/design-system/test-infra passes ahead of this build plan. Done.
+2. **Provision Neon.** Install via Vercel Marketplace (`vercel install neon`), free billing plan; create the `orders` table (Stripe session ID, Prodigi order ID, status, timestamps). Not done.
+3. **Prodigi sandbox integration.** ~~Get a sandbox `X-API-Key`; wire the Quotes API into product pages for live pricing~~ Done 2026-12-08 — see Findings above. Confirming request/response shapes against the v5 reference directly is still open (v4 confirmed and in active use).
 4. **Cart + checkout.** Client-side cart (localStorage) → Stripe Checkout session creation, restricted to Portugal + EU shipping addresses.
 5. **Order pipeline.** Stripe webhook (`checkout.session.completed`, signature-verified) → create Prodigi order via sandbox `POST /Orders` → write the Neon record.
 6. **Fulfillment callback.** Public endpoint for Prodigi's `callbackUrl` (signature/shape TBD — open item below) → update the Neon order record on status changes.
@@ -145,12 +158,23 @@ Deferred (no route at v1): `/account`, `/orders`, admin/CMS routes, blog.
 - Favicon/app icon not updated — no favicon currently exists in this project at all (pre-existing gap, not new).
 
 ## Open items
-- [ ] Verify Prodigi API details against the v5 reference directly (the v4 docs above are confirmed; v5 is recommended for new builds but wasn't fetchable in full).
-- [ ] Get exact Prodigi callback event-name strings for the order-status handler.
+- [ ] Verify Prodigi API details against the v5 reference directly (the v4 docs above are confirmed and in active use via the sandbox; v5 is recommended for new builds but wasn't fetchable in full).
+- [ ] Get exact Prodigi callback event-name strings for the order-status handler (partial list found, see Findings above — no documented Complete/Cancelled order-level event on v4).
+- [ ] Confirm whether Prodigi callbacks can be verified at all (no signature/shared secret documented on v4, see Findings above) — asked Prodigi support (2026-12-08), awaiting reply. **Mitigated in the meantime** (`app/api/webhooks/prodigi/route.ts`, done 2026-12-08): the handler never trusts the callback payload's status data, only its order ID, and re-fetches the authoritative status from Prodigi's API before writing to Neon. Revisit if Prodigi offers a real signing mechanism — add it on top, don't remove the re-fetch.
 - [ ] Confirm current Neon free-tier limits on Neon's live pricing page before relying on a specific number.
-- [ ] Stripe fees/setup — owner researching separately.
+- [ ] **Product images are web-display resolution, not print-ready** (found 2026-12-08: e.g.
+  `broth-is-the-soul-of-ramen.png` is 1600×900px; an A2 print wants ~3500×2480px+ at 150 DPI). The
+  order pipeline currently sends these to Prodigi as a deliberate placeholder (owner's call,
+  `docs/plan.md` step 6) — must be swapped for real print-resolution source files before any live
+  order ships, or posters will print visibly soft/pixelated.
+- [ ] Stripe's hosted "Pay" button label can't be renamed to the CRD "order with obligation to pay"
+  wording via the API — `custom_text.submit` message added as a mitigation (see `docs/plan.md` step
+  3), but this still needs a legal read on whether it's sufficient.
+- [ ] The Stripe account's business name shows as "Studio Cataplasma" (not "Baka Kaiju") on the
+  Checkout page — fix in the Stripe dashboard account settings before go-live if this account is
+  Baka-Kaiju-specific, or confirm it's shared/parent-account infrastructure if intentional.
 - [ ] **Blocked on legal/accounting sign-off before launch** (tracked in [legal.md](../legal/legal.md), not re-litigated here):
   - Art. 16(c) returns exception — determines the `/shipping-returns` page's actual wording.
   - AT-certified invoicing software choice/threshold — determines what generates the order-confirmation email's invoice content.
-  - Payment provider choice (Stripe vs. Mollie, in progress) also determines PCI SAQ tier and which DPA to put on file.
+  - Payment provider is now decided (Stripe) — still determines PCI SAQ tier and which DPA to put on file.
 - [ ] Confirm whether Stripe's own receipt email can be extended/customized to include the full CRD pre-contractual info set + model withdrawal form, or whether a separate order-confirmation email needs to be built — current build plan assumed Stripe's receipt was sufficient; [legal.md](../legal/legal.md) says it likely isn't.

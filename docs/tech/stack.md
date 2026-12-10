@@ -10,7 +10,7 @@ Status: decided for the website build; e-commerce integrations (Prodigi, payment
 | Hosting | Vercel | Owner's call, not sourced (decision, not a research finding). |
 | Datastore | Neon (Postgres), via Vercel Marketplace integration | Free alternative to Supabase, whose free tier caps at 2 projects/account (owner already at that cap on other projects) and pauses after a week idle. Confirmed compatible with Vercel's free Hobby plan. |
 | Fulfillment | Prodigi (print API) | See `../ecommerce/sales-scope-and-fulfillment.md#decision`. |
-| Payments | Stripe (current lean; still being researched) | EEA consumer card rate (1.5% + €0.25) is lower than Mollie's (1.80% + €0.25) on their own pricing pages; not yet checked whether Mollie's EU-local payment methods matter for this audience. See `../website/website.md#payment-processing-sourced`. |
+| Payments | **Stripe** (decided 2026-12-08) | EEA consumer card rate (1.5% + €0.25) is lower than Mollie's (1.80% + €0.25) on their own pricing pages. See `../website/website.md#payment-processing-sourced`. |
 
 ## Design-system reuse
 Source of truth for now: **code** (cataplasma.net's `styles/tokens.css` / `components/ui/`), extracted into a standalone library, `cataplasma-ui-kit` (git-dependency package, no registry — see decision log 2026-12-01). This is separate from the Figma side: a standalone [Studio Cataplasma — Library](https://www.figma.com/design/aNwRHSpbTSD3p49UJMc6C8/Studio-Cataplasma---Library) Figma file now holds the shared components/text styles/variables (published as a team library), consumed by the [Studio Cataplasma — Portfolio](https://www.figma.com/design/tgoAVl6bJn6iilh2K0V1xH/Studio-Cataplasma---Portfolio) file and by a new [Studio Cataplasma — Store](https://www.figma.com/design/b6QNMDyMBQeYT4ymCfE0ly/Studio-Cataplasma---Store) file (duplicated from the portfolio; the Home/Shop page is mocked up at Desktop/Tablet/Mobile, built from the live `site/` code and the library's components — see decision log 2026-12-02). Per `development-plan.md`'s Part B step 6–7, Figma is still not the source of truth for this codebase — the plan is to push built pages into Figma first, then switch to Figma-as-source-of-truth once that sync loop is established. **Until that switch happens, code wins if code and Figma disagree.**
@@ -31,6 +31,5 @@ Open: `pnpm format:check` currently flags 19 pre-existing files as unformatted (
 
 ## Open items
 - [ ] Confirm current Neon free-tier limits directly on Neon's pricing page.
-- [ ] Verify Prodigi API details against the v5 reference (v4 confirmed; v5 page didn't fully load on fetch).
-- [ ] Stripe vs. Mollie final call — owner researching separately.
+- [ ] Verify Prodigi API details against the v5 reference (v4 confirmed and in active use via the sandbox; v5's reference page still returns a JS shell with no content on fetch — see `../website/website.md#prodigi-api-sourced`).
 - [ ] `cataplasma-ui-kit` component gallery app (Part A follow-up, model: eigodojo's `apps/gallery`) not yet built.
