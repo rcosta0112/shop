@@ -13,6 +13,8 @@ import { QuantityStepper } from "@/components/QuantityStepper";
 
 export function CartView() {
   const [items, setItems] = useState<CartItem[] | null>(null);
+  const [isCheckingOut, setIsCheckingOut] = useState(false);
+  const [checkoutError, setCheckoutError] = useState<string | null>(null);
 
   useEffect(() => {
     const refresh = () => setItems(getCart());
@@ -20,6 +22,31 @@ export function CartView() {
     window.addEventListener("cart:updated", refresh);
     return () => window.removeEventListener("cart:updated", refresh);
   }, []);
+
+  async function handleCheckout() {
+    if (!items || items.length === 0) return;
+    setIsCheckingOut(true);
+    setCheckoutError(null);
+    try {
+      const res = await fetch("/api/checkout", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          items: items.map((i) => ({
+            productSlug: i.productSlug,
+            variantId: i.variantId,
+            quantity: i.quantity,
+          })),
+        }),
+      });
+      if (!res.ok) throw new Error("Checkout failed");
+      const { url } = await res.json();
+      window.location.href = url;
+    } catch {
+      setCheckoutError("Something went wrong starting checkout. Please try again.");
+      setIsCheckingOut(false);
+    }
+  }
 
   if (items === null) return null;
 
@@ -63,12 +90,19 @@ export function CartView() {
       </Stack>
       <div className="flex items-center justify-between">
         <p className="text-heading-name">Subtotal: €{cartSubtotal(items).toFixed(2)}</p>
-        <Button href="/checkout/success" className="btn-solid btn-solid-light">Proceed to checkout</Button>
+        <Button
+          href="#"
+          className="btn-solid btn-solid-light"
+          disabled={isCheckingOut}
+          onClick={(e) => {
+            e.preventDefault();
+            handleCheckout();
+          }}
+        >
+          {isCheckingOut ? "Redirecting to checkout…" : "Proceed to checkout"}
+        </Button>
       </div>
-      <p className="text-caption">
-        Checkout wires up to Stripe in a later step — this placeholder goes straight to the
-        post-payment confirmation page.
-      </p>
+      {checkoutError && <p className="text-caption">{checkoutError}</p>}
     </Stack>
   );
 }

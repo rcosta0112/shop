@@ -6,14 +6,15 @@ import { Button, Stack } from "cataplasma-ui-kit";
 import { VariantPicker } from "@/components/VariantPicker";
 import { QuantityStepper } from "@/components/QuantityStepper";
 import { addToCart } from "@/lib/cart";
-import type { Product } from "@/content/products";
+import { getActiveVariants, type Product } from "@/content/products";
 
 export function ProductPurchasePanel({ product }: { product: Product }) {
-  const [variantId, setVariantId] = useState(product.variants[0].id);
+  const variants = getActiveVariants(product);
+  const [variantId, setVariantId] = useState(variants[0].id);
   const [quantity, setQuantity] = useState(1);
   const [added, setAdded] = useState(false);
 
-  const variant = product.variants.find((v) => v.id === variantId)!;
+  const variant = variants.find((v) => v.id === variantId)!;
 
   function handleAddToCart() {
     addToCart({
@@ -29,11 +30,11 @@ export function ProductPurchasePanel({ product }: { product: Product }) {
 
   return (
     <Stack gap="lg">
-      <VariantPicker variants={product.variants} selectedId={variantId} onSelect={setVariantId} />
+      <VariantPicker variants={variants} selectedId={variantId} onSelect={setVariantId} />
       <QuantityStepper quantity={quantity} onChange={setQuantity} />
       <p className="text-heading-name">
         €{(variant.price * quantity).toFixed(2)}{" "}
-        <span className="text-caption text-primary">incl. VAT, excl. shipping (placeholder price)</span>
+        <span className="text-caption text-primary">incl. VAT, excl. shipping</span>
       </p>
       <Button
         href="#"

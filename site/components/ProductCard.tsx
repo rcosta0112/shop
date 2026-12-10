@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import type { Product } from "@/content/products";
+import { getActiveVariants, type Product } from "@/content/products";
 
 /**
  * Figma: ProductCard (Baka Kaiju Store file, Components page, node 42:333) — illustration with a
@@ -27,7 +27,7 @@ export function ProductCard({ product, imageHeight }: { product: Product; imageH
         >
           {product.title}
         </p>
-        <p className="text-[16px] leading-[1.5]">from €{Math.min(...product.variants.map((v) => v.price))}</p>
+        <p className="text-[16px] leading-[1.5]">from €{Math.min(...getActiveVariants(product).map((v) => v.price))}</p>
       </div>
     </Link>
   );

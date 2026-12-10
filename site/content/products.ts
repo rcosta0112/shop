@@ -384,6 +384,16 @@ export const products: Product[] = [
   },
 ];
 
+// Launch scope is capped at A2 and below — larger sizes blow out Prodigi render times and would
+// bottleneck launch (owner's call, 2026-12-09). The A1–40x60 variant data above stays in place so
+// it just needs this list extended once larger sizes come back; nothing about `products` itself
+// changes since the full catalog is still correct for shipping/pricing reference.
+const activeSizeLabels: string[] = ["A4", "A3", "A2"];
+
+export function getActiveVariants(product: Product): ProductVariant[] {
+  return product.variants.filter((v) => activeSizeLabels.includes(v.label));
+}
+
 export function getProduct(slug: string): Product | undefined {
   return products.find((p) => p.slug === slug);
 }
