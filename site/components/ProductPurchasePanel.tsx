@@ -40,16 +40,30 @@ export function ProductPurchasePanel({ product }: { product: Product }) {
         €{(variant.price * quantity).toFixed(2)}{" "}
         <span className="text-caption text-primary">incl. VAT, excl. shipping</span>
       </p>
-      <Button
-        href="#"
-        className="btn-solid btn-solid-light max-w-50"
-        onClick={(e) => (e.preventDefault(), handleAddToCart())}
-      >
-        Add to cart
-      </Button>
+      <Stack direction="row" gap="md" className="items-center flex-wrap">
+        <Button
+          href="#"
+          className="btn-solid btn-solid-light max-w-50"
+          onClick={(e) => (e.preventDefault(), handleAddToCart())}
+        >
+          Add to cart
+        </Button>
+        <p className="text-caption">
+          All illustrations are printed by Prodigi using their Enhanced matte art paper (EMA)
+          200g. They are really nice.{" "}
+          <a
+            href="https://www.prodigi.com/products/prints-and-posters/art-prints/enhanced-matte-art/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="underline-offset-2 hover:underline"
+          >
+            More info
+          </a>
+        </p>
+      </Stack>
       {added && (
         <p className="text-caption" role="status">
-          Added to cart. <Link href="/cart" className="underline underline-offset-2">View cart</Link>
+          Added to cart. <Link href="/cart" className="underline-offset-2 hover:underline">View cart</Link>
         </p>
       )}
     </Stack>

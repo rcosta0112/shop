@@ -4,6 +4,7 @@
 
 import type { StaticImageData } from "next/image";
 import brothIsTheSoulOfRamen from "./media/products/broth-is-the-soul-of-ramen.jpg";
+import skatepark from "./media/products/skatepark.jpg";
 
 export type ProductType = "poster" | "t-shirt" | "mug";
 
@@ -44,11 +45,23 @@ export const products: Product[] = [
     image: brothIsTheSoulOfRamen,
     aspectRatio: 1.82,
     variants: [
-      { id: "broth-is-the-soul-of-ramen-5x7", label: "5 × 7″", price: 40, prodigiSku: "GLOBAL-FAP-5X7" },
-      { id: "broth-is-the-soul-of-ramen-16x20", label: "16 × 20″", price: 80, prodigiSku: "GLOBAL-FAP-16X20" },
-      { id: "broth-is-the-soul-of-ramen-20x20", label: "20 × 20″", price: 100, prodigiSku: "GLOBAL-FAP-20X20" },
-      { id: "broth-is-the-soul-of-ramen-12x12", label: "12 × 12″", price: 60, prodigiSku: "GLOBAL-FAP-12X12" },
-      { id: "broth-is-the-soul-of-ramen-20x28", label: "20 × 28″", price: 100, prodigiSku: "GLOBAL-FAP-20X28" },
+      { id: "broth-is-the-soul-of-ramen-5x7", label: "13 × 18 cm", price: 40, prodigiSku: "GLOBAL-FAP-5X7" },
+      { id: "broth-is-the-soul-of-ramen-12x12", label: "32 × 32 cm", price: 60, prodigiSku: "GLOBAL-FAP-12X12" },
+      { id: "broth-is-the-soul-of-ramen-20x28", label: "50 × 70 cm", price: 100, prodigiSku: "GLOBAL-FAP-20X28" },
+    ],
+  },
+  {
+    slug: "skatepark",
+    title: "Lorem ipsum dolor sit amet",
+    blurb: "lorem ipsum",
+    type: "poster",
+    collection: "baka-kaiju",
+    image: skatepark,
+    aspectRatio: 1.44,
+    variants: [
+      { id: "skatepark-5x7", label: "13 × 18 cm", price: 40, prodigiSku: "GLOBAL-FAP-5X7" },
+      { id: "skatepark-12x12", label: "32 × 32 cm", price: 60, prodigiSku: "GLOBAL-FAP-12X12" },
+      { id: "skatepark-20x28", label: "50 × 70 cm", price: 100, prodigiSku: "GLOBAL-FAP-20X28" },
     ],
   },
 ];

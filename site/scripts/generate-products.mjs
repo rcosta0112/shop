@@ -28,12 +28,12 @@ function parsePriceTable(md) {
       .slice(1, trimmed.endsWith("|") ? -1 : undefined)
       .split("|")
       .map((c) => c.trim());
-    if (cells.length < 4) continue;
-    const [sku, outputSize, , price] = cells;
+    if (cells.length < 5) continue;
+    const [sku, , outputSizeCm, , price] = cells;
     if (sku === "Prodigi SKU" || /^-+$/.test(sku)) continue; // header / separator row
     const priceNum = Number(price.replace(/[^\d.]/g, ""));
     if (!sku || Number.isNaN(priceNum)) continue;
-    prices.set(sku, { outputSize, price: priceNum });
+    prices.set(sku, { outputSizeCm, price: priceNum });
   }
   return prices;
 }
@@ -166,7 +166,7 @@ const resolvedProducts = parsedProducts.map((product) => {
     const sizeSlug = skuToSizeSlug(sku);
     variants.push({
       id: `${product.slug}-${sizeSlug}`,
-      label: entry?.outputSize ?? sizeSlug,
+      label: entry?.outputSizeCm ?? sizeSlug,
       price,
       prodigiSku: sku,
     });

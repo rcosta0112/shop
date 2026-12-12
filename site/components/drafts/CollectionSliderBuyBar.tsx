@@ -74,6 +74,16 @@ export function CollectionSliderBuyBar({ product }: { product: Product }) {
         </svg>
         {added ? "Added" : "Add to cart"}
       </button>
+      <p className="csd-paper-info">
+        — Prints by Prodigi on EMA 200g{" "}
+        <a
+          href="https://www.prodigi.com/products/prints-and-posters/art-prints/enhanced-matte-art/"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          More Info
+        </a>
+      </p>
     </div>
   );
 }

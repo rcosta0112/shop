@@ -340,6 +340,22 @@
   flex-shrink: 0;
 }
 
+.csd-paper-info {
+  margin: 0;
+  font-size: var(--text-caption);
+  color: var(--gray-500);
+  white-space: nowrap;
+}
+
+.csd-paper-info a {
+  color: var(--color-text-link-inverse);
+  text-underline-offset: 2px;
+}
+
+.csd-paper-info a:hover {
+  text-decoration: underline;
+}
+
 .csd-dots {
   display: flex;
   gap: var(--spacing-xs);

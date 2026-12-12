@@ -26,7 +26,9 @@ export function SiteFooter() {
             Copyright 2026 Ricardo Costa{"\n"}All Rights Reserved
           </p>
         </div>
-        <ul className="flex flex-col items-start gap-nav-item">
+        {/* pt-[48px] mimics NavGroup's own title (text-heading-nav, 48px line-height) so this
+            list's links align with Contact's, without rendering a heading of its own. */}
+        <ul className="flex flex-col items-start gap-nav-item pt-[48px]">
           {legalLinks.map((link) => (
             <li key={link.href}>
               <NavLink href={link.href}>{link.label}</NavLink>

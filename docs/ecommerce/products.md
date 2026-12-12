@@ -16,7 +16,17 @@
   docs/ecommerce/price-table.md; add a price override here only if this illustration needs a
   different price for that SKU.
   - GLOBAL-FAP-5X7
-  - GLOBAL-FAP-16X20
-  - GLOBAL-FAP-20X20
+  - GLOBAL-FAP-12X12
+  - GLOBAL-FAP-20X28
+
+### Lorem ipsum dolor sit amet (skatepark)
+
+- **Type:** poster
+- **Blurb:** lorem ipsum
+- **Card image:** site/content/media/products/skatepark.jpg, aspect ratio 1.44
+- **SKUs** — size, price, and IKEA-frame reference for each come from
+  docs/ecommerce/price-table.md; add a price override here only if this illustration needs a
+  different price for that SKU.
+  - GLOBAL-FAP-5X7
   - GLOBAL-FAP-12X12
   - GLOBAL-FAP-20X28
