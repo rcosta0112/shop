@@ -19,18 +19,4 @@ export const collectionCopy: Record<CollectionSlug, CollectionCopy> = {
       "That feeling of stumbling about, heavily jetlaged, just looking at stuff, trying to find some coffee while this absurdly cheerful person, dressed in full Pikachu regalia hands you a tiny bag of tissues.",
     ],
   },
-  eigodojo: {
-    title: "Eigodojo",
-    note: "Eigodojo is going to be released some time next year. You can sign up for the beta here if you’re into that sort of thing.",
-    body: [
-      "Eigodojo is an educational app made to help Japanese people learn colloquial English. All the lessons are fully voiced 3d animations. We designed and animated all the characters and scenes for the app. We keep making more. It’s really good fun.",
-    ],
-  },
-  "big-moon-tiny-moon": {
-    title: "Big Moon Tiny Moon",
-    note: "Making a website for the game is on my very long todo list that is exceptionally good at never getting any shorter.",
-    body: [
-      "I’ve been working on this game since a bit before the pandemic. I have so many models, prototypes and notes. So many notes and bits of dialogue. Am I even close of having a release date? Not really. No. Do I care? Not really. Every time I sit down to write some silly dialogue or animate a character drinking coffee, my day gets immediately better. That’s all I need really.",
-    ],
-  },
 };

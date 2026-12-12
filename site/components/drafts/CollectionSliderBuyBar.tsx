@@ -16,8 +16,12 @@ import { getActiveVariants, type Product } from "@/content/products";
  */
 export function CollectionSliderBuyBar({ product }: { product: Product }) {
   const variants = getActiveVariants(product);
-  const [variantId, setVariantId] = useState(variants[0].id);
+  const [variantId, setVariantId] = useState(variants[0]?.id);
   const [added, setAdded] = useState(false);
+
+  if (variants.length === 0) {
+    return <p className="csd-buy">Pricing coming soon</p>;
+  }
 
   const variant = variants.find((v) => v.id === variantId) ?? variants[0];
 

@@ -3,8 +3,11 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
+    "predev": "npm run sync:products",
     "dev": "next dev",
+    "prebuild": "npm run sync:products",
     "build": "next build",
+    "sync:products": "node scripts/generate-products.mjs",
     "start": "next start",
     "lint": "eslint",
     "typecheck": "next typegen && tsc --noEmit",

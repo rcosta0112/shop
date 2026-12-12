@@ -11,7 +11,7 @@
 
 - **Type:** poster
 - **Blurb:** lorem ipsum
-- **Card image:** site/content/media/products/broth-is-the-soul-of-ramen.png, aspect ratio 1.82
+- **Card image:** site/content/media/products/broth-is-the-soul-of-ramen.jpg, aspect ratio 1.82
 - **SKUs** — size, price, and IKEA-frame reference for each come from
   docs/ecommerce/price-table.md; add a price override here only if this illustration needs a
   different price for that SKU.

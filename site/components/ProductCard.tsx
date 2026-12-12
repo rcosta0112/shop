@@ -12,6 +12,7 @@ import { getActiveVariants, type Product } from "@/content/products";
  * would make every card ~24px taller than the grid's own math expects. See decision log.
  */
 export function ProductCard({ product, imageHeight }: { product: Product; imageHeight: number }) {
+  const variants = getActiveVariants(product);
   return (
     <Link href={`/shop/${product.slug}`} className="flex flex-col gap-xs">
       <div
@@ -27,7 +28,9 @@ export function ProductCard({ product, imageHeight }: { product: Product; imageH
         >
           {product.title}
         </p>
-        <p className="text-[16px] leading-[1.5]">from €{Math.min(...getActiveVariants(product).map((v) => v.price))}</p>
+        <p className="text-[16px] leading-[1.5]">
+          {variants.length > 0 ? `from €${Math.min(...variants.map((v) => v.price))}` : "Pricing coming soon"}
+        </p>
       </div>
     </Link>
   );

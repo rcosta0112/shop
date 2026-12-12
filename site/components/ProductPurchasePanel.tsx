@@ -10,9 +10,13 @@ import { getActiveVariants, type Product } from "@/content/products";
 
 export function ProductPurchasePanel({ product }: { product: Product }) {
   const variants = getActiveVariants(product);
-  const [variantId, setVariantId] = useState(variants[0].id);
+  const [variantId, setVariantId] = useState(variants[0]?.id);
   const [quantity, setQuantity] = useState(1);
   const [added, setAdded] = useState(false);
+
+  if (variants.length === 0) {
+    return <p className="text-body">Pricing coming soon.</p>;
+  }
 
   const variant = variants.find((v) => v.id === variantId)!;
 
