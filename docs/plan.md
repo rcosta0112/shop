@@ -5,6 +5,13 @@ site), and branding (Baka Kaiju) are all decided. Positioning/audience, marketin
 viability model are explicitly **not** in scope for launch — the current goal is narrower: get the
 store itself ready to take real orders.
 
+**Decided 2026-12-11: launch on Prodigi API v5, not v4.** The integration below (steps 1/3/4/5) was
+originally built and verified against v4 (the only version whose docs were readable at the time —
+v5's reference page was a JS-only shell that wouldn't fetch). The owner has since obtained the real
+v5 OpenAPI spec and decided to build on v5 from the start rather than launch on v4 and migrate later.
+See `../website/website.md`'s "Prodigi API v5" findings for the sourced details, and the new step 6
+below for the migration checklist.
+
 ## Launch requirement
 A new visitor can land on the site, browse the catalog, pick a piece (and size), complete a real
 purchase, and reach all required legal information if they look for it.
@@ -65,6 +72,13 @@ purchase, and reach all required legal information if they look for it.
    a real Stripe-issued secret — replace with the real `whsec_...` from either the Stripe CLI
    (`stripe listen --forward-to localhost:3000/api/webhooks/stripe`) or a dashboard-registered
    endpoint before relying on real Stripe-delivered webhooks (test or live).
+   - **New, added to plan 2026-12-11 (owner's call — no cost, worth doing):** the Neon `orders` table
+     only stores the order itself (Stripe session ID, Prodigi order ID, status) — not what was in it.
+     Which illustration, which size, quantity, and price are currently read once from the Stripe
+     session's `metadata.items` and never saved on our side, so there's no way to look up "what did
+     order X contain" from our own database (only from Stripe's dashboard). Add an `order_items` table
+     (order id, product slug, variant id, Prodigi SKU, quantity, unit price) and write it in the same
+     webhook handler alongside the existing `orders` insert.
 5. **Fulfillment callback (Prodigi webhook).** ~~Replace the stub in
    `app/api/webhooks/prodigi/route.ts`: verify the callback's signature/shape, update the Neon
    order record as Prodigi's status CloudEvents arrive.~~ Done 2026-12-08 — built with the safe
@@ -92,7 +106,26 @@ purchase, and reach all required legal information if they look for it.
      Prodigi print asset as a deliberate placeholder (owner's call) — must be swapped for real
      print-resolution source files before any live order is placed, or posters will print visibly
      soft/pixelated.
-7. **Go live.** Swap Prodigi sandbox key → live, Stripe test mode → live mode. One real smoke-test
+7. **Migrate Prodigi integration from v4 to v5** (decided 2026-12-11 — launch on v5, see Status note
+   above). Not started. Estimated ~2–3 hours; see `../website/website.md`'s "Prodigi API v5" findings
+   for sourced details behind each item:
+   - Base URL: switch to the single host `https://api.prodigi.com/v5` (replaces v4's separate
+     `api.sandbox.prodigi.com`/`api.prodigi.com` hosts).
+   - API key: switch to the `sandbox_<key>`/`live_<key>` prefix convention.
+   - Order item field: `copies` → `quantity` in `lib/prodigi.ts`'s `createProdigiOrder`.
+   - **Verify before coding** (not yet confirmed against the spec): whether the order status field
+     shape (`order.status.stage`, used in `getProdigiOrder`) is unchanged on v5, and whether
+     `recipient.address`'s nested shape (the thing that cost real debugging time on v4) is the same.
+   - Switch from the per-order `callbackUrl` (confirmed in the v5 spec to still deliver the old
+     unsigned v4 callback format) to the real `/webhooks` subscription API with HMAC signature
+     verification — rewrite `app/api/webhooks/prodigi/route.ts` to check the signature. Keep the
+     existing re-fetch-authoritative-status logic too (defense in depth, not a replacement).
+   - Re-run the same kind of end-to-end sandbox test used to verify the original v4 build (real
+     Stripe webhook → real Prodigi sandbox order → real callback) — budget for this surfacing new
+     undocumented quirks, as it did twice during the v4 build (`sizing` required, nested address
+     shape).
+   - Update `docs/website/website.md` and this plan once done.
+8. **Go live.** Swap Prodigi sandbox key → live, Stripe test mode → live mode. One real smoke-test
    order end-to-end before announcing.
 
 ## Already done (verified against code, not to be re-flagged as open)

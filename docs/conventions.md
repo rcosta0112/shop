@@ -3,7 +3,7 @@
 How this project's docs and agent files are organized and written.
 
 ## Layout
-- `docs/` — human-facing reference pages, one topic per folder (`marketing/`, `ecommerce/`, `business/`, `legal/`, `website/`). Each page describes **how things are now**, not a dated narrative.
+- `docs/` — human-facing reference pages, one topic per folder (`marketing/`, `ecommerce/`, `business/`, `legal/`, `website/`, `print-production/`). Each page describes **how things are now**, not a dated narrative.
 - `docs/agent/` — not for casual reading. Working memory for the assistant.
   - `context.md` — owner profile + house rules + pointers. Overwritten, not appended to; kept short.
   - `decision-log.md` — one entry per real decision: what, why, what it replaced. Routine fixes aren't logged.
