@@ -7,8 +7,8 @@ import { contactLinks, profile } from "@/content/site";
 /**
  * Same sidebar as the real site's `SiteNav` (same logo, bio copy, NavGroup/NavLink components
  * and tokens) — not a new design. The one difference: "Prints" links are same-page anchors
- * (`#slug`) instead of `/#slug`, since this draft isn't mounted at `/` and each collection here
- * is a full-height slider section rather than a grid. `SiteNav` itself is untouched.
+ * (`#slug`) instead of `/#slug` — this is mounted at `/` itself, and each collection here is a
+ * full-height slider section rather than a grid. `SiteNav` itself is untouched.
  */
 export function CollectionSliderSidebar({ onNavigate }: { onNavigate?: () => void }) {
   return (

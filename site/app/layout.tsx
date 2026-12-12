@@ -35,6 +35,10 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   colorScheme: "light",
   themeColor: "#ffffff",
+  // "cover" is required for `env(safe-area-inset-*)` to resolve to anything but 0 on iOS Safari
+  // (used by the homepage slider's footer bar, app/collection-slider.css) — without it, content
+  // can render fully behind the home indicator / rounded corners on notched devices.
+  viewportFit: "cover",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
