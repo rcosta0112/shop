@@ -47,7 +47,7 @@ export async function POST(request: Request) {
     if (!product) throw new Error(`Unknown product in order metadata: ${v.productSlug}`);
     return {
       sku: v.prodigiSku,
-      copies: v.quantity,
+      quantity: v.quantity,
       sizing: "fillPrintArea" as const,
       assets: [{ printArea: "default", url: `${origin}${product.image.src}` }],
     };
@@ -75,8 +75,8 @@ export async function POST(request: Request) {
     .values({
       id: crypto.randomUUID(),
       stripeSessionId: session.id,
-      prodigiOrderId: prodigiResult.order.id,
-      status: prodigiResult.order.status.stage,
+      prodigiOrderId: prodigiResult.id,
+      status: prodigiResult.status,
     })
     .onConflictDoNothing({ target: orders.stripeSessionId });
 

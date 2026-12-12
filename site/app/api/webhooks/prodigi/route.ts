@@ -21,7 +21,7 @@ export async function POST(request: Request) {
 
   await db
     .update(orders)
-    .set({ status: result.order.status.stage, updatedAt: new Date() })
+    .set({ status: result.status, updatedAt: new Date() })
     .where(eq(orders.prodigiOrderId, orderId));
 
   return NextResponse.json({ received: true });

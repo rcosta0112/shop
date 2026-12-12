@@ -22,8 +22,8 @@ Plan for a custom-built site to showcase and sell the illustrations (posters, me
 
 ## Findings
 
-### Prodigi API (sourced)
-Checked against Prodigi's v4 reference ([prodigi.com/print-api/docs/v4](https://www.prodigi.com/print-api/docs/v4/)) — the v4 facts below are confirmed and in active use via the sandbox. This project is built on v4; the v5 differences are documented separately below for when/if a migration happens.
+### Prodigi API (sourced — v4, historical)
+Checked against Prodigi's v4 reference ([prodigi.com/print-api/docs/v4](https://www.prodigi.com/print-api/docs/v4/)). **Superseded 2026-12-12 — this project migrated to v5** (see the v5 section below, now in active use; migration findings in `../agent/prodigi-v5-migration-plan.md`). Kept here for historical reference and because some v4 findings (e.g. `sizing` enum crop/fit/stretch behavior, poster SKU names) still apply unchanged on v5.
 - **Auth:** single header, `X-API-Key`. Sandbox and Live use separate keys/credentials (confirmed 2026-12-08 — a Live key returns 401 against the Sandbox host and vice versa). Owner's sandbox key is in `site/.env.local` (`PRODIGI_API_KEY`, gitignored); the live key is present there too, commented out, for the go-live step.
 - **Environments:** separate **Sandbox** (`api.sandbox.prodigi.com/v4.0/`, no fulfillment/no charge) and **Live** (`api.prodigi.com/v4.0/`). Build and test against sandbox first.
 - **Orders:** `POST /v4.0/Orders` creates an order. A separate **Quotes API** (`POST /v4.0/quotes`) exists for getting pricing/shipping breakdowns before committing to an order.
@@ -57,8 +57,16 @@ Checked against Prodigi's v4 reference ([prodigi.com/print-api/docs/v4](https://
     image URL won't surface until later (the callback, once that's verifiable — see above).
 - **Callback event names (confirmed 2026-12-08, partial):** `com.prodigi.order.status.stage.changed#InProgress`, `com.prodigi.order.shipments.shipment#Complete` seen in practice — no documented Complete/Cancelled order-level event on v4. Superseded by the confirmed v5 event-type list below if/when this project migrates.
 
-### Prodigi API v5 (sourced — official OpenAPI spec, downloaded by the owner 2026-12-11 from [prodigi.com/print-api/docs](https://www.prodigi.com/print-api/docs/))
-`support.prodigi.com` and the rendered v5 docs page both block automated fetching (403 / JS-only shell), so this section is sourced from the machine-readable OpenAPI 5.0.0 spec file directly, not a page read by the assistant. This project is **still built on v4** (see above) — these are the confirmed differences, documented now so a future migration doesn't have to re-derive them.
+### Prodigi API v5 (sourced — official OpenAPI spec + live sandbox probes) — **in active use**
+Originally sourced from the OpenAPI 5.0.0 spec the owner downloaded 2026-12-11 (`support.prodigi.com` and the rendered v5 docs page both block automated fetching). **Migrated to v5 2026-12-12** — the spec-only findings below were then confirmed (and extended) against the real v5 sandbox; see `../agent/prodigi-v5-migration-plan.md` for the full migration record.
+
+**Confirmed live against the sandbox 2026-12-12 (not in the original spec-derived findings below):**
+- Every response wraps its payload in `{ data: {...} }`.
+- An order's `status` is a flat string (`"draft"`, `"submitted"`, `"in_production"`, `"cancelled"`, etc.), not a nested object.
+- **`POST /orders` creates a `"draft"` order, not a submitted one** — it must be explicitly advanced with `POST /orders/{id}:submit` before it enters production. This is the biggest behavior change from v4 and wasn't visible in the spec text alone.
+- `recipient.address`'s nested shape and the `callbackUrl` field are both unchanged from v4.
+- The `/webhooks` subscription API works as documented — register with `POST /webhooks` body `{ url, events: [...] }` (field is `events`, not `eventTypes`), returns `{ data: { id, url, events, enabled, createdAt, secret } }`.
+- `GET /products/{sku}` 404s on v5 (worked on v4) — not investigated further since this project's order flow doesn't use it.
 - **Base URL:** `https://api.prodigi.com/v5` — a single host for both environments (unlike v4's separate `api.sandbox.prodigi.com`/`api.prodigi.com` hosts).
 - **Auth:** still `X-API-Key`, but v5 **does** use a key-prefix convention to select environment — `sandbox_<key>` or `live_<key>` against the one base URL (`test_` keys explicitly not supported). This resolves the earlier open question of whether a user-supplied workflow summary's prefix claim was accurate: **true for v5, not v4** — the two versions pick environments differently and shouldn't be conflated.
 - **Sandbox scope note (spec-documented):** sandbox *orders* are isolated/free, but artwork, saved products, account settings, sales-channel connections, and billing all run on live account services even when testing — i.e. sandbox isn't a fully separate account the way v4's separate host implies.
@@ -191,8 +199,9 @@ Deferred (no route at v1): `/account`, `/orders`, admin/CMS routes, blog.
 - Favicon/app icon not updated — no favicon currently exists in this project at all (pre-existing gap, not new).
 
 ## Open items
-- [x] ~~Verify Prodigi API details against the v5 reference directly~~ — done 2026-12-11 against the real OpenAPI spec (see "Prodigi API v5" findings above), not the earlier unverified workflow summary. Resolved both prior conflicts: the `sandbox_`/`live_` key-prefix claim was **true for v5** (confirmed) but still **false for v4** (confirmed separately) — not a contradiction, just two different versions' conventions. No migration done or planned yet; v4 remains in active use.
-- [ ] **New, lower priority**: v5 adds real signed webhooks (`POST /webhooks`, HMAC `secret`) that v4 never had — a genuine upgrade path for the still-unverified callback-authenticity question below, but it's a v5-only feature (the per-order `callbackUrl` this project uses delivers "the v4 callback format," unsigned, even when hit on the v5 host). Not needed for launch — the existing re-fetch mitigation (below) already closes the security gap; this would just remove the need for it, if/when a v5 migration happens.
+- [x] ~~Verify Prodigi API details against the v5 reference directly~~ — done 2026-12-11 against the real OpenAPI spec, then confirmed live against the sandbox during the 2026-12-12 migration (see "Prodigi API v5" findings above and `../agent/prodigi-v5-migration-plan.md`).
+- [x] ~~Migrate Prodigi integration from v4 to v5~~ — done 2026-12-12, see `../agent/prodigi-v5-migration-plan.md`.
+- [ ] **Lower priority, not a launch blocker**: switch the Prodigi callback handler to verified HMAC signatures via the real `/webhooks` subscription API (confirmed working 2026-12-12 — see v5 findings above) instead of the unsigned per-order `callbackUrl`. Blocked on confirming the actual delivery's signature header name/algorithm from an official source (only an unconfirmed third-party description was found) — needs Prodigi support or a real deployed sandbox delivery to pin down. Not needed for launch since the existing re-fetch mitigation (below) already closes the security gap.
 - [ ] Get exact Prodigi callback event-name strings for the order-status handler — v4 callback event names are still only partially known (see Findings above, no documented Complete/Cancelled order-level event). v5's distinct webhook event-type enum is now fully known (see v5 findings above) but doesn't apply to v4's callback format.
 - [ ] Confirm whether Prodigi's v4 callbacks can be verified at all (no signature/shared secret documented on v4, see Findings above) — asked Prodigi support (2026-12-08), awaiting reply. **Mitigated in the meantime** (`app/api/webhooks/prodigi/route.ts`, done 2026-12-08): the handler never trusts the callback payload's status data, only its order ID, and re-fetches the authoritative status from Prodigi's API before writing to Neon. Revisit if Prodigi offers a real signing mechanism — add it on top, don't remove the re-fetch.
 - [ ] Confirm current Neon free-tier limits on Neon's live pricing page before relying on a specific number.

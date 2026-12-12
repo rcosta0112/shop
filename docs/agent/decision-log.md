@@ -4,6 +4,35 @@ Not for human reading — see `docs/` topic pages for current state. One entry p
 
 ---
 
+### 2026-12-12 — Prodigi integration migrated from v4 to v5
+**Decision:** Implemented the v4→v5 migration decided 2026-12-11 (`docs/plan.md` step 7).
+`site/lib/prodigi.ts` now targets the single `https://api.prodigi.com/v5` host with a
+`sandbox_`-prefixed key (`site/.env.local`, edited in place without ever printing the key value
+to the session), `copies` renamed to `quantity`, and a new create-then-`:submit` two-step order
+flow — confirmed live against the sandbox that `POST /orders` now returns a `"draft"` order that
+only enters production after an explicit `POST /orders/{id}:submit` call, a behavior change not
+visible in the spec text alone. Response parsing updated for v5's `{ data: { status } }` flat
+envelope (was `{ order: { status: { stage } } }` on v4) in both `app/api/webhooks/stripe/route.ts`
+and `app/api/webhooks/prodigi/route.ts`. Verified end-to-end directly against the v5 sandbox API
+(create → draft → submit → in_production, with real pricing/shipping/tax in the response); test
+orders cancelled afterward. `tsc --noEmit` clean. Full findings in
+`docs/agent/prodigi-v5-migration-plan.md`; `docs/website/website.md`'s v5 section and open items
+updated to reflect v5 is now in active use (v4 section kept as historical reference).
+**Why:** Closes out the open migration step from the owner's 2026-12-11 decision to launch on v5
+rather than v4.
+**Instead of:** Guessing at the order-lifecycle and response-shape changes from the OpenAPI spec
+alone — rejected; live sandbox probing surfaced the draft/submit step and the envelope/status
+shape changes, neither of which was obvious from the spec text, matching the pattern from the
+original v4 build (undocumented quirks surfaced twice there too).
+**Status:** Done except signed webhooks — the `/webhooks` subscription API is confirmed working
+(`POST /webhooks`, body field `events`, returns a `secret`), but the actual delivery's signature
+header/algorithm couldn't be confirmed from an official source (Prodigi's docs block automated
+fetching; only an unconfirmed third-party description was found describing a Stripe-style
+`X-Prodigi-Signature` scheme). Left unimplemented rather than guessed, since a wrong
+implementation risks silently rejecting real webhooks — deferred as lower-priority per
+`docs/website/website.md`'s open items, since the existing re-fetch-authoritative-status
+mitigation already closes the real security gap.
+
 ### 2026-12-10 — Blender soft-proof addon spun out as its own separate project
 **Decision:** Moved the addon built in session 23 (below) — source
 (`resources/blender-softproof-addon/`), its plan doc

@@ -107,24 +107,18 @@ purchase, and reach all required legal information if they look for it.
      print-resolution source files before any live order is placed, or posters will print visibly
      soft/pixelated.
 7. **Migrate Prodigi integration from v4 to v5** (decided 2026-12-11 — launch on v5, see Status note
-   above). Not started. Estimated ~2–3 hours; see `../website/website.md`'s "Prodigi API v5" findings
-   for sourced details behind each item:
-   - Base URL: switch to the single host `https://api.prodigi.com/v5` (replaces v4's separate
-     `api.sandbox.prodigi.com`/`api.prodigi.com` hosts).
-   - API key: switch to the `sandbox_<key>`/`live_<key>` prefix convention.
-   - Order item field: `copies` → `quantity` in `lib/prodigi.ts`'s `createProdigiOrder`.
-   - **Verify before coding** (not yet confirmed against the spec): whether the order status field
-     shape (`order.status.stage`, used in `getProdigiOrder`) is unchanged on v5, and whether
-     `recipient.address`'s nested shape (the thing that cost real debugging time on v4) is the same.
-   - Switch from the per-order `callbackUrl` (confirmed in the v5 spec to still deliver the old
-     unsigned v4 callback format) to the real `/webhooks` subscription API with HMAC signature
-     verification — rewrite `app/api/webhooks/prodigi/route.ts` to check the signature. Keep the
-     existing re-fetch-authoritative-status logic too (defense in depth, not a replacement).
-   - Re-run the same kind of end-to-end sandbox test used to verify the original v4 build (real
-     Stripe webhook → real Prodigi sandbox order → real callback) — budget for this surfacing new
-     undocumented quirks, as it did twice during the v4 build (`sizing` required, nested address
-     shape).
-   - Update `docs/website/website.md` and this plan once done.
+   above). **Done 2026-12-12** — see `../agent/prodigi-v5-migration-plan.md` for the full findings
+   (several behavior changes weren't in the original spec-only checklist, confirmed live against
+   the v5 sandbox) and `../website/website.md`'s "Prodigi API v5" section for the sourced spec
+   details. Summary: base URL, `sandbox_`/`live_` key prefix, `copies` → `quantity`, the new
+   create-then-`:submit` two-step order flow, and the `{ data: { status } }` flat-status response
+   shape are all updated in `lib/prodigi.ts` and its two callers; `tsc --noEmit` clean. **Not done**:
+   switching the Prodigi callback handler to verified HMAC signatures — the `/webhooks` subscription
+   API itself is confirmed working, but the actual delivery's signature header/algorithm couldn't
+   be confirmed from an official source (Prodigi's docs block automated fetching; only a third-party,
+   unconfirmed description was found). Deferred as lower-priority, not a launch blocker — the
+   existing re-fetch-authoritative-status mitigation already closes the real security gap. Revisit
+   with Prodigi support or a real deployed sandbox delivery before wiring in signature checks.
 8. **Go live.** Swap Prodigi sandbox key → live, Stripe test mode → live mode. One real smoke-test
    order end-to-end before announcing.
 
