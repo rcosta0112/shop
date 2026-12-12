@@ -166,7 +166,7 @@ export function CollectionSliderSection({
       <div className="csd-stage">
         <div className="csd-viewport" ref={emblaRef}>
           <div className="csd-track">
-            {products.map((product) => (
+            {products.map((product, i) => (
               <div className="csd-slide" key={product.slug}>
                 <Link
                   href={`/shop/${product.slug}`}
@@ -174,7 +174,19 @@ export function CollectionSliderSection({
                   onPointerDown={onPointerDown}
                   onClick={onImageClick}
                 >
-                  <Image src={product.image} alt={product.title} className="csd-slide-img" />
+                  {/* Autoplay (every 9s) guarantees every slide is shown soon after mount, so
+                      lazy-loading would only risk a slide still being blank when it becomes
+                      active — loaded eagerly instead, with `priority` on the one visible at
+                      first paint. `placeholder="blur"` (free via the static import's generated
+                      blurDataURL) covers the gap before a slide's full image finishes loading. */}
+                  <Image
+                    src={product.image}
+                    alt={product.title}
+                    className="csd-slide-img"
+                    loading="eager"
+                    priority={i === 0}
+                    placeholder="blur"
+                  />
                 </Link>
                 <button
                   type="button"

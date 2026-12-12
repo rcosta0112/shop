@@ -82,8 +82,14 @@ resources/Print Files/<Collection>/<Illustration>/
 │                                          promoted here manually once approved. This is the file every
 │                                          other export is generated from.
 └── <Illustration>_print-master_<WxH>cm.jpg  — per-IKEA-size exports, generated from the file above by
-                                               `resources/print-sizing/generate_ikea_frame_prints.py`
+                                               `resources/print-sizing/export_sizes.py`
 ```
+
+`export_sizes.py` can also write the site's catalog image straight from the same master via
+`--web-slug <slug>`, landing in the repo at `site/content/media/products/<slug>.jpg`. That's
+the one export this script writes inside the repo — everything else here, including the
+script itself, lives under `resources/`, which `.gitignore` excludes entirely; the web export
+is written there specifically because it's what `next/image` serves on the site.
 
 Rules:
 - `tiles/` and `composited/` hold every intermediate render/compositing output — nothing in
@@ -92,12 +98,12 @@ Rules:
   (`<Illustration>_print-master.jpg`) — promoting a new one replaces it, it isn't versioned in
   place (git/file history isn't tracked here anyway; `composited/` already holds the lineage).
 - The per-size exports living alongside it are always regenerated from that one master, never
-  hand-edited — rerun `generate_ikea_frame_prints.py` against the new master if it changes.
+  hand-edited — rerun `export_sizes.py` against the new master if it changes.
 - `composited/experiments/` is for abandoned branches worth keeping as reference (e.g. the
   small-glare-upscale experiment, superseded `gamut_declamp.py`-based corrections) — not a
   dumping ground for every take; delete what isn't worth keeping rather than archive it here.
 - The IKEA sizes in `docs/print-production/ikea-frame-sizes.md` are defined portrait-or-square.
-  `generate_ikea_frame_prints.py` rotates a size's output to match the master's orientation
+  `export_sizes.py` rotates a size's output to match the master's orientation
   when the master is landscape — full composition kept upright, rather than forcing it into
   the nominal portrait pixel dimensions and tilting the artwork sideways to fit. A size whose
   output got swapped this way is suffixed `_landscape` (e.g.

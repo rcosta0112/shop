@@ -4,6 +4,18 @@ Not for human reading — see `docs/` topic pages for current state. One entry p
 
 ---
 
+### 2026-12-12 — Web product images stay sourced from the gamut-corrected print master
+**Decision:** `export_sizes.py --web-slug`'s web export downscales the same post-Gamut-Fixer
+`<Illustration>_print-master.jpg` used for the print-size exports — no separate, screen-only
+color treatment.
+**Why:** Owner's explicit call: on-screen color should match the printed product, since that's
+what buyers are purchasing — print-accurate color takes priority over any difference a
+screen-targeted correction might otherwise look better for.
+**Instead of:** A suggestion (raised, not adopted) that the print-targeted Gamut Fixer
+correction might reduce vibrancy on screens, and that the web export should come from a
+pre-correction render instead.
+**Status:** Final.
+
 ### 2026-12-12 — Prodigi integration migrated from v4 to v5
 **Decision:** Implemented the v4→v5 migration decided 2026-12-11 (`docs/plan.md` step 7).
 `site/lib/prodigi.ts` now targets the single `https://api.prodigi.com/v5` host with a

@@ -28,6 +28,13 @@ See `../website/website.md#baka-kaiju-rebrand-2026-12-04` for the full write-up.
 - [ ] Collection/brand name collision: the shop is now named "Baka Kaiju" and one of its three Home collections is also named "Baka Kaiju" (renamed from "The Baka Gaijin Years" 2026-12-03, before the shop rebrand was decided). Owner's call whether that's fine.
 - [ ] `ProductCard`'s 12px transparent "card padding" ring (Figma's node 42:333 description) wasn't reproduced — only the white border was — to avoid adding ~24px per card beyond what `SkylineGrid`'s packing math expects. Revisit if the owner wants the exact Figma spacing.
 
+## Active — site/ (responsive images, 2026-12-12)
+- [ ] `export_sizes.py --web-slug`'s web export is capped at a 2400px long edge
+  (`WEB_LONG_EDGE`), matched to the one existing web master. On a large/high-DPI display,
+  `CollectionSliderSection`'s full-height hero slider can render a landscape image wider than
+  that. Owner's call: overkill to raise now at the current 3-product catalog — revisit once
+  more real illustrations are exported toward the ~12-image catalog target.
+
 ## Active — project-level (see `../docs/plan.md` for full sequencing)
 - [ ] Branding decision (Studio Cataplasma vs. separate name) — **decided 2026-12-04: rebranding as Baka Kaiju**, see `../website/website.md#baka-kaiju-rebrand-2026-12-04`. `../docs/project-brief.md#open-strategic-questions` still has the old open framing of this question — worth a pass to reconcile once the rebrand settles.
 
