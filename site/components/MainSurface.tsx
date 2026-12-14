@@ -2,6 +2,7 @@
 
 import { usePathname } from "next/navigation";
 import { cx } from "cataplasma-ui-kit";
+import { isDarkCanvasRoute } from "@/lib/pageSurface";
 
 /**
  * Figma: the Baka Kaiju Store page ("Desktop – 1440 · Home" frame) runs the whole page on the
@@ -10,7 +11,9 @@ import { cx } from "cataplasma-ui-kit";
  * pages, product detail) kept the white surface, because product detail had no Figma mockup yet.
  * It now does ("Desktop – 1440 · Product detail", node 157:74) and it also runs on the dark
  * canvas — only the image itself gets a white mat, not the whole page — so `/shop/[slug]` joins
- * Home here. Cart/checkout/legal pages still have no Figma mockup and keep the white surface.
+ * Home here. The text-heavy pages (about, privacy, terms, shipping-returns, legal-notice) now
+ * have a Figma mockup too ("Privacy policy" frame, node 176:78) — also a dark canvas — so they
+ * join this list as well; only cart/checkout still have no mockup and keep the white surface.
  * Picking the background here, in one shared wrapper, keeps `layout.tsx` as the single source of
  * truth instead of duplicating the surface chrome per page.
  *
@@ -20,16 +23,16 @@ import { cx } from "cataplasma-ui-kit";
  * full extra viewport above it — the footer then sits right after short content instead of a full
  * screen below it, while still never rising above the viewport bottom (sticky-footer layout).
  *
- * Width cap: the dark-canvas pages (home, product detail) fill the full remaining width next to
- * the sidebar, matching the homepage slider's own fluid `.csd-stage` (no max-width — see
- * `collection-slider.css`), rather than sitting in a centered, capped column with dead space on
- * either side at wide viewports. White-surface pages (cart, checkout, legal) keep the capped,
- * centered reading column — they're text-heavy, not image/layout pages, so an edge-to-edge column
- * would hurt readability rather than help it.
+ * Width cap: the dark-canvas pages fill the full remaining width next to the sidebar, matching
+ * the homepage slider's own fluid `.csd-stage` (no max-width — see `collection-slider.css`),
+ * rather than sitting in a centered, capped column with dead space on either side at wide
+ * viewports — `TextPage`'s own fixed-width meta column + capped body column need that full width
+ * to ever reach their own spec (see its doc comment). White-surface pages (cart, checkout) keep
+ * the capped, centered reading column.
  */
 export function MainSurface({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
-  const isDarkCanvas = pathname === "/" || pathname.startsWith("/shop/");
+  const isDarkCanvas = isDarkCanvasRoute(pathname);
 
   return (
     <main

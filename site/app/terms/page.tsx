@@ -51,7 +51,7 @@ export default function TermsPage() {
       <h2 className="text-heading-name">Right of withdrawal</h2>
       <p>
         See our{" "}
-        <a href="/shipping-returns" className="underline hover:no-underline">
+        <a href="/shipping-returns" className="text-link-inverse underline-offset-2 hover:underline">
           Shipping &amp; returns
         </a>{" "}
         page for the 14-day right of withdrawal, how to exercise it, and the
@@ -70,7 +70,7 @@ export default function TermsPage() {
         also use our Livro de Reclamações Eletrónico (electronic complaints
         book, required by Portuguese law) or refer unresolved complaints to an
         alternative dispute resolution entity — see our{" "}
-        <a href="/legal-notice" className="underline hover:no-underline">
+        <a href="/legal-notice" className="text-link-inverse underline-offset-2 hover:underline">
           Legal notice
         </a>{" "}
         page.

@@ -12,3 +12,14 @@ Use Playwright (already a dependency — see `test:visual`/`test:a11y` in packag
 screenshot: write a throwaway script, run it with `node`, `Read` the resulting PNG, then delete the
 script and image — don't commit them. This applies per-change, not just at the end of a multi-step
 task: if you touch three buttons, screenshot after the change, not just once at the very end.
+
+# Always try a design-system token before an arbitrary value
+
+For any spacing/size value (padding, gap, width, etc.), check the theme's scale
+(`cataplasma-ui-kit`'s `tokens.css` — spacing: xs 8 / paragraph 10 / sm 12 / md 16 / lg 20 / xl 24
+/ 2xl 40 / 3xl 60 / 4xl 120) for a close match before reaching for an arbitrary Tailwind value like
+`py-[39px]`. This applies even when the target number comes from the user's own instruction (e.g.
+"triple this 13px value") — they're often giving an approximate figure from memory, not a value
+they've checked against the scale themselves. If nothing on the scale is close, or snapping to the
+scale would meaningfully change the result, flag the gap and ask rather than silently picking one
+or the other.

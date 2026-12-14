@@ -3,6 +3,7 @@
 import { usePathname } from "next/navigation";
 import { cx, NavGroup, NavLink } from "cataplasma-ui-kit";
 import { contactLinks, legalLinks } from "@/content/site";
+import { isDarkCanvasRoute } from "@/lib/pageSurface";
 
 /**
  * Figma: Baka Kaiju Store page, "Footer" node (iUrwNx193V93fuD0vhkrT7, node 67:1230). Built from
@@ -13,15 +14,15 @@ import { contactLinks, legalLinks } from "@/content/site";
  * (`bg-canvas`), independent of the page surface behind it (`MainSurface` goes white on every
  * route but Home), since the Figma footer is dark on every page it appears on.
  *
- * Width must track `MainSurface`'s own per-route logic (same `isDarkCanvas` check): dark-canvas
- * routes (home, product detail) run the footer edge-to-edge next to the sidebar, matching their
- * uncapped main column; white-surface routes (cart, checkout, legal) cap/center it at the same
- * `max-w-240` reading column the main content uses. A single fixed width for every route would
- * mismatch one or the other.
+ * Width must track `MainSurface`'s own per-route logic (shared via `isDarkCanvasRoute`):
+ * dark-canvas routes (home, product detail, the text-heavy pages) run the footer edge-to-edge
+ * next to the sidebar, matching their uncapped main column; white-surface routes (cart, checkout)
+ * cap/center it at the same `max-w-240` reading column the main content uses. A single fixed
+ * width for every route would mismatch one or the other.
  */
 export function SiteFooter() {
   const pathname = usePathname();
-  const isDarkCanvas = pathname === "/" || pathname.startsWith("/shop/");
+  const isDarkCanvas = isDarkCanvasRoute(pathname);
 
   return (
     <footer

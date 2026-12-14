@@ -34,7 +34,7 @@ export default function LegalNoticePage() {
         Portugal is available at{" "}
         <a
           href="https://www.consumidor.gov.pt"
-          className="underline hover:no-underline"
+          className="text-link-inverse underline-offset-2 hover:underline"
         >
           consumidor.gov.pt
         </a>
