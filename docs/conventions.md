@@ -10,6 +10,8 @@ How this project's docs and agent files are organized and written.
   - `tasks.md` — current, active work only. Finished/deferred items are removed, not left ticked.
 - `docs/notes/` — ad hoc research notes not yet promoted into a `docs/` topic.
 - `site/` — the Next.js implementation, part of this same repo (see its own `CLAUDE.md`/`AGENTS.md`).
+- `tools/` — standalone scripts for this store's print production pipeline (`print-sizing/`, `blender-pipeline/`), version-controlled. Manual, not part of the site build.
+- `resources/` — gitignored entirely. Binary print assets only (source renders, masters, per-size exports) — no scripts belong here; see `print-production/print-pipeline.md`.
 
 ## Writing rules
 - No editorializing: stick to facts in both docs and chat replies.

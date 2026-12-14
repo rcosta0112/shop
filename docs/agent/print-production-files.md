@@ -10,7 +10,7 @@ human-facing catalog page, not a working-files index.
 - Full-res print master: `resources/Print Files/Baka Kaiju/Ramen/Ramen_print-master.jpg`
   (18000×12000 source render, gamut-corrected — see `docs/print-production/print-pipeline.md`).
 - Per-size exports generated from that master with
-  `resources/print-sizing/export_sizes.py`, landing alongside it as
+  `tools/print-sizing/export_sizes.py`, landing alongside it as
   `Ramen_print-master_<size>.jpg` (a `_landscape` suffix marks a size whose canvas got rotated to
   match the master's orientation — see `docs/print-production/print-pipeline.md`).
 - The site catalog image (`site/content/media/products/broth-is-the-soul-of-ramen.jpg`) was not
@@ -20,7 +20,7 @@ human-facing catalog page, not a working-files index.
 ### Skatepark (`skatepark`)
 - Full-res print master: `resources/Print Files/Baka Kaiju/Skatepark/Skatepark_print-master.jpg`
   (7320×5080 source).
-- Per-size exports generated from that master with `resources/print-sizing/export_sizes.py`,
+- Per-size exports generated from that master with `tools/print-sizing/export_sizes.py`,
   landing alongside it as `Skatepark_print-master_<size>.jpg`.
 
 ### Let's densha! (`lets-densha`)
@@ -28,7 +28,7 @@ human-facing catalog page, not a working-files index.
   (7320×4200 source, promoted directly from `Let's Densha 300dpi.jpg` — no Blender composite
   pipeline for this illustration).
 - Per-size exports and the site catalog/mat-preview images generated with
-  `resources/print-sizing/export_sizes.py --web-slug lets-densha --web-mat-slug lets-densha`,
+  `tools/print-sizing/export_sizes.py --web-slug lets-densha --web-mat-slug lets-densha`,
   landing alongside the master as `Let's Densha!_print-master_<size>.jpg`.
 
 ### Sugarcrush (`sugarcrush`)
@@ -36,6 +36,6 @@ human-facing catalog page, not a working-files index.
   (7016×3036 source, promoted directly from `Sugarcrush 300dpi.jpg` — no Blender composite
   pipeline for this illustration).
 - Per-size exports and the site catalog/mat-preview images generated with
-  `resources/print-sizing/export_sizes.py --web-slug sugarcrush --web-mat-slug sugarcrush`,
+  `tools/print-sizing/export_sizes.py --web-slug sugarcrush --web-mat-slug sugarcrush`,
   landing alongside the master as `Sugarcrush_print-master_<size>.jpg`. This replaced a
   pre-existing placeholder `sugarcrush.jpg` in the repo (used before the real artwork existed).

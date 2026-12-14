@@ -6,8 +6,7 @@ build or order pipeline.
 
 ## 1. Tile render script
 
-`resources/blender-pipeline/render_tiles.py` (not in version control — see
-`conventions.md`) renders a Blender scene in tiles at full print resolution, denoises
+`tools/blender-pipeline/render_tiles.py` renders a Blender scene in tiles at full print resolution, denoises
 each tile, stitches them into one image, and runs the final Glare/bloom composite pass.
 
 Known issues as of 2026-12-09, still open: a crash running the Glare/bloom composite at
@@ -82,14 +81,17 @@ resources/Print Files/<Collection>/<Illustration>/
 │                                          promoted here manually once approved. This is the file every
 │                                          other export is generated from.
 └── <Illustration>_print-master_<WxH>cm.jpg  — per-IKEA-size exports, generated from the file above by
-                                               `resources/print-sizing/export_sizes.py`
+                                               `tools/print-sizing/export_sizes.py`
 ```
 
 `export_sizes.py` can also write the site's catalog image straight from the same master via
 `--web-slug <slug>`, landing in the repo at `site/content/media/products/<slug>.jpg`. That's
-the one export this script writes inside the repo — everything else here, including the
-script itself, lives under `resources/`, which `.gitignore` excludes entirely; the web export
-is written there specifically because it's what `next/image` serves on the site.
+the one export this script writes under `site/` — every other file this pipeline touches (the
+print masters, per-size print exports, tiles, intermediate renders) lives under `resources/`,
+which `.gitignore` excludes entirely; the web export is written under `site/` specifically
+because it's what `next/image` serves on the site. The pipeline scripts themselves
+(`tools/print-sizing/`, `tools/blender-pipeline/`) are version-controlled, unlike the assets
+they produce — see `conventions.md`.
 
 Rules:
 - `tiles/` and `composited/` hold every intermediate render/compositing output — nothing in

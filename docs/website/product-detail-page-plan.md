@@ -39,7 +39,7 @@ product photo — not a print-accurate preview of what a buyer actually receives
      IKEA-frame-matched `5X7/12X12/16X20/20X20/20X28` scheme, see `docs/agent/ikea-frame-sizing-
      calcs.md`). The owner pointed directly at a real file —
      `resources/Print Files/Baka Kaiju/Ramen/Ramen_print-master_21x30cm_landscape.jpg` — showing
-     that the *current* print pipeline (`resources/print-sizing/export_sizes.py`) already bakes a
+     that the *current* print pipeline (`tools/print-sizing/export_sizes.py`) already bakes a
      real printed white mat margin into the exported print file for every active size except
      13×18cm (the one size with "no verified mat spec" — cropped full-bleed instead, see that
      script's `SIZES` table and its module docstring). So a live CSS crop was reproducing the

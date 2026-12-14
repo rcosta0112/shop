@@ -4,6 +4,26 @@ Not for human reading — see `docs/` topic pages for current state. One entry p
 
 ---
 
+### 2026-12-14 — Print pipeline scripts moved into version control under `tools/`
+**Decision:** Moved `export_sizes.py` (from `resources/print-sizing/`) and the real
+blender-pipeline scripts (`render_tiles.py`, `detect_orientation.py`, `exr_to_png.py`,
+`inspect_compositor.py`, from `resources/blender-pipeline/`) into a new tracked root folder,
+`tools/print-sizing/` and `tools/blender-pipeline/`. Deleted the one-off `_*.py`
+test/debug scripts and `__pycache__` that were sitting alongside them in
+`resources/blender-pipeline/`. `resources/` itself stays gitignored and now holds only binary
+print assets (`Print Files/`). Updated `conventions.md`, `print-pipeline.md`,
+`adding-a-product.md`, `print-production-files.md`, `product-detail-page-plan.md`, and
+`tasks.md` to point at the new paths.
+**Why:** Owner noticed these scripts — real source code this store's pipeline depends on, not
+disposable output — were sitting in `resources/`, which `.gitignore` excludes wholesale, so
+they had no history and weren't backed up anywhere but the local disk.
+**Instead of:** Spinning them out into a separate standalone tooling project (as was done for
+the blender-softproof-addon on 2026-12-10) — rejected since these scripts write directly into
+`site/content/media/products/` and reference this repo's own docs
+(`ikea-frame-sizes.md`, `print-pipeline.md`), unlike the addon, which was generic and
+store-agnostic.
+**Status:** Done, not yet committed.
+
 ### 2026-12-12 — Web product images stay sourced from the gamut-corrected print master
 **Decision:** `export_sizes.py --web-slug`'s web export downscales the same post-Gamut-Fixer
 `<Illustration>_print-master.jpg` used for the print-size exports — no separate, screen-only

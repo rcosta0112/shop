@@ -8,7 +8,7 @@
    (`C:\Users\31658\Resources\Blender\Tools and Scripts\Gamut Fixer\`):
    `blender -b "Fix Gamut.blend" --python apply_fix_gamut.py -- <input_image>`. Re-run step 2 on
    the output to confirm it's actually fixed.
-4. **Full-resolution render.** `resources/blender-pipeline/render_tiles.py` — see
+4. **Full-resolution render.** `tools/blender-pipeline/render_tiles.py` — see
    `print-pipeline.md` for known issues (a composite-stage crash at full res was still open as
    of 2026-12-09).
 5. **Fix gamut again**, same command as step 3, on the full-res output.
