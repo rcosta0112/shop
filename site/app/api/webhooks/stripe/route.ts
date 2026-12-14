@@ -1,8 +1,9 @@
+import { eq } from "drizzle-orm";
 import { NextResponse } from "next/server";
 import type Stripe from "stripe";
 import { getProduct } from "@/content/products";
 import { db } from "@/lib/db";
-import { orders } from "@/lib/db/schema";
+import { orderItems, orders } from "@/lib/db/schema";
 import { createProdigiOrder } from "@/lib/prodigi";
 import { stripe } from "@/lib/stripe";
 
@@ -70,7 +71,7 @@ export async function POST(request: Request) {
     items,
   });
 
-  await db
+  const inserted = await db
     .insert(orders)
     .values({
       id: crypto.randomUUID(),
@@ -78,7 +79,45 @@ export async function POST(request: Request) {
       prodigiOrderId: prodigiResult.id,
       status: prodigiResult.status,
     })
-    .onConflictDoNothing({ target: orders.stripeSessionId });
+    .onConflictDoNothing({ target: orders.stripeSessionId })
+    .returning({ id: orders.id });
+
+  // Webhook retries re-send the same session — if the order row already existed, reuse its id
+  // rather than the fresh uuid generated above (which the conflicting insert discarded).
+  const orderId =
+    inserted[0]?.id ??
+    (
+      await db
+        .select({ id: orders.id })
+        .from(orders)
+        .where(eq(orders.stripeSessionId, session.id))
+    )[0]?.id;
+
+  if (!orderId) {
+    throw new Error(`Failed to resolve order id for session ${session.id}`);
+  }
+
+  await db
+    .insert(orderItems)
+    .values(
+      orderedVariants.map((v) => {
+        const product = getProduct(v.productSlug);
+        const variant = product?.variants.find((variant) => variant.id === v.variantId);
+        if (!product || !variant) {
+          throw new Error(`Unknown product/variant in order metadata: ${v.productSlug}/${v.variantId}`);
+        }
+        return {
+          id: crypto.randomUUID(),
+          orderId,
+          productSlug: v.productSlug,
+          variantId: v.variantId,
+          prodigiSku: v.prodigiSku,
+          quantity: v.quantity,
+          unitPrice: variant.price,
+        };
+      }),
+    )
+    .onConflictDoNothing({ target: [orderItems.orderId, orderItems.variantId] });
 
   return NextResponse.json({ received: true });
 }

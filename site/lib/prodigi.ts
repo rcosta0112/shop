@@ -49,6 +49,33 @@ async function prodigiFetch(path: string, options: RequestInit = {}) {
 // draft must be explicitly submitted (`:submit`) before it enters production. Confirmed by a
 // sandbox probe 2026-12-12: a freshly-created order has `allowedActions: ["submit", ...]` and
 // only moves past "draft" once `:submit` is called.
+//
+// The create call itself responds 202 Accepted with `allowedActions: []` — the order isn't
+// actually queryable/submittable yet at that point (confirmed 2026-12-14: calling `:submit`
+// immediately after create intermittently 404s "Order was not found", not just a permission
+// error; a GET a moment later shows the same order with `allowedActions: ["submit", ...]`).
+// Also confirmed 2026-12-14: a *replayed* create call (same Idempotency-Key, e.g. a retried
+// webhook) always echoes back the original 202 snapshot — `status: "draft"`,
+// `allowedActions: []` — even once the real order has long since been submitted and moved past
+// draft. So the create response's own status/allowedActions can't be trusted either way; always
+// re-fetch the order's actual current state via GET before deciding whether to submit.
+async function fetchOrderUntilReady(orderId: string): Promise<ProdigiOrder & { allowedActions?: string[] }> {
+  const maxAttempts = 10;
+  const delayMs = 500;
+  for (let attempt = 0; attempt < maxAttempts; attempt++) {
+    try {
+      const order = (await prodigiFetch(`/orders/${orderId}`)) as ProdigiOrder & { allowedActions?: string[] };
+      if (order.status !== "draft" || order.allowedActions?.includes("submit")) {
+        return order;
+      }
+    } catch {
+      // Not found yet (create still propagating) — fall through to retry.
+    }
+    await new Promise((resolve) => setTimeout(resolve, delayMs));
+  }
+  throw new Error(`Prodigi order ${orderId} never became ready after ${maxAttempts} attempts`);
+}
+
 export async function createProdigiOrder(params: {
   idempotencyKey: string;
   callbackUrl: string;
@@ -65,6 +92,14 @@ export async function createProdigiOrder(params: {
       items: params.items,
     }),
   });
+
+  const current = await fetchOrderUntilReady(draft.id);
+
+  // A replayed webhook (same idempotencyKey) lands here with the order already past "draft" —
+  // it's already been submitted by the original call, so don't submit it again.
+  if (current.status !== "draft") {
+    return current;
+  }
 
   return prodigiFetch(`/orders/${draft.id}:submit`, { method: "POST" });
 }
