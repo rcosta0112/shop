@@ -7,11 +7,17 @@
 
 .csd-root {
   position: fixed;
-  inset: 0;
-  /* Belt-and-suspenders alongside `inset: 0` for mobile browsers whose dynamic address-bar/
-     toolbar chrome doesn't resize a fixed-position box's containing block on its own — `dvh`
-     (dynamic viewport height) tracks the actually-visible area as that chrome shows/hides, so
-     `.csd-main`'s flex-computed height (and every `.csd-section` sized off it at 100%) stays
+  top: 0;
+  bottom: 0;
+  /* Widescreen cap (see baka-kaiju-overrides.css): `--page-bar-width` is 0 below 2240px, so this
+     is a plain `inset: 0` on every normal viewport — only widens into solid-black letterbox bars
+     past that width, same as every other viewport-fixed element on the site. */
+  left: var(--page-bar-width);
+  right: var(--page-bar-width);
+  /* Belt-and-suspenders alongside the explicit top/bottom above for mobile browsers whose dynamic
+     address-bar/toolbar chrome doesn't resize a fixed-position box's containing block on its own
+     — `dvh` (dynamic viewport height) tracks the actually-visible area as that chrome shows/hides,
+     so `.csd-main`'s flex-computed height (and every `.csd-section` sized off it at 100%) stays
      correct instead of overflowing underneath it. Static `100vh` first as a fallback for
      browsers without `dvh` support. */
   height: 100vh;

@@ -48,11 +48,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       data-scroll-behavior="smooth"
       className={`${pixelifySans.variable} ${ibmPlexMono.variable} antialiased`}
     >
-      <body className="bg-canvas">
+      <body className="bg-[#000]">
         <SiteNav />
         <SiteMobileNav />
         <CartButton />
-        <div className="lg:flex lg:min-h-screen lg:flex-col lg:pl-105">
+        <div className="page-cap lg:flex lg:min-h-screen lg:flex-col lg:pl-105">
           <MainSurface>{children}</MainSurface>
           <SiteFooter />
         </div>

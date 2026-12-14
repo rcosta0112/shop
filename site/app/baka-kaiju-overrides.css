@@ -50,6 +50,24 @@
 
   /* New: white frame around product images (ProductCard). Not part of the kit's token set. */
   --image-border: #ffffff;
+
+  /* Widescreen cap: past 2240px (the 24" iMac's logical width — see the widescreen proportion
+     studies, Figma node 166:543), the page stops growing and centers in solid black bars instead
+     of stretching further — owner's call, applies to every page, no exceptions. `max()` floors
+     `--page-bar-width` at 0 below the cap, so nothing changes on any normal-size viewport.
+     `--page-content-left` is for viewport-fixed elements that need to start right after the
+     420px-wide `SiteNav` (`lg:w-105`) rather than at the page's own left edge. */
+  --page-max-width: 2240px;
+  --page-bar-width: max(0px, calc((100vw - var(--page-max-width)) / 2));
+  --page-content-left: calc(var(--page-bar-width) + 420px);
+}
+
+/* Caps and centers the shared nav+content column (see layout.tsx) — the nav itself is `fixed`
+   and reads `--page-bar-width` directly instead, so it isn't a descendant of this. Unconditional
+   (no breakpoint gate needed): `--page-bar-width` is already 0 on any viewport under the cap. */
+.page-cap {
+  margin-left: var(--page-bar-width);
+  max-width: var(--page-max-width);
 }
 
 /* Solid-teal Button variant (Figma has no CTA mockup yet — see docs/website/website.md — so this

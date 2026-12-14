@@ -28,7 +28,7 @@ export function CookieConsentBanner() {
       role="dialog"
       aria-label="Cookie consent"
       className={cx(
-        "fixed inset-x-0 bottom-0 z-20 m-10 flex flex-wrap items-center justify-between gap-md rounded-[12px] bg-overlay py-md pr-md pl-xl text-caption text-inverse shadow-[0_2px_12px_rgba(0,0,0,0.12)] transition-transform duration-300 ease-in lg:inset-x-auto lg:left-105 lg:right-0",
+        "fixed inset-x-0 bottom-0 z-20 m-10 flex flex-wrap items-center justify-between gap-md rounded-[12px] bg-overlay py-md pr-md pl-xl text-caption text-inverse shadow-[0_2px_12px_rgba(0,0,0,0.12)] transition-transform duration-300 ease-in lg:inset-x-auto lg:left-[var(--page-content-left)] lg:right-[var(--page-bar-width)]",
         closing ? "translate-y-[calc(100%+40px)]" : "translate-y-0",
       )}
       onTransitionEnd={() => closing && setVisible(false)}

@@ -76,7 +76,7 @@ export function ImageZoomModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-[rgba(10,10,10,0.92)]"
+      className="fixed top-0 right-[var(--page-bar-width)] bottom-0 left-[var(--page-bar-width)] z-50 flex items-center justify-center bg-[rgba(10,10,10,0.92)]"
       role="dialog"
       aria-modal="true"
       aria-label={`Full-size view of ${alt}`}
