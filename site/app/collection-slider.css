@@ -228,6 +228,26 @@
     pointer;
 }
 
+/* Follows the cursor while hovering the slide image (see onPointerMove in
+   CollectionSliderSection) — fixed positioning + pointer-events: none so it never itself becomes
+   a hover/click target, which would otherwise fight the image link underneath it. */
+.csd-cursor-tooltip {
+  position: fixed;
+  z-index: 10;
+  transform: translate(16px, 16px);
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  background: var(--teal-dark);
+  color: var(--white);
+  font-family: var(--font-sans);
+  font-size: var(--text-caption);
+  line-height: 1;
+  padding: 6px var(--spacing-sm);
+  border-radius: var(--radius-full);
+  white-space: nowrap;
+}
+
 .csd-click-zone.csd-click-zone--next {
   right: 0;
   cursor:

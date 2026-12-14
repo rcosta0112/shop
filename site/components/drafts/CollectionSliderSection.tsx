@@ -10,9 +10,9 @@ import {
   type PointerEvent,
 } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import useEmblaCarousel from "embla-carousel-react";
 import type { Product } from "@/content/products";
-import { ImageZoomModal } from "@/components/ImageZoomModal";
 import { CollectionSliderBuyBar } from "./CollectionSliderBuyBar";
 
 /**
@@ -154,13 +154,20 @@ export function CollectionSliderSection({
   const goPrev = makeClickHandler(() => emblaApi?.scrollPrev());
   const goNext = makeClickHandler(() => emblaApi?.scrollNext());
 
-  // The image opens a full-size zoom/pan view, not a navigation — buying happens via the
-  // "Buy print" CTA below, which routes to `/shop/[slug]` (see
-  // `docs/website/product-detail-page-plan.md`, "fix the zoom modal flow"). Same drag-vs-tap
-  // displacement check as goPrev/goNext.
-  const [zoomProduct, setZoomProduct] = useState<Product | null>(null);
-  const onImageClick = (product: Product) => (e: MouseEvent) => {
-    if (!wasDrag(e)) setZoomProduct(product);
+  // The image itself now links straight to `/shop/[slug]` — the zoom/pan view moved to the
+  // detail page (see `docs/website/product-detail-page-plan.md`). A drag that ends back over the
+  // image shouldn't also navigate, so swallow the click same as goPrev/goNext; Link still needs
+  // `preventDefault` here since it fires navigation on click by default.
+  const onImageClick = (e: MouseEvent) => {
+    if (wasDrag(e)) e.preventDefault();
+  };
+
+  // Cursor-following "Buy print" tooltip, shown only while hovering the image itself (not the
+  // prev/next click zones, which sit in their own stacking context above it).
+  const [hoveredSlug, setHoveredSlug] = useState<string | null>(null);
+  const [tooltipPos, setTooltipPos] = useState({ x: 0, y: 0 });
+  const onImagePointerMove = (e: PointerEvent) => {
+    setTooltipPos({ x: e.clientX, y: e.clientY });
   };
 
   const activeProduct = products[selectedIndex];
@@ -172,12 +179,15 @@ export function CollectionSliderSection({
           <div className="csd-track">
             {products.map((product, i) => (
               <div className="csd-slide" key={product.slug}>
-                <button
-                  type="button"
+                <Link
+                  href={`/shop/${product.slug}`}
                   className="csd-slide-img-link"
                   onPointerDown={onPointerDown}
-                  onClick={onImageClick(product)}
-                  aria-label={`View ${product.title} full size`}
+                  onClick={onImageClick}
+                  onPointerEnter={() => setHoveredSlug(product.slug)}
+                  onPointerMove={onImagePointerMove}
+                  onPointerLeave={() => setHoveredSlug(null)}
+                  aria-label={`Buy print: ${product.title}`}
                 >
                   {/* Autoplay (every 9s) guarantees every slide is shown soon after mount, so
                       lazy-loading would only risk a slide still being blank when it becomes
@@ -192,7 +202,7 @@ export function CollectionSliderSection({
                     priority={i === 0}
                     placeholder="blur"
                   />
-                </button>
+                </Link>
                 <button
                   type="button"
                   className="csd-click-zone csd-click-zone--prev"
@@ -239,12 +249,14 @@ export function CollectionSliderSection({
           ))}
         </div>
       </div>
-      {zoomProduct && (
-        <ImageZoomModal
-          image={zoomProduct.image}
-          alt={zoomProduct.title}
-          onClose={() => setZoomProduct(null)}
-        />
+      {hoveredSlug && (
+        <div
+          className="csd-cursor-tooltip"
+          style={{ left: tooltipPos.x, top: tooltipPos.y }}
+          aria-hidden="true"
+        >
+          Buy print
+        </div>
       )}
     </section>
   );
