@@ -10,9 +10,9 @@ import {
   type PointerEvent,
 } from "react";
 import Image from "next/image";
-import Link from "next/link";
 import useEmblaCarousel from "embla-carousel-react";
 import type { Product } from "@/content/products";
+import { ImageZoomModal } from "@/components/ImageZoomModal";
 import { CollectionSliderBuyBar } from "./CollectionSliderBuyBar";
 
 /**
@@ -153,10 +153,14 @@ export function CollectionSliderSection({
   };
   const goPrev = makeClickHandler(() => emblaApi?.scrollPrev());
   const goNext = makeClickHandler(() => emblaApi?.scrollNext());
-  // The image itself is a real link to its detail page — same displacement check, but inverted:
-  // suppress the navigation (instead of running an action) when it turns out to have been a drag.
-  const onImageClick = (e: MouseEvent) => {
-    if (wasDrag(e)) e.preventDefault();
+
+  // The image opens a full-size zoom/pan view, not a navigation — buying happens via the
+  // "Buy print" CTA below, which routes to `/shop/[slug]` (see
+  // `docs/website/product-detail-page-plan.md`, "fix the zoom modal flow"). Same drag-vs-tap
+  // displacement check as goPrev/goNext.
+  const [zoomProduct, setZoomProduct] = useState<Product | null>(null);
+  const onImageClick = (product: Product) => (e: MouseEvent) => {
+    if (!wasDrag(e)) setZoomProduct(product);
   };
 
   const activeProduct = products[selectedIndex];
@@ -168,11 +172,12 @@ export function CollectionSliderSection({
           <div className="csd-track">
             {products.map((product, i) => (
               <div className="csd-slide" key={product.slug}>
-                <Link
-                  href={`/shop/${product.slug}`}
+                <button
+                  type="button"
                   className="csd-slide-img-link"
                   onPointerDown={onPointerDown}
-                  onClick={onImageClick}
+                  onClick={onImageClick(product)}
+                  aria-label={`View ${product.title} full size`}
                 >
                   {/* Autoplay (every 9s) guarantees every slide is shown soon after mount, so
                       lazy-loading would only risk a slide still being blank when it becomes
@@ -187,7 +192,7 @@ export function CollectionSliderSection({
                     priority={i === 0}
                     placeholder="blur"
                   />
-                </Link>
+                </button>
                 <button
                   type="button"
                   className="csd-click-zone csd-click-zone--prev"
@@ -234,6 +239,13 @@ export function CollectionSliderSection({
           ))}
         </div>
       </div>
+      {zoomProduct && (
+        <ImageZoomModal
+          image={zoomProduct.image}
+          alt={zoomProduct.title}
+          onClose={() => setZoomProduct(null)}
+        />
+      )}
     </section>
   );
 }

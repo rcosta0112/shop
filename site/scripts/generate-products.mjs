@@ -2,7 +2,7 @@
 // Generates site/content/products.ts from docs/ecommerce/products.md + price-table.md.
 // See docs/agent/static-page-generation-plan.md for the design this implements.
 
-import { readFileSync, writeFileSync } from "node:fs";
+import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import path from "node:path";
 
@@ -152,6 +152,14 @@ function skuToSizeSlug(sku) {
   return parts[parts.length - 1].toLowerCase();
 }
 
+// "13 × 18 cm" -> "13x18cm" — matches the SIZES keys / output filenames in
+// resources/print-sizing/export_sizes.py's --web-mat-slug output.
+function cmLabelToFileSlug(label) {
+  return label.replace(/\s+/g, "").replace("×", "x");
+}
+
+const webMediaDir = path.join(siteRoot, "content/media/products");
+
 const resolvedProducts = parsedProducts.map((product) => {
   const variants = [];
   for (const { sku, overridePrice } of product.skus) {
@@ -164,11 +172,19 @@ const resolvedProducts = parsedProducts.map((product) => {
       continue;
     }
     const sizeSlug = skuToSizeSlug(sku);
+    const label = entry?.outputSizeCm ?? sizeSlug;
+    // Per-size web preview (passe-partout mat baked in — see export_sizes.py's --web-mat-slug).
+    // Optional: not every variant necessarily has one exported yet, so fall back to the
+    // product's single full-bleed image client-side when this is absent.
+    const previewFileSlug = entry?.outputSizeCm ? cmLabelToFileSlug(entry.outputSizeCm) : null;
+    const previewFileName = previewFileSlug ? `${product.slug}--${previewFileSlug}.jpg` : null;
+    const hasPreviewImage = previewFileName != null && existsSync(path.join(webMediaDir, previewFileName));
     variants.push({
       id: `${product.slug}-${sizeSlug}`,
-      label: entry?.outputSizeCm ?? sizeSlug,
+      label,
       price,
       prodigiSku: sku,
+      previewFileSlug: hasPreviewImage ? previewFileSlug : null,
     });
   }
   return { ...product, variants };
@@ -193,8 +209,21 @@ function toRelativeImportPath(imagePath) {
   return `./${path.relative("content", withoutSitePrefix).split(path.sep).join("/")}`;
 }
 
+function toPreviewImportName(slug, fileSlug) {
+  return `${toImportName(slug)}Preview${fileSlug.replace(/[^a-zA-Z0-9]/g, "")}`;
+}
+
 const importLines = resolvedProducts.map(
   (p) => `import ${toImportName(p.slug)} from "${toRelativeImportPath(p.imagePath)}";`,
+);
+
+const previewImportLines = resolvedProducts.flatMap((p) =>
+  p.variants
+    .filter((v) => v.previewFileSlug)
+    .map(
+      (v) =>
+        `import ${toPreviewImportName(p.slug, v.previewFileSlug)} from "./media/products/${p.slug}--${v.previewFileSlug}.jpg";`,
+    ),
 );
 
 const collectionSlugUnion = collectionOrder.map((s) => tsString(s)).join(" | ");
@@ -208,10 +237,12 @@ const collectionLabelsLiteral = `{\n${collectionOrder
 const productsLiteral = resolvedProducts
   .map((p) => {
     const variantsLiteral = p.variants
-      .map(
-        (v) =>
-          `      { id: ${tsString(v.id)}, label: ${tsString(v.label)}, price: ${v.price}, prodigiSku: ${tsString(v.prodigiSku)} },`,
-      )
+      .map((v) => {
+        const previewField = v.previewFileSlug
+          ? ` previewImage: ${toPreviewImportName(p.slug, v.previewFileSlug)},`
+          : "";
+        return `      { id: ${tsString(v.id)}, label: ${tsString(v.label)}, price: ${v.price}, prodigiSku: ${tsString(v.prodigiSku)},${previewField} },`;
+      })
       .join("\n");
     return `  {
     slug: ${tsString(p.slug)},
@@ -234,6 +265,7 @@ const output = `// GENERATED FILE — do not edit by hand.
 
 import type { StaticImageData } from "next/image";
 ${importLines.join("\n")}
+${previewImportLines.join("\n")}
 
 export type ProductType = "poster" | "t-shirt" | "mug";
 
@@ -249,6 +281,12 @@ export type ProductVariant = {
   price: number;
   /** Prodigi product SKU for this variant — see docs/ecommerce/price-table.md. */
   prodigiSku: string;
+  /**
+   * Web-resolution copy of this size's real passe-partout print export (mat baked in — see
+   * resources/print-sizing/export_sizes.py's --web-mat-slug). Absent when that export hasn't
+   * been generated for this variant yet; callers should fall back to the product's own \`image\`.
+   */
+  previewImage?: StaticImageData;
 };
 
 export type Product = {

@@ -28,6 +28,50 @@ See `../website/website.md#baka-kaiju-rebrand-2026-12-04` for the full write-up.
 - [ ] Collection/brand name collision: the shop is now named "Baka Kaiju" and one of its three Home collections is also named "Baka Kaiju" (renamed from "The Baka Gaijin Years" 2026-12-03, before the shop rebrand was decided). Owner's call whether that's fine.
 - [ ] `ProductCard`'s 12px transparent "card padding" ring (Figma's node 42:333 description) wasn't reproduced — only the white border was — to avoid adding ~24px per card beyond what `SkylineGrid`'s packing math expects. Revisit if the owner wants the exact Figma spacing.
 
+## Active — site/ (product detail page redesign, 2026-12-13)
+See `../website/product-detail-page-plan.md` for the full write-up and sources.
+- [x] Per-size **real passe-partout mat preview** on `/shop/[slug]` — corrected twice, see
+  `../website/product-detail-page-plan.md` item 1 for the full history. First shipped as a live
+  CSS crop (`lib/variantSize.ts`) on the theory Prodigi FAP prints are full-bleed/no-mat
+  (`print-specs.md`). That premise was wrong for the SKU scheme actually in use
+  (`price-table.md`'s IKEA-frame-matched sizes): the owner pointed at a real file
+  (`resources/Print Files/Baka Kaiju/Ramen/Ramen_print-master_21x30cm_landscape.jpg`) showing the
+  print pipeline already bakes a real printed white mat into each size's export except 13×18cm.
+  Now implemented for real: `resources/print-sizing/export_sizes.py` gained `--web-mat-slug`
+  (downscales each size's actual matted export to a 1400px-long-edge web JPEG,
+  `site/content/media/products/<slug>--<size>.jpg`); `scripts/generate-products.mjs` wires the
+  matching file onto each `ProductVariant.previewImage` when it exists; `ProductDetail.tsx` renders
+  that real image directly (intrinsic size, width-capped at 440px, bordered/shadowed card) instead
+  of a crop. Regenerated for both products against their real `*_print-master.jpg` sources.
+  `lib/variantSize.ts` deleted (dead code once the real images replaced the live crop).
+- [x] Information-hierarchy pass: Prodigi print-quality blurb + "Free shipping within the EU and
+  Portugal" now live on `/shop/[slug]` itself (`ProductDetail.tsx`), not just at Stripe checkout.
+- [x] Full-screen zoom/pan modal, correctly wired to the image click on **both** surfaces —
+  `components/ImageZoomModal.tsx` (hand-rolled wheel-zoom/drag-pan/double-click-toggle, not
+  PhotoSwipe; no new dependency for a v1). Initially only wired on `/shop/[slug]`'s own image; the
+  homepage slider's image was still a `Link` to `/shop/[slug]`, so clicking a slide navigated away
+  instead of zooming — fixed in `components/drafts/CollectionSliderSection.tsx` (slide image is
+  now a button opening the same modal; the modal renders outside Embla's `transform`ed `.csd-track`
+  so `position: fixed` isn't clipped to the slider's own box). `/shop/[slug]` is reached only via
+  "Buy print" now.
+- [x] Collapsed `CollectionSliderBuyBar.tsx`'s inline add-to-cart into a single "Buy print" link
+  to `/shop/[slug]` (price removed from the link per owner follow-up, now just "Buy print") — the
+  old variant-select+qty-1-add-to-cart UI and its `addToCart` call are gone;
+  `ProductPurchasePanel.tsx` deleted (superseded by `ProductDetail.tsx`, the single remaining
+  add-to-cart entry point). Screenshot-verified throughout (crop/mat per size, zoom modal on both
+  surfaces, homepage CTA) against the dev server; `tsc --noEmit` clean after every change.
+- [ ] Room-scale/size-comparison reference — considered, rejected as overkill for now.
+- [ ] Frame/mat as a *purchasable* add-on — still explicitly out of scope (the mat shown is a
+  preview of what's already printed into the sheet, not a separate product option).
+- [ ] Not yet done: real copy for the quality/shipping blurb beyond this session's draft wording;
+  `csd-buy-select`/`csd-buy-add-icon`/`csd-paper-info` CSS rules in `collection-slider.css` are now
+  unused dead weight from the old buy bar — not removed; `docs/website/print-specs.md` documents a
+  superseded SKU scheme (`GLOBAL-FAP-A4/A3/A2/...`) that misled this session's first mat-premise
+  correction — needs an update or an explicit "superseded" note, not done this session;
+  `--web-mat-slug` was run for all 6 `SIZES` entries (not just the 3 active SKUs per product), so
+  spare `21x30cm`/`40x50cm`/`50x50cm` web previews exist unused on disk — harmless, kept for when
+  `16X20`/`20X20` SKUs are added to a product.
+
 ## Active — site/ (responsive images, 2026-12-12)
 - [ ] `export_sizes.py --web-slug`'s web export is capped at a 2400px long edge
   (`WEB_LONG_EDGE`), matched to the one existing web master. On a large/high-DPI display,

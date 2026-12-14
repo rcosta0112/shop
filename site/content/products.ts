@@ -5,6 +5,20 @@
 import type { StaticImageData } from "next/image";
 import brothIsTheSoulOfRamen from "./media/products/broth-is-the-soul-of-ramen.jpg";
 import skatepark from "./media/products/skatepark.jpg";
+import letsDensha from "./media/products/lets-densha.jpg";
+import sugarcrush from "./media/products/sugarcrush.jpg";
+import brothIsTheSoulOfRamenPreview13x18cm from "./media/products/broth-is-the-soul-of-ramen--13x18cm.jpg";
+import brothIsTheSoulOfRamenPreview32x32cm from "./media/products/broth-is-the-soul-of-ramen--32x32cm.jpg";
+import brothIsTheSoulOfRamenPreview50x70cm from "./media/products/broth-is-the-soul-of-ramen--50x70cm.jpg";
+import skateparkPreview13x18cm from "./media/products/skatepark--13x18cm.jpg";
+import skateparkPreview32x32cm from "./media/products/skatepark--32x32cm.jpg";
+import skateparkPreview50x70cm from "./media/products/skatepark--50x70cm.jpg";
+import letsDenshaPreview13x18cm from "./media/products/lets-densha--13x18cm.jpg";
+import letsDenshaPreview32x32cm from "./media/products/lets-densha--32x32cm.jpg";
+import letsDenshaPreview50x70cm from "./media/products/lets-densha--50x70cm.jpg";
+import sugarcrushPreview13x18cm from "./media/products/sugarcrush--13x18cm.jpg";
+import sugarcrushPreview32x32cm from "./media/products/sugarcrush--32x32cm.jpg";
+import sugarcrushPreview50x70cm from "./media/products/sugarcrush--50x70cm.jpg";
 
 export type ProductType = "poster" | "t-shirt" | "mug";
 
@@ -22,6 +36,12 @@ export type ProductVariant = {
   price: number;
   /** Prodigi product SKU for this variant — see docs/ecommerce/price-table.md. */
   prodigiSku: string;
+  /**
+   * Web-resolution copy of this size's real passe-partout print export (mat baked in — see
+   * resources/print-sizing/export_sizes.py's --web-mat-slug). Absent when that export hasn't
+   * been generated for this variant yet; callers should fall back to the product's own `image`.
+   */
+  previewImage?: StaticImageData;
 };
 
 export type Product = {
@@ -45,9 +65,9 @@ export const products: Product[] = [
     image: brothIsTheSoulOfRamen,
     aspectRatio: 1.82,
     variants: [
-      { id: "broth-is-the-soul-of-ramen-5x7", label: "13 × 18 cm", price: 40, prodigiSku: "GLOBAL-FAP-5X7" },
-      { id: "broth-is-the-soul-of-ramen-12x12", label: "32 × 32 cm", price: 60, prodigiSku: "GLOBAL-FAP-12X12" },
-      { id: "broth-is-the-soul-of-ramen-20x28", label: "50 × 70 cm", price: 100, prodigiSku: "GLOBAL-FAP-20X28" },
+      { id: "broth-is-the-soul-of-ramen-5x7", label: "13 × 18 cm", price: 40, prodigiSku: "GLOBAL-FAP-5X7", previewImage: brothIsTheSoulOfRamenPreview13x18cm, },
+      { id: "broth-is-the-soul-of-ramen-12x12", label: "32 × 32 cm", price: 60, prodigiSku: "GLOBAL-FAP-12X12", previewImage: brothIsTheSoulOfRamenPreview32x32cm, },
+      { id: "broth-is-the-soul-of-ramen-20x28", label: "50 × 70 cm", price: 100, prodigiSku: "GLOBAL-FAP-20X28", previewImage: brothIsTheSoulOfRamenPreview50x70cm, },
     ],
   },
   {
@@ -59,9 +79,37 @@ export const products: Product[] = [
     image: skatepark,
     aspectRatio: 1.44,
     variants: [
-      { id: "skatepark-5x7", label: "13 × 18 cm", price: 40, prodigiSku: "GLOBAL-FAP-5X7" },
-      { id: "skatepark-12x12", label: "32 × 32 cm", price: 60, prodigiSku: "GLOBAL-FAP-12X12" },
-      { id: "skatepark-20x28", label: "50 × 70 cm", price: 100, prodigiSku: "GLOBAL-FAP-20X28" },
+      { id: "skatepark-5x7", label: "13 × 18 cm", price: 40, prodigiSku: "GLOBAL-FAP-5X7", previewImage: skateparkPreview13x18cm, },
+      { id: "skatepark-12x12", label: "32 × 32 cm", price: 60, prodigiSku: "GLOBAL-FAP-12X12", previewImage: skateparkPreview32x32cm, },
+      { id: "skatepark-20x28", label: "50 × 70 cm", price: 100, prodigiSku: "GLOBAL-FAP-20X28", previewImage: skateparkPreview50x70cm, },
+    ],
+  },
+  {
+    slug: "lets-densha",
+    title: "Lorem ipsum dolor sit amet",
+    blurb: "lorem ipsum",
+    type: "poster",
+    collection: "baka-kaiju",
+    image: letsDensha,
+    aspectRatio: 1.74,
+    variants: [
+      { id: "lets-densha-5x7", label: "13 × 18 cm", price: 40, prodigiSku: "GLOBAL-FAP-5X7", previewImage: letsDenshaPreview13x18cm, },
+      { id: "lets-densha-12x12", label: "32 × 32 cm", price: 60, prodigiSku: "GLOBAL-FAP-12X12", previewImage: letsDenshaPreview32x32cm, },
+      { id: "lets-densha-20x28", label: "50 × 70 cm", price: 100, prodigiSku: "GLOBAL-FAP-20X28", previewImage: letsDenshaPreview50x70cm, },
+    ],
+  },
+  {
+    slug: "sugarcrush",
+    title: "Lorem ipsum dolor sit amet",
+    blurb: "lorem ipsum",
+    type: "poster",
+    collection: "baka-kaiju",
+    image: sugarcrush,
+    aspectRatio: 2.31,
+    variants: [
+      { id: "sugarcrush-5x7", label: "13 × 18 cm", price: 40, prodigiSku: "GLOBAL-FAP-5X7", previewImage: sugarcrushPreview13x18cm, },
+      { id: "sugarcrush-12x12", label: "32 × 32 cm", price: 60, prodigiSku: "GLOBAL-FAP-12X12", previewImage: sugarcrushPreview32x32cm, },
+      { id: "sugarcrush-20x28", label: "50 × 70 cm", price: 100, prodigiSku: "GLOBAL-FAP-20X28", previewImage: sugarcrushPreview50x70cm, },
     ],
   },
 ];

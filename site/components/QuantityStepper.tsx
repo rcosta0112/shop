@@ -14,18 +14,18 @@ export function QuantityStepper({ quantity, onChange, min = 1 }: QuantityStepper
         type="button"
         aria-label="Decrease quantity"
         onClick={() => onChange(Math.max(min, quantity - 1))}
-        className="h-10 w-10 rounded-sm border border-accent bg-accent text-label text-icon-inverse"
+        className="h-8 w-8 rounded-sm border border-accent bg-accent text-label text-icon-inverse"
       >
         −
       </button>
-      <span aria-live="polite" className="w-6 text-center text-body-strong">
+      <span aria-live="polite" className="w-6 text-center text-body-strong text-inverse">
         {quantity}
       </span>
       <button
         type="button"
         aria-label="Increase quantity"
         onClick={() => onChange(quantity + 1)}
-        className="h-10 w-10 rounded-sm border border-accent bg-accent text-label text-icon-inverse"
+        className="h-8 w-8 rounded-sm border border-accent bg-accent text-label text-icon-inverse"
       >
         +
       </button>

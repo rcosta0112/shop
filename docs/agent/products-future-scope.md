@@ -15,9 +15,9 @@ print-master/export file paths to `print-production-files.md`.
 
 ## Baka Kaiju — remaining illustrations
 Same SKU structure as Ramen, pricing TBD (see `../ecommerce/price-table.md`).
-- Sugarcrush (`sugarcrush`) — poster
-- Skatepark (`skatepark`) — poster
-- Let's densha! (`lets-densha`) — poster
+
+(none remaining — Sugarcrush, Skatepark, and Let's densha! are all live in
+`../ecommerce/products.md` now)
 
 ## Eigodojo
 - What's new? (`whats-new`) — poster

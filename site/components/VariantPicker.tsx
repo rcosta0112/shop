@@ -13,7 +13,7 @@ type VariantPickerProps = {
 export function VariantPicker({ variants, selectedId, onSelect }: VariantPickerProps) {
   return (
     <fieldset className="flex flex-col gap-xs">
-      <legend className="text-body-strong">Size</legend>
+      <legend className="text-body-strong text-inverse">Size</legend>
       <div className="flex flex-wrap gap-xs" role="radiogroup">
         {variants.map((variant) => {
           const selected = variant.id === selectedId;
@@ -25,10 +25,16 @@ export function VariantPicker({ variants, selectedId, onSelect }: VariantPickerP
               aria-checked={selected}
               onClick={() => onSelect(variant.id)}
               className={cx(
-                "min-w-10 rounded-sm border border-accent px-3.75 py-xs text-label",
+                "min-w-10 rounded-sm border px-3.75 py-xs text-label",
                 // Selected: solid teal fill, white text — the "teal button" treatment, same as
-                // Add to cart. Unselected: outline only, so the selected size still reads as chosen.
-                selected ? "bg-accent text-icon-inverse" : "text-primary",
+                // Add to cart (uses `border-accent`'s global --teal-dark: needs that darker shade
+                // for the white text sitting on the fill to clear WCAG AA). Unselected: outline
+                // only — no text-on-fill contrast problem, so it uses the brighter `--teal` the
+                // rest of this dark-canvas page's non-fill accents use (nav/footer links via
+                // `text-link-inverse`), matching Figma and reading far clearer against the near-
+                // black canvas than `--teal-dark` does. This component only ever renders on the
+                // (dark-canvas) product detail page.
+                selected ? "border-accent bg-accent text-icon-inverse" : "border-[var(--teal)] text-inverse",
               )}
             >
               {variant.label}

@@ -1,9 +1,8 @@
-import Image from "next/image";
 import NextLink from "next/link";
 import { notFound } from "next/navigation";
 import { Container, Icon, Section } from "cataplasma-ui-kit";
 import { getProduct, products } from "@/content/products";
-import { ProductPurchasePanel } from "@/components/ProductPurchasePanel";
+import { ProductDetail } from "@/components/ProductDetail";
 
 export function generateStaticParams() {
   return products.map((p) => ({ illustration: p.slug }));
@@ -24,43 +23,17 @@ export default async function ProductPage({ params }: ProductPageProps) {
   const product = getProduct(illustration);
   if (!product) notFound();
 
-  // Landscape source images run full column width (and stack above the copy); square/portrait
-  // images keep the 2-column layout. Mobile always stacks to a single full-width column.
-  const isLandscape = product.image.width > product.image.height;
-
   return (
     <Section key={product.slug} py="2xl" className="pt-0">
       <Container className="w-full">
         <NextLink
           href="/shop"
-          className="mb-lg inline-flex items-center gap-xs text-body"
+          className="mb-lg inline-flex items-center gap-xs text-body text-inverse"
         >
           <Icon name="caret-left" size={12} />
           Back
         </NextLink>
-        <div
-          className={`grid grid-cols-1 gap-2xl ${isLandscape ? "" : "sm:grid-cols-2"}`}
-        >
-          <div
-            className="relative overflow-hidden rounded-sm"
-            style={{
-              aspectRatio: `${product.image.width} / ${product.image.height}`,
-            }}
-          >
-            <Image
-              src={product.image}
-              alt=""
-              fill
-              sizes={isLandscape ? "100vw" : "(min-width: 640px) 50vw, 100vw"}
-              className="object-cover"
-            />
-          </div>
-          <div className="flex flex-col gap-lg">
-            <h1 className="text-heading-project">{product.title}</h1>
-            <p>{product.blurb}</p>
-            <ProductPurchasePanel product={product} />
-          </div>
-        </div>
+        <ProductDetail product={product} />
       </Container>
     </Section>
   );
