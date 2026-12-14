@@ -42,7 +42,10 @@ export function CollectionSliderSection({
   // lands on roughly +90% wall-clock here rather than exactly +70%, but it's the direct, correct
   // way to apply "70% longer" against Embla's own API rather than hand-tuning for an exact
   // stopwatch match that would only hold at this one slide width anyway.
-  const [emblaRef, emblaApi] = useEmblaCarousel({ loop: true, duration: 43 });
+  // watchResize: false — Embla's default resize handling reInits on every resize tick (not just
+  // once settled), and with loop: true that rebuilds the clone slides each time, visibly
+  // snapping/flashing while a window edge is being dragged. Debounced manual reInit below instead.
+  const [emblaRef, emblaApi] = useEmblaCarousel({ loop: true, duration: 43, watchResize: false });
   const [selectedIndex, setSelectedIndex] = useState(0);
   const sectionRef = useRef<HTMLElement>(null);
 
@@ -57,6 +60,22 @@ export function CollectionSliderSection({
     emblaApi.on("select", onSelect);
     emblaApi.on("reInit", onSelect);
   }, [emblaApi, onSelect]);
+
+  // Manual resize handling (watchResize: false above) — reInit once 150ms after resizing settles,
+  // instead of on every resize tick while a window edge is still being dragged.
+  useEffect(() => {
+    if (!emblaApi) return;
+    let timeoutId: number | undefined;
+    const onResize = () => {
+      window.clearTimeout(timeoutId);
+      timeoutId = window.setTimeout(() => emblaApi.reInit(), 150);
+    };
+    window.addEventListener("resize", onResize);
+    return () => {
+      window.clearTimeout(timeoutId);
+      window.removeEventListener("resize", onResize);
+    };
+  }, [emblaApi]);
 
   // Auto-advance every 9s (3s x3) until the user ever slides, clicks this slider, or scrolls the
   // page — then it's off for good (this component's lifetime, i.e. until the page reloads), not
