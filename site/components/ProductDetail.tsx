@@ -88,7 +88,9 @@ export function ProductDetail({ product }: { product: Product }) {
             type="button"
             onClick={() => setZoomOpen(true)}
             aria-label={`View ${product.title} full size`}
-            className="absolute inset-0 cursor-zoom-in bg-nav p-xs"
+            // `!` forces this over Tailwind preflight's `button:not(:disabled) { cursor: pointer }`,
+            // which otherwise wins on specificity and silently keeps the cursor as a plain pointer.
+            className="absolute inset-0 cursor-zoom-in! bg-nav p-xs"
           >
             {/* `fill` + `object-contain` (not `max-w-full`/`h-full` on an intrinsic-size `<Image>`)
                 — that combination caps width without recomputing height, which squashes the image

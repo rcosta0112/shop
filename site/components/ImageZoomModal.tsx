@@ -17,7 +17,7 @@ export function ImageZoomModal({
   alt: string;
   onClose: () => void;
 }) {
-  const [scale, setScale] = useState(1);
+  const [scale, setScale] = useState(2);
   const [pos, setPos] = useState({ x: 0, y: 0 });
   const dragRef = useRef<DragState | null>(null);
   const [dragging, setDragging] = useState(false);
@@ -86,13 +86,17 @@ export function ImageZoomModal({
         type="button"
         onClick={onClose}
         aria-label="Close full-size view"
-        className="absolute top-lg right-lg z-10 text-icon-inverse text-heading-name leading-none"
+        className="absolute top-lg right-lg z-10 text-link-inverse"
       >
-        &times;
+        {/* Open-path X (not the kit's filled `close` icon) so stroke weight is a real knob. Sized
+            36px — 1.5x the 24px (`text-heading-name`) the previous `&times;` glyph rendered at. */}
+        <svg width={36} height={36} viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
+          <path d="M5 5l14 14M19 5L5 19" stroke="currentColor" strokeWidth={1} strokeLinecap="round" />
+        </svg>
       </button>
       <div
         className="relative h-full w-full touch-none overflow-hidden select-none"
-        style={{ cursor: scale > 1 ? (dragging ? "grabbing" : "grab") : "zoom-in" }}
+        style={{ cursor: scale > 1 ? (dragging ? "grabbing" : "grab") : "default" }}
         onClick={(e) => e.stopPropagation()}
         onDoubleClick={toggleZoom}
         onWheel={onWheel}
