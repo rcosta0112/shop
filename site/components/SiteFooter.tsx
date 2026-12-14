@@ -1,4 +1,7 @@
-import { NavGroup, NavLink } from "cataplasma-ui-kit";
+"use client";
+
+import { usePathname } from "next/navigation";
+import { cx, NavGroup, NavLink } from "cataplasma-ui-kit";
 import { contactLinks, legalLinks } from "@/content/site";
 
 /**
@@ -9,10 +12,24 @@ import { contactLinks, legalLinks } from "@/content/site";
  * group. The Figma footer's "Prints" group is dropped per owner's request. Always dark
  * (`bg-canvas`), independent of the page surface behind it (`MainSurface` goes white on every
  * route but Home), since the Figma footer is dark on every page it appears on.
+ *
+ * Width must track `MainSurface`'s own per-route logic (same `isDarkCanvas` check): dark-canvas
+ * routes (home, product detail) run the footer edge-to-edge next to the sidebar, matching their
+ * uncapped main column; white-surface routes (cart, checkout, legal) cap/center it at the same
+ * `max-w-240` reading column the main content uses. A single fixed width for every route would
+ * mismatch one or the other.
  */
 export function SiteFooter() {
+  const pathname = usePathname();
+  const isDarkCanvas = pathname === "/" || pathname.startsWith("/shop/");
+
   return (
-    <footer className="bg-canvas px-lg pt-4xl pb-2xl md:px-2xl lg:mx-auto lg:w-full lg:max-w-240">
+    <footer
+      className={cx(
+        "bg-canvas px-lg pt-4xl pb-2xl md:px-2xl lg:w-full",
+        !isDarkCanvas && "lg:mx-auto lg:max-w-240",
+      )}
+    >
       <div className="flex flex-col items-start justify-between gap-2xl lg:flex-row">
         <div className="flex flex-col items-start gap-2xl">
           <NavGroup title="Contact">
