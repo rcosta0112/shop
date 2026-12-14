@@ -19,6 +19,13 @@ import { cx } from "cataplasma-ui-kit";
  * `lg:min-h-0 lg:flex-1` lets this shrink and share height with the footer instead of forcing a
  * full extra viewport above it — the footer then sits right after short content instead of a full
  * screen below it, while still never rising above the viewport bottom (sticky-footer layout).
+ *
+ * Width cap: the dark-canvas pages (home, product detail) fill the full remaining width next to
+ * the sidebar, matching the homepage slider's own fluid `.csd-stage` (no max-width — see
+ * `collection-slider.css`), rather than sitting in a centered, capped column with dead space on
+ * either side at wide viewports. White-surface pages (cart, checkout, legal) keep the capped,
+ * centered reading column — they're text-heavy, not image/layout pages, so an edge-to-edge column
+ * would hurt readability rather than help it.
  */
 export function MainSurface({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
@@ -27,8 +34,8 @@ export function MainSurface({ children }: { children: React.ReactNode }) {
   return (
     <main
       className={cx(
-        "flex min-h-screen flex-col p-lg md:p-2xl lg:mx-auto lg:min-h-0 lg:w-full lg:max-w-240 lg:flex-1",
-        isDarkCanvas ? "bg-canvas" : "bg-surface",
+        "flex min-h-screen flex-col p-lg md:p-2xl lg:min-h-0 lg:w-full lg:flex-1",
+        isDarkCanvas ? "bg-canvas" : "bg-surface lg:mx-auto lg:max-w-240",
       )}
     >
       {children}
