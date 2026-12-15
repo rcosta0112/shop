@@ -13,9 +13,11 @@ import { isDarkCanvasRoute } from "@/lib/pageSurface";
  * canvas — only the image itself gets a white mat, not the whole page — so `/shop/[slug]` joins
  * Home here. The text-heavy pages (about, privacy, terms, shipping-returns, legal-notice) now
  * have a Figma mockup too ("Privacy policy" frame, node 176:78) — also a dark canvas — so they
- * join this list as well; only cart/checkout still have no mockup and keep the white surface.
- * Picking the background here, in one shared wrapper, keeps `layout.tsx` as the single source of
- * truth instead of duplicating the surface chrome per page.
+ * join this list as well. Cart and checkout (success/cancel) still have no Figma mockup of their
+ * own, but per owner's call they now join the dark canvas too rather than staying the odd ones
+ * out with the old white surface — no route is left on it any more. Picking the background here,
+ * in one shared wrapper, keeps `layout.tsx` as the single source of truth instead of duplicating
+ * the surface chrome per page.
  *
  * `min-h-screen` keeps short pages full-height on mobile (no footer competing for space there).
  * On desktop, `layout.tsx` wraps this in a `lg:flex lg:flex-col` column with `SiteFooter`, so
@@ -27,8 +29,9 @@ import { isDarkCanvasRoute } from "@/lib/pageSurface";
  * the homepage slider's own fluid `.csd-stage` (no max-width — see `collection-slider.css`),
  * rather than sitting in a centered, capped column with dead space on either side at wide
  * viewports — `TextPage`'s own fixed-width meta column + capped body column need that full width
- * to ever reach their own spec (see its doc comment). White-surface pages (cart, checkout) keep
- * the capped, centered reading column.
+ * to ever reach their own spec (see its doc comment). The white-surface branch below is now only
+ * reachable by routes outside `DARK_CANVAS_ROUTES` (e.g. `/draft-original-home`), since every
+ * real route is on the dark canvas.
  */
 export function MainSurface({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();

@@ -55,9 +55,9 @@ export function CartView({ storeOpen }: { storeOpen: boolean }) {
 
   if (items.length === 0) {
     return (
-      <Stack gap="md">
+      <Stack gap="md" className="text-inverse">
         <p>Your cart is empty.</p>
-        <Button href="/" className="btn-solid btn-solid-light max-w-50">
+        <Button href="/" className="btn-solid max-w-50">
           Browse the shop
         </Button>
       </Stack>
@@ -65,7 +65,7 @@ export function CartView({ storeOpen }: { storeOpen: boolean }) {
   }
 
   return (
-    <Stack gap="xl">
+    <Stack gap="xl" className="text-inverse">
       <Stack gap="lg">
         {items.map((item) => (
           <div
@@ -95,7 +95,7 @@ export function CartView({ storeOpen }: { storeOpen: boolean }) {
         <p className="text-heading-name">Subtotal: €{cartSubtotal(items).toFixed(2)}</p>
         <Button
           href="#"
-          className="btn-solid btn-solid-light"
+          className="btn-solid"
           disabled={isCheckingOut || !storeOpen}
           onClick={(e) => {
             e.preventDefault();

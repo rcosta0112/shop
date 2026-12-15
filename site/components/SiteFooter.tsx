@@ -11,14 +11,15 @@ import { isDarkCanvasRoute } from "@/lib/pageSurface";
  * are the same data, just laid out horizontally on a dark band instead of the sidebar's vertical
  * stack. The legal-links group renders without a heading, unlike the sidebar's "Legal stuff"
  * group. The Figma footer's "Prints" group is dropped per owner's request. Always dark
- * (`bg-canvas`), independent of the page surface behind it (`MainSurface` goes white on every
- * route but Home), since the Figma footer is dark on every page it appears on.
+ * (`bg-canvas`), independent of the page surface behind it (`MainSurface` is white only on routes
+ * outside `DARK_CANVAS_ROUTES`, which by now is every real route), since the Figma footer is dark
+ * on every page it appears on.
  *
  * Width must track `MainSurface`'s own per-route logic (shared via `isDarkCanvasRoute`):
- * dark-canvas routes (home, product detail, the text-heavy pages) run the footer edge-to-edge
- * next to the sidebar, matching their uncapped main column; white-surface routes (cart, checkout)
- * cap/center it at the same `max-w-240` reading column the main content uses. A single fixed
- * width for every route would mismatch one or the other.
+ * dark-canvas routes (home, product detail, the text-heavy pages, cart, checkout) run the footer
+ * edge-to-edge next to the sidebar, matching their uncapped main column; any remaining
+ * white-surface route caps/centers it at the same `max-w-240` reading column the main content
+ * uses. A single fixed width for every route would mismatch one or the other.
  */
 export function SiteFooter() {
   const pathname = usePathname();
