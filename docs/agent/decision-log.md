@@ -4,6 +4,26 @@ Not for human reading — see `docs/` topic pages for current state. One entry p
 
 ---
 
+### 2026-12-15 — Prodigi webhook signature verification: not pursuing further
+**Decision:** Closed `checkout-completion-plan.md` item 6. Re-checked for a Prodigi support reply
+(asked 2026-12-08, still none) and fresh public sources — found nothing new: Prodigi's own docs
+site is client-rendered and returns an empty shell to automated fetch, and the only
+header/algorithm claim found anywhere (`X-Prodigi-Signature: t=<unix>, v1=<hex>`, HMAC-SHA256) is
+a single blog post with no Prodigi citation and no evidence it was tested against a real delivery
+— not something to build on. Confirmed v5's `/webhooks` subscription API does offer a real signed
+path (a `secret` field, documented "retain for signature verification"), but it's a separate
+resource from the per-order `callbackUrl` this project actually uses, which Prodigi's own docs
+confirm still delivers the unsigned v4 format regardless.
+**Why:** The existing mitigation (`app/api/webhooks/prodigi/route.ts` — never trusts the callback
+payload's status, only its order ID, always re-fetches the authoritative status from Prodigi's
+API before writing to Neon) already closes the real security gap: a forged callback can trigger
+at most an extra authenticated read, never a fake status write. Owner's call: not worth further
+time chasing a signing scheme against a risk that's already mitigated.
+**Instead of:** Continuing to wait on Prodigi support, or switching to the signed `/webhooks`
+subscription endpoint without a confirmed verification scheme (no real benefit over current state).
+**Status:** Done — accepted as a backlog item, not a launch blocker. Revisit only if Prodigi
+support actually replies with the real signing mechanism unprompted.
+
 ### 2026-12-15 — No held cancellation window; CRD button-rule compliance left to Stripe's hosted page
 **Decision:** Two related calls on the checkout-completion punch list. (1) Orders submit to
 Prodigi immediately on payment, with no held/paused window for manual cancellation — considered

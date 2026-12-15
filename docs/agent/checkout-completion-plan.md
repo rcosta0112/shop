@@ -103,10 +103,14 @@ stale; this plan uses the real 4-product catalog.
    those are intermediate steps before the actual payment-obligation step, not the final one Art.
    8(2) targets. Accepted as-is; not pursuing a legal read on this specific point further.
 
-6. **Prodigi webhook signature verification** (`docs/plan.md` step 7 leftover). Blocked on Prodigi
-   support actually replying with the real signing mechanism — nothing to do here until they do.
-   Re-check if a reply has come in; if not, leave the existing re-fetch-authoritative-status
-   mitigation as-is and don't block on it.
+6. ~~Prodigi webhook signature verification~~ — **decided 2026-12-15, owner's call**: not pursuing
+   further. Re-checked for a Prodigi support reply and fresh public sources (none found; Prodigi's
+   own docs site is client-rendered and unfetchable, and the only header/algorithm claim anywhere
+   is a single unconfirmed blog post with no Prodigi citation). The existing re-fetch-authoritative-
+   status mitigation (`app/api/webhooks/prodigi/route.ts` — never trusts the callback payload's
+   status, only its order ID, always re-fetches from Prodigi's API before writing) already closes
+   the real security gap: a forged callback can trigger at most an extra authenticated read, never
+   a fake status write. Not worth further time against that mitigation already in place.
 
 7. **Go live** (`docs/plan.md` step 8). Only after 1–4 are done and the owner has supplied the
    legal-page business details and signed off on the CRD wording call:
