@@ -10,11 +10,13 @@ import {
   updateQuantity,
 } from "@/lib/cart";
 import { QuantityStepper } from "@/components/QuantityStepper";
+import { CheckoutConfirmDialog } from "@/components/CheckoutConfirmDialog";
 
 export function CartView({ storeOpen }: { storeOpen: boolean }) {
   const [items, setItems] = useState<CartItem[] | null>(null);
   const [isCheckingOut, setIsCheckingOut] = useState(false);
   const [checkoutError, setCheckoutError] = useState<string | null>(null);
+  const [showConfirm, setShowConfirm] = useState(false);
 
   useEffect(() => {
     const refresh = () => setItems(getCart());
@@ -25,6 +27,7 @@ export function CartView({ storeOpen }: { storeOpen: boolean }) {
 
   async function handleCheckout() {
     if (!items || items.length === 0) return;
+    setShowConfirm(false);
     setIsCheckingOut(true);
     setCheckoutError(null);
     try {
@@ -96,7 +99,7 @@ export function CartView({ storeOpen }: { storeOpen: boolean }) {
           disabled={isCheckingOut || !storeOpen}
           onClick={(e) => {
             e.preventDefault();
-            if (storeOpen) handleCheckout();
+            if (storeOpen) setShowConfirm(true);
           }}
         >
           {isCheckingOut ? "Redirecting to checkout…" : "Proceed to checkout"}
@@ -104,6 +107,9 @@ export function CartView({ storeOpen }: { storeOpen: boolean }) {
       </div>
       {!storeOpen && <p className="text-caption">The shop isn't open yet — check back soon.</p>}
       {checkoutError && <p className="text-caption">{checkoutError}</p>}
+      {showConfirm && (
+        <CheckoutConfirmDialog onConfirm={handleCheckout} onCancel={() => setShowConfirm(false)} />
+      )}
     </Stack>
   );
 }

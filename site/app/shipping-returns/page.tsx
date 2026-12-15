@@ -13,9 +13,15 @@ export const metadata: Metadata = { title: "Shipping & returns — Print Shop" }
 // flags that exception as genuinely unresolved for stock-design, standard-size posters, and
 // recommends the safer posture of still honoring the ordinary 14-day withdrawal right until a
 // lawyer reads the Möbel Kraft judgment / 2021 Commission Notice. Revisit this page once that
-// advice comes back. Still [pending]: exact cancellation-window cutoff (Prodigi doesn't commit to
-// an hour/day figure once in production), contact email, model withdrawal form. Needs legal
-// sign-off before launch — this is a structural draft, not reviewed copy.
+// advice comes back. Needs legal sign-off before launch — this is a structural draft, not
+// reviewed copy.
+//
+// No cancellation window: orders are submitted to Prodigi for production immediately on
+// payment (see lib/prodigi.ts), with no site-side review/cancel flow and no deliberate delay.
+// Holding orders for a manual cancellation window was considered and rejected — it would make
+// the window depend on staff reliably reading and acting on an email in time, with no system of
+// record if that failed — so the checkout flow instead warns upfront (CheckoutConfirmDialog)
+// that orders can't be cancelled once paid, and this page no longer promises otherwise.
 export default function ShippingReturnsPage() {
   return (
     <TextPage
@@ -41,11 +47,12 @@ export default function ShippingReturnsPage() {
         us within 30 days with your order number and photos of the
         problem, and we'll arrange a replacement or refund at no cost to you.
       </p>
-      <h2 className="text-heading-name">Cancelling before dispatch</h2>
+      <h2 className="text-heading-name">Cancelling an order</h2>
       <p>
-        You can cancel an order for a full refund any time before it enters
-        production. Once production has started, we may not be able to cancel
-        it, since each piece is printed specifically for your order.
+        Each print is made to order, and production starts as soon as your
+        payment is confirmed — we show a warning about this at checkout before
+        you pay. Because of that, we can't cancel or change an order once
+        it's placed, even if you contact us right away.
       </p>
       <h2 className="text-heading-name">Right of withdrawal (14 days)</h2>
       <p>
@@ -60,6 +67,18 @@ export default function ShippingReturnsPage() {
         within 14 days of being notified — using the same payment method you
         used to pay, and only once we've received the item back (or you've shown
         proof of posting it).
+      </p>
+      <h2 className="text-heading-name">Model withdrawal form</h2>
+      <p>
+        You don't have to use this form — any clear statement that you're
+        withdrawing is enough — but you can copy it into an email to
+        info@bakakaiju.com if you'd rather:
+      </p>
+      <p>
+        To Baka Kaiju, info@bakakaiju.com — I hereby give notice that I
+        withdraw from my contract for the sale of the following goods:
+        [description of the goods]. Ordered on [date] / received on [date].
+        Name of consumer. Address of consumer. Date.
       </p>
       <h2 className="text-heading-name">Legal guarantee</h2>
       <p>
