@@ -33,7 +33,7 @@ export function CookieConsentBanner() {
       )}
       onTransitionEnd={() => closing && setVisible(false)}
     >
-      <p className="whitespace-nowrap">
+      <p>
         We only use strictly-necessary cookies to run this site — no analytics cookies, ever.
       </p>
       <Button href="#" className="btn-solid" onClick={acknowledge}>
