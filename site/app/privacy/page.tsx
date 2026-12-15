@@ -61,8 +61,15 @@ export default function PrivacyPage() {
         Invoice and order records are kept for 10 years, as required by
         Portuguese tax law (CIVA art. 52), even if you later ask us to delete
         your account. Newsletter email addresses are kept until you unsubscribe.
-        [Pending: full retention schedule and how the invoice retention duty is
-        reconciled with erasure requests below.]
+      </p>
+      <p>
+        If you ask us to delete your data, we will erase anything not covered
+        by that legal retention duty — your account, browsing history, and
+        newsletter subscription — immediately. We will keep the minimum
+        invoice and transaction data required by Portuguese tax law for the
+        remainder of the 10-year period, relying on GDPR Article 17(3)(b),
+        which permits retaining data where required by law even after an
+        erasure request.
       </p>
       <h2 className="text-heading-name">Your rights</h2>
       <p>
