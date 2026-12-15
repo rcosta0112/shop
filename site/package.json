@@ -24,6 +24,7 @@
   "dependencies": {
     "@neondatabase/serverless": "^1.2.2",
     "@phosphor-icons/react": "^2.1.10",
+    "@vercel/blob": "^2.9.0",
     "cataplasma-ui-kit": "git+https://github.com/rcosta0112/cataplasma-ui-kit.git#main",
     "drizzle-orm": "^0.45.4",
     "embla-carousel-react": "^8.6.0",

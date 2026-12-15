@@ -72,13 +72,22 @@ purchase, and reach all required legal information if they look for it.
    a real Stripe-issued secret — replace with the real `whsec_...` from either the Stripe CLI
    (`stripe listen --forward-to localhost:3000/api/webhooks/stripe`) or a dashboard-registered
    endpoint before relying on real Stripe-delivered webhooks (test or live).
-   - **New, added to plan 2026-12-11 (owner's call — no cost, worth doing):** the Neon `orders` table
-     only stores the order itself (Stripe session ID, Prodigi order ID, status) — not what was in it.
-     Which illustration, which size, quantity, and price are currently read once from the Stripe
-     session's `metadata.items` and never saved on our side, so there's no way to look up "what did
-     order X contain" from our own database (only from Stripe's dashboard). Add an `order_items` table
-     (order id, product slug, variant id, Prodigi SKU, quantity, unit price) and write it in the same
-     webhook handler alongside the existing `orders` insert.
+   - ~~**New, added to plan 2026-12-11** (owner's call — no cost, worth doing): the Neon `orders`
+     table only stores the order itself (Stripe session ID, Prodigi order ID, status) — not what
+     was in it.~~ **Done 2026-12-14** — added `order_items` (order id FK, product slug, variant
+     id, Prodigi SKU, quantity, unit price; unique on `(orderId, variantId)`) to
+     `site/lib/db/schema.ts`, written in the same webhook handler alongside the `orders` insert,
+     unit price resolved server-side from `content/products.ts` rather than trusted from Stripe
+     metadata. Verified end-to-end (synthetic webhook + real sandbox Prodigi order, then replayed
+     the identical webhook — no duplicate rows). **Found and fixed two real bugs in
+     `lib/prodigi.ts` while verifying this** — unrelated to `order_items` itself, but meant the
+     v5 integration had never actually completed an order successfully since the 2026-12-12
+     migration below: (1) order creation responds `202 Accepted` before the order is actually
+     queryable — calling `:submit` immediately after intermittently 404s; fixed by polling
+     `GET /orders/{id}` until ready before submitting. (2) A replayed webhook's idempotent create
+     call always echoes the *original* `202` snapshot (`status: "draft"`) even once the real
+     order has long since been submitted — trusting it would double-submit or hang polling
+     forever; fixed by always re-fetching the order's real current state via `GET` first.
 5. **Fulfillment callback (Prodigi webhook).** ~~Replace the stub in
    `app/api/webhooks/prodigi/route.ts`: verify the callback's signature/shape, update the Neon
    order record as Prodigi's status CloudEvents arrive.~~ Done 2026-12-08 — built with the safe
@@ -100,12 +109,11 @@ purchase, and reach all required legal information if they look for it.
    - Legal pages' `[pending]` fields (trading name, NIF, registered address, contact email,
      commercial registry number, ADR entity — in `app/privacy`, `app/terms`,
      `app/shipping-returns`, `app/legal-notice`) need the owner's real business details filled in.
-   - **New (found 2026-12-08, step 4): product images are web-display resolution, not print-ready.**
-     E.g. `broth-is-the-soul-of-ramen.png` is 1600×900px; an A2 print (594×420mm) wants roughly
-     3500×2480px+ at 150 DPI, ~7000×4950px at 300 DPI. The webhook currently sends these as the
-     Prodigi print asset as a deliberate placeholder (owner's call) — must be swapped for real
-     print-resolution source files before any live order is placed, or posters will print visibly
-     soft/pixelated.
+   - ~~**New (found 2026-12-08, step 4): product images are web-display resolution, not
+     print-ready.**~~ **Done 2026-12-15** — the webhook now sends each variant's real print-ready
+     export (`printAssetUrl`, hosted on a new Vercel Blob store) instead of the web catalog image.
+     See decision log for detail, including a same-day follow-up that made the upload step
+     auto-discover new products/sizes instead of requiring a hand-edited file list.
 7. **Migrate Prodigi integration from v4 to v5** (decided 2026-12-11 — launch on v5, see Status note
    above). **Done 2026-12-12** — see `../agent/prodigi-v5-migration-plan.md` for the full findings
    (several behavior changes weren't in the original spec-only checklist, confirmed live against
@@ -134,3 +142,8 @@ purchase, and reach all required legal information if they look for it.
 ## Out of scope for this plan
 Positioning/audience decision, marketing doc, and the financial viability model — not blocking the
 technical launch; revisit separately once the store can take real orders.
+
+## Post-MVP roadmap
+Not blocking launch — revisit after the store is live and taking real orders.
+- Per-print-format preview scenes: show each print on a wall next to furniture, to give a sense of
+  scale. Owner's idea, added 2026-12-15.

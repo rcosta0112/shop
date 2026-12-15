@@ -12,10 +12,12 @@ const docsRoot = path.resolve(siteRoot, "../docs/ecommerce");
 
 const productsMdPath = path.join(docsRoot, "products.md");
 const priceTableMdPath = path.join(docsRoot, "price-table.md");
+const printAssetsJsonPath = path.join(siteRoot, "content/print-assets.json");
 const outPath = path.join(siteRoot, "content/products.ts");
 
 const productsMd = readFileSync(productsMdPath, "utf8");
 const priceTableMd = readFileSync(priceTableMdPath, "utf8");
+const printAssets = JSON.parse(readFileSync(printAssetsJsonPath, "utf8"));
 
 // --- price-table.md: markdown table -> Map<sku, { outputSize, price }> ---
 
@@ -179,12 +181,22 @@ const resolvedProducts = parsedProducts.map((product) => {
     const previewFileSlug = entry?.outputSizeCm ? cmLabelToFileSlug(entry.outputSizeCm) : null;
     const previewFileName = previewFileSlug ? `${product.slug}--${previewFileSlug}.jpg` : null;
     const hasPreviewImage = previewFileName != null && existsSync(path.join(webMediaDir, previewFileName));
+    // Full-res print-ready export sent to Prodigi (see content/print-assets.json); falls back to
+    // the web catalog image client-side only if that size hasn't been uploaded yet.
+    const printAssetKey = previewFileSlug ? `${product.slug}--${previewFileSlug}` : null;
+    const printAssetUrl = printAssetKey ? (printAssets[printAssetKey] ?? null) : null;
+    if (hasPreviewImage && !printAssetUrl) {
+      console.warn(
+        `[generate-products] variant has a web preview but no printAssetUrl: product="${product.slug}" size="${previewFileSlug}" — Prodigi orders for this size will get the web-resolution image, not a print-ready one. Run scripts/upload-print-assets.mjs.`,
+      );
+    }
     variants.push({
       id: `${product.slug}-${sizeSlug}`,
       label,
       price,
       prodigiSku: sku,
       previewFileSlug: hasPreviewImage ? previewFileSlug : null,
+      printAssetUrl,
     });
   }
   return { ...product, variants };
@@ -241,7 +253,8 @@ const productsLiteral = resolvedProducts
         const previewField = v.previewFileSlug
           ? ` previewImage: ${toPreviewImportName(p.slug, v.previewFileSlug)},`
           : "";
-        return `      { id: ${tsString(v.id)}, label: ${tsString(v.label)}, price: ${v.price}, prodigiSku: ${tsString(v.prodigiSku)},${previewField} },`;
+        const printAssetField = v.printAssetUrl ? ` printAssetUrl: ${tsString(v.printAssetUrl)},` : "";
+        return `      { id: ${tsString(v.id)}, label: ${tsString(v.label)}, price: ${v.price}, prodigiSku: ${tsString(v.prodigiSku)},${previewField}${printAssetField} },`;
       })
       .join("\n");
     return `  {
@@ -287,6 +300,12 @@ export type ProductVariant = {
    * been generated for this variant yet; callers should fall back to the product's own \`image\`.
    */
   previewImage?: StaticImageData;
+  /**
+   * Full-res print-ready export hosted on Vercel Blob (see content/print-assets.json) — what
+   * gets sent to Prodigi as the print asset. Absent when that size hasn't been uploaded yet;
+   * callers should fall back to the product's web-resolution \`image\` (not print-ready).
+   */
+  printAssetUrl?: string;
 };
 
 export type Product = {

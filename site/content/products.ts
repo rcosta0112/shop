@@ -42,6 +42,12 @@ export type ProductVariant = {
    * been generated for this variant yet; callers should fall back to the product's own `image`.
    */
   previewImage?: StaticImageData;
+  /**
+   * Full-res print-ready export hosted on Vercel Blob (see content/print-assets.json) — what
+   * gets sent to Prodigi as the print asset. Absent when that size hasn't been uploaded yet;
+   * callers should fall back to the product's web-resolution `image` (not print-ready).
+   */
+  printAssetUrl?: string;
 };
 
 export type Product = {
@@ -65,9 +71,9 @@ export const products: Product[] = [
     image: brothIsTheSoulOfRamen,
     aspectRatio: 1.82,
     variants: [
-      { id: "broth-is-the-soul-of-ramen-5x7", label: "13 × 18 cm", price: 40, prodigiSku: "GLOBAL-FAP-5X7", previewImage: brothIsTheSoulOfRamenPreview13x18cm, },
-      { id: "broth-is-the-soul-of-ramen-12x12", label: "32 × 32 cm", price: 60, prodigiSku: "GLOBAL-FAP-12X12", previewImage: brothIsTheSoulOfRamenPreview32x32cm, },
-      { id: "broth-is-the-soul-of-ramen-20x28", label: "50 × 70 cm", price: 100, prodigiSku: "GLOBAL-FAP-20X28", previewImage: brothIsTheSoulOfRamenPreview50x70cm, },
+      { id: "broth-is-the-soul-of-ramen-5x7", label: "13 × 18 cm", price: 40, prodigiSku: "GLOBAL-FAP-5X7", previewImage: brothIsTheSoulOfRamenPreview13x18cm, printAssetUrl: "https://dni2bk9ljgq9vbcl.public.blob.vercel-storage.com/print-assets/broth-is-the-soul-of-ramen--13x18cm.jpg", },
+      { id: "broth-is-the-soul-of-ramen-12x12", label: "32 × 32 cm", price: 60, prodigiSku: "GLOBAL-FAP-12X12", previewImage: brothIsTheSoulOfRamenPreview32x32cm, printAssetUrl: "https://dni2bk9ljgq9vbcl.public.blob.vercel-storage.com/print-assets/broth-is-the-soul-of-ramen--32x32cm.jpg", },
+      { id: "broth-is-the-soul-of-ramen-20x28", label: "50 × 70 cm", price: 100, prodigiSku: "GLOBAL-FAP-20X28", previewImage: brothIsTheSoulOfRamenPreview50x70cm, printAssetUrl: "https://dni2bk9ljgq9vbcl.public.blob.vercel-storage.com/print-assets/broth-is-the-soul-of-ramen--50x70cm.jpg", },
     ],
   },
   {
@@ -79,9 +85,9 @@ export const products: Product[] = [
     image: skatepark,
     aspectRatio: 1.44,
     variants: [
-      { id: "skatepark-5x7", label: "13 × 18 cm", price: 40, prodigiSku: "GLOBAL-FAP-5X7", previewImage: skateparkPreview13x18cm, },
-      { id: "skatepark-12x12", label: "32 × 32 cm", price: 60, prodigiSku: "GLOBAL-FAP-12X12", previewImage: skateparkPreview32x32cm, },
-      { id: "skatepark-20x28", label: "50 × 70 cm", price: 100, prodigiSku: "GLOBAL-FAP-20X28", previewImage: skateparkPreview50x70cm, },
+      { id: "skatepark-5x7", label: "13 × 18 cm", price: 40, prodigiSku: "GLOBAL-FAP-5X7", previewImage: skateparkPreview13x18cm, printAssetUrl: "https://dni2bk9ljgq9vbcl.public.blob.vercel-storage.com/print-assets/skatepark--13x18cm.jpg", },
+      { id: "skatepark-12x12", label: "32 × 32 cm", price: 60, prodigiSku: "GLOBAL-FAP-12X12", previewImage: skateparkPreview32x32cm, printAssetUrl: "https://dni2bk9ljgq9vbcl.public.blob.vercel-storage.com/print-assets/skatepark--32x32cm.jpg", },
+      { id: "skatepark-20x28", label: "50 × 70 cm", price: 100, prodigiSku: "GLOBAL-FAP-20X28", previewImage: skateparkPreview50x70cm, printAssetUrl: "https://dni2bk9ljgq9vbcl.public.blob.vercel-storage.com/print-assets/skatepark--50x70cm.jpg", },
     ],
   },
   {
@@ -93,9 +99,9 @@ export const products: Product[] = [
     image: letsDensha,
     aspectRatio: 1.74,
     variants: [
-      { id: "lets-densha-5x7", label: "13 × 18 cm", price: 40, prodigiSku: "GLOBAL-FAP-5X7", previewImage: letsDenshaPreview13x18cm, },
-      { id: "lets-densha-12x12", label: "32 × 32 cm", price: 60, prodigiSku: "GLOBAL-FAP-12X12", previewImage: letsDenshaPreview32x32cm, },
-      { id: "lets-densha-20x28", label: "50 × 70 cm", price: 100, prodigiSku: "GLOBAL-FAP-20X28", previewImage: letsDenshaPreview50x70cm, },
+      { id: "lets-densha-5x7", label: "13 × 18 cm", price: 40, prodigiSku: "GLOBAL-FAP-5X7", previewImage: letsDenshaPreview13x18cm, printAssetUrl: "https://dni2bk9ljgq9vbcl.public.blob.vercel-storage.com/print-assets/lets-densha--13x18cm.jpg", },
+      { id: "lets-densha-12x12", label: "32 × 32 cm", price: 60, prodigiSku: "GLOBAL-FAP-12X12", previewImage: letsDenshaPreview32x32cm, printAssetUrl: "https://dni2bk9ljgq9vbcl.public.blob.vercel-storage.com/print-assets/lets-densha--32x32cm.jpg", },
+      { id: "lets-densha-20x28", label: "50 × 70 cm", price: 100, prodigiSku: "GLOBAL-FAP-20X28", previewImage: letsDenshaPreview50x70cm, printAssetUrl: "https://dni2bk9ljgq9vbcl.public.blob.vercel-storage.com/print-assets/lets-densha--50x70cm.jpg", },
     ],
   },
   {
@@ -107,9 +113,9 @@ export const products: Product[] = [
     image: sugarcrush,
     aspectRatio: 2.31,
     variants: [
-      { id: "sugarcrush-5x7", label: "13 × 18 cm", price: 40, prodigiSku: "GLOBAL-FAP-5X7", previewImage: sugarcrushPreview13x18cm, },
-      { id: "sugarcrush-12x12", label: "32 × 32 cm", price: 60, prodigiSku: "GLOBAL-FAP-12X12", previewImage: sugarcrushPreview32x32cm, },
-      { id: "sugarcrush-20x28", label: "50 × 70 cm", price: 100, prodigiSku: "GLOBAL-FAP-20X28", previewImage: sugarcrushPreview50x70cm, },
+      { id: "sugarcrush-5x7", label: "13 × 18 cm", price: 40, prodigiSku: "GLOBAL-FAP-5X7", previewImage: sugarcrushPreview13x18cm, printAssetUrl: "https://dni2bk9ljgq9vbcl.public.blob.vercel-storage.com/print-assets/sugarcrush--13x18cm.jpg", },
+      { id: "sugarcrush-12x12", label: "32 × 32 cm", price: 60, prodigiSku: "GLOBAL-FAP-12X12", previewImage: sugarcrushPreview32x32cm, printAssetUrl: "https://dni2bk9ljgq9vbcl.public.blob.vercel-storage.com/print-assets/sugarcrush--32x32cm.jpg", },
+      { id: "sugarcrush-20x28", label: "50 × 70 cm", price: 100, prodigiSku: "GLOBAL-FAP-20X28", previewImage: sugarcrushPreview50x70cm, printAssetUrl: "https://dni2bk9ljgq9vbcl.public.blob.vercel-storage.com/print-assets/sugarcrush--50x70cm.jpg", },
     ],
   },
 ];

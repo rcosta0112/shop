@@ -40,17 +40,18 @@ export async function POST(request: Request) {
 
   const origin = new URL(request.url).origin;
 
-  // NOTE: product images are web-display resolution (e.g. 1600x900px), not print-ready
-  // (an A2 poster wants ~3500x2480px+ at 150 DPI). Using them as a placeholder per the owner's
-  // call (2026-12-08) — swap in real print-resolution assets before any live order is placed.
   const items = orderedVariants.map((v) => {
     const product = getProduct(v.productSlug);
     if (!product) throw new Error(`Unknown product in order metadata: ${v.productSlug}`);
+    const variant = product.variants.find((pv) => pv.id === v.variantId);
+    // Full-res print master, hosted on Vercel Blob (content/print-assets.json). Falls back to
+    // the web catalog image (not print-ready) only if that size hasn't been uploaded yet.
+    const assetUrl = variant?.printAssetUrl ?? `${origin}${product.image.src}`;
     return {
       sku: v.prodigiSku,
       quantity: v.quantity,
       sizing: "fillPrintArea" as const,
-      assets: [{ printArea: "default", url: `${origin}${product.image.src}` }],
+      assets: [{ printArea: "default", url: assetUrl }],
     };
   });
 

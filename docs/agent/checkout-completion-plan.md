@@ -42,8 +42,18 @@ stale; this plan uses the real 4-product catalog.
         already-submitted order. Fixed by always re-fetching the order's actual current state via
         `GET` and only submitting if it's genuinely still `"draft"`.
 
-2. **Print-ready images** (`docs/plan.md` step 6, the real launch blocker). All 4 current products
-   already have full-res print masters per `docs/agent/print-production-files.md`:
+2. **Print-ready images** (`docs/plan.md` step 6, the real launch blocker). **Done 2026-12-15.**
+   Uploaded all 12 per-size print exports (4 products × 3 sizes, mat baked in — not just the 4
+   full-bleed masters, corrected after an initial misread) to a new Vercel Blob store
+   (`bakakaiju-print-assets`). `site/content/print-assets.json` maps each to its Blob URL;
+   `scripts/generate-products.mjs` emits it as `printAssetUrl` per variant in `products.ts`;
+   `app/api/webhooks/stripe/route.ts` now sends that instead of the web catalog image. Verified
+   against the real sandbox (`sugarcrush` 50×70cm order → Prodigi confirmed fetching the correct
+   full-res Blob URL, order reached `in_production`). See decision-log for detail. Original scope
+   note below kept for reference:
+
+   All 4 current products already have full-res print masters per
+   `docs/agent/print-production-files.md`:
    - `broth-is-the-soul-of-ramen`: `resources/Print Files/Baka Kaiju/Ramen/Ramen_print-master.jpg` (18000×12000)
    - `skatepark`: `.../Skatepark/Skatepark_print-master.jpg` (7320×5080)
    - `lets-densha`: `.../Let's Densha!/Let's Densha!_print-master.jpg` (7320×4200)

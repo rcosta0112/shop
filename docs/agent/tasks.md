@@ -2,6 +2,26 @@
 
 Not for human reading. Current, active work only — finished/deferred items are removed (with a note on where their detail went), not left ticked. See `decision-log.md` for why things happened, `../docs/plan.md` for the overall project roadmap.
 
+## Active — site/ (checkout completion, 2026-12-14)
+See `checkout-completion-plan.md` for the full ordered punch list and `../plan.md` for the overall
+launch checklist it's closing out.
+- [x] `order_items` Neon table — done, see decision log 2026-12-14. Along the way, found and fixed
+  two real Prodigi v5 order-submission bugs (async create race; idempotent-replay double-submit/
+  hang) that meant no order had ever actually completed successfully since the 2026-12-12 v5
+  migration — also in that decision log entry.
+- [x] Print-ready images (`checkout-completion-plan.md` item 2) — done 2026-12-15, see decision
+  log. Owner corrected the initial approach (per-size exports, not just the 4 masters); the
+  upload script now auto-discovers products/sizes from `print-production-files.md` instead of a
+  hardcoded list, and `generate-products.mjs` warns loudly if a variant's print asset goes
+  missing.
+- [ ] Real `STRIPE_WEBHOOK_SECRET` (item 3) — still a local-dev placeholder.
+- [ ] Content cleanup (item 4) — 3 of 4 products still have lorem-ipsum title/blurb; legal pages
+  still need the owner's real business details (can't be guessed).
+- [ ] CRD "order with obligation to pay" button wording (item 5) — flagged for a legal read, not
+  something to resolve unilaterally.
+- [ ] Prodigi webhook signature verification (item 6) — blocked on Prodigi support replying.
+- [ ] Go live (item 7) — only after the above.
+
 ## Active — site/ (Part B)
 Owner hasn't picked which of these to do next (as of 2026-12-02 handover):
 - [ ] `/privacy`, `/terms`, `/shipping-returns`, `/legal-notice` now have real drafted legal copy (GDPR/CRD/Portugal-specific disclosures), not lorem ipsum — only business-identity fields (trading name, NIF, registered address, contact email, commercial registry number) are `[pending]`, needing the owner's real details (see `../plan.md` step 6). `/about` is still fully lorem ipsum (title/meta/body) and hasn't been drafted at all.

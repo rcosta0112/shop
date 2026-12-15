@@ -4,6 +4,84 @@ Not for human reading — see `docs/` topic pages for current state. One entry p
 
 ---
 
+### 2026-12-15 — Print-ready images: hosted on new Vercel Blob store, one per product/size (not one master per product)
+**Decision:** Closed `checkout-completion-plan.md` item 2. Owner chose Vercel Blob over
+alternatives when asked. Created a new Blob store (`bakakaiju-print-assets`, public access) and
+connected it to the `bakakaiju` project (none existed before — the `AWS_*` vars already in
+`.env.local` are unrelated, not a pre-existing Blob store). Owner corrected the initial approach:
+rather than uploading the 4 full-bleed print masters and letting Prodigi's `fillPrintArea` scale
+them per variant, each of the 3 fixed sizes already has its own real passe-partout export (mat
+baked in, via `export_sizes.py`) sitting in `resources/Print Files/Baka Kaiju/**/*_print-master_
+<size>.jpg` — uploaded all 12 (4 products × 3 sizes) instead of 4. Added
+`site/scripts/upload-print-assets.mjs` (one-off, re-runnable) to do the upload, and
+`site/content/print-assets.json` mapping `<slug>--<size>` to the resulting public Blob URL.
+`site/scripts/generate-products.mjs` now reads that JSON and emits a `printAssetUrl` per variant
+in the generated `content/products.ts`. `app/api/webhooks/stripe/route.ts` now sends
+`variant.printAssetUrl` to Prodigi instead of `product.image.src` (the web-resolution catalog
+image), falling back to the old behavior only if a variant's asset URL is ever missing.
+**Why:** `product.image.src` was web-display resolution, not print-ready — flagged as a known
+placeholder since 2026-12-08. Per-size exports (not just the master) were already the pipeline's
+real deliverable per `print-production-files.md`/`export_sizes.py`, matching the "3 fixed sizes"
+catalog decision — sending the master and relying on `fillPrintArea` to scale it would have
+discarded that work and the baked-in mat border.
+**Instead of:** Uploading only the 4 full-bleed masters — rejected by the owner; would not have
+matched the real per-size print deliverables the pipeline already produces.
+**Status:** Done. Verified against the real sandbox: synthetic webhook for a `sugarcrush` 50×70cm
+order → Prodigi order reached `in_production` with the asset URL confirmed (via `GET
+/orders/{id}`) as the uploaded `sugarcrush--50x70cm.jpg` Blob URL, not the web catalog image.
+`tsc --noEmit` and `eslint` clean. Test DB rows deleted; scratch verification scripts removed (the
+sandbox test order itself was left — already past the stage where sandbox orders can be
+cancelled, no real-world cost). Not committed yet.
+
+**Follow-up same day:** the owner asked where in the workflow new images get uploaded — answer was
+"nowhere yet, it's a manual one-off"; a 5th product added later would have silently fallen back to
+the web-resolution image with no signal anything was wrong. Closed that gap:
+`upload-print-assets.mjs` no longer takes a hardcoded file list — it now parses
+`docs/agent/print-production-files.md`'s "Full-res print master" line per product to find each
+illustration's master, derives per-size filenames from it (checking every size
+`export_sizes.py` can produce, not just the 3 the catalog currently uses), and writes
+`content/print-assets.json` itself (`allowOverwrite: true`, so re-running after a re-export just
+updates the Blob file in place) instead of requiring a manual paste from console output.
+`generate-products.mjs` now warns loudly (not silently) when a variant has a web preview but no
+matching `printAssetUrl`. Verified: re-running the upload script picked up the 3 unused sizes
+(21x30/40x50/50x50cm) harmlessly; deleting one JSON entry and regenerating correctly printed the
+warning, then restoring it reproduced the exact same `products.ts` diff as before the test.
+
+### 2026-12-14 — `order_items` table added; two real Prodigi v5 order-submission bugs found and fixed
+**Decision:** Picked up `../plan.md` step 4's deferred `order_items` follow-on (first item of the
+new `docs/agent/checkout-completion-plan.md` punch list, written this session to close out the
+remaining checkout/launch gaps). Added `orderItems` to `site/lib/db/schema.ts` (order id FK,
+product slug, variant id, Prodigi SKU, quantity, unit price; unique on `(orderId, variantId)`),
+pushed via `pnpm db:push`. `site/app/api/webhooks/stripe/route.ts` now writes one row per ordered
+variant after the `orders` insert, resolving the order's real id on retry (the existing
+`onConflictDoNothing` case) and looking up `unitPrice` server-side from `content/products.ts`
+rather than trusting Stripe metadata. While verifying this against the real sandbox with a
+synthetic webhook (Stripe's `generateTestHeaderString`), found the v5 Prodigi integration had
+never actually completed an order successfully end-to-end since the 2026-12-12 v4→v5 migration:
+(1) order creation responds `202 Accepted` with `allowedActions: []` — the order isn't actually
+ready yet, so calling `:submit` immediately after intermittently 404s ("Order was not found"),
+not a permission error; fixed by polling `GET /orders/{id}` until ready before submitting.
+(2) A *replayed* create call (same `Idempotency-Key`, i.e. any retried webhook) always echoes back
+the original `202` snapshot (`status: "draft"`, `allowedActions: []`) even once the real order has
+long since been submitted — trusting that response would either double-submit an already-submitted
+order or poll forever waiting for a submit permission that will never reappear; fixed by always
+re-fetching the order's actual current state via `GET` before deciding whether to submit. Both
+fixes live in `lib/prodigi.ts`'s `createProdigiOrder`.
+**Why:** The owner asked to work through the checkout-completion punch list next, starting with
+`order_items` as the smallest, self-contained item. The two Prodigi bugs weren't the target of
+this session's work but were real launch blockers surfaced by trying to verify it properly against
+the live sandbox rather than trusting the 2026-12-12 migration's own (incomplete) verification.
+**Instead of:** Treating the 404/never-became-submittable errors as flaky sandbox behavior and
+retrying past them without root-causing — rejected; confirmed both are deterministic (reproduced
+on every fresh order and every replay respectively) via a standalone debug script against the raw
+Prodigi API, not just intermittent noise.
+**Status:** Done. Verified end-to-end: fresh synthetic webhook → correct `orders`/`order_items`
+rows + real sandbox order reaching `in_production`; replayed identical webhook → no duplicate rows,
+no errors. `tsc --noEmit` and `eslint` clean. Test data and scratch scripts cleaned up. Committed
+and pushed (`e4c8c8f`) per owner's explicit request this session. Not done: the rest of
+`checkout-completion-plan.md`'s punch list (print-ready images, real `STRIPE_WEBHOOK_SECRET`,
+content cleanup, CRD button wording, Prodigi callback signature verification, go-live).
+
 ### 2026-12-14 — Print pipeline scripts moved into version control under `tools/`
 **Decision:** Moved `export_sizes.py` (from `resources/print-sizing/`) and the real
 blender-pipeline scripts (`render_tiles.py`, `detect_orientation.py`, `exr_to_png.py`,
