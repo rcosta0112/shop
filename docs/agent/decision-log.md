@@ -4,6 +4,30 @@ Not for human reading — see `docs/` topic pages for current state. One entry p
 
 ---
 
+### 2026-12-15 — No held cancellation window; CRD button-rule compliance left to Stripe's hosted page
+**Decision:** Two related calls on the checkout-completion punch list. (1) Orders submit to
+Prodigi immediately on payment, with no held/paused window for manual cancellation — considered
+and explicitly rejected holding orders (e.g. via Prodigi's dashboard-level "order pausing"
+feature) because it would make the cancellation window depend on staff reliably reading and
+acting on a customer's email in time, with no record if that failed; the customer has a clean
+paper trail (the pre-payment warning) either way. Instead, added `CheckoutConfirmDialog`
+(`site/components/CheckoutConfirmDialog.tsx`), shown before the Stripe redirect, warning that the
+order goes into production immediately and can't be cancelled; `shipping-returns/page.tsx`'s copy
+was rewritten to match (also gained the EU model withdrawal form it was missing, CRD Art.
+6(1)(h)-(k)). (2) CRD Art. 8(2)'s "order with obligation to pay" button-labelling rule is being
+satisfied by Stripe's own hosted Checkout page (its native "Pay" button plus the existing
+`custom_text.submit` message) rather than our own "Proceed to checkout"/"Confirm & pay" buttons,
+which are intermediate steps before the actual payment-obligation step Art. 8(2) targets.
+**Why:** Owner's calls, both made directly rather than deferred. See
+`docs/agent/checkout-completion-plan.md` items 3 and 5 for the prior open-question framing.
+**Instead of:** For (1), a Prodigi dashboard pause window (2h/6h presets) — researched via
+Prodigi's own help docs/blog, but rejected as introducing human-failure risk for no real benefit.
+For (2), rewriting our own button wording to the literal statutory phrase, or pursuing a further
+legal read — owner accepted the Stripe-hosted-page framing as-is instead.
+**Status:** Done — (1) shipped and committed (`c10c25e`); (2) is a decision only, no code change
+needed (the `custom_text.submit` mitigation already existed). Both items closed on
+`checkout-completion-plan.md`.
+
 ### 2026-12-15 — Print-ready images: hosted on new Vercel Blob store, one per product/size (not one master per product)
 **Decision:** Closed `checkout-completion-plan.md` item 2. Owner chose Vercel Blob over
 alternatives when asked. Created a new Blob store (`bakakaiju-print-assets`, public access) and

@@ -96,10 +96,12 @@ stale; this plan uses the real 4-product catalog.
    - Per the content-doc-format memory: plain bullet lists, no tables/backticks/filler when writing
      any of this copy up for the owner to review.
 
-5. **CRD "order with obligation to pay" button wording** (`docs/plan.md` step 3 leftover). Stripe's
-   hosted Pay button label isn't renameable via API; `custom_text.submit` mitigation is already in
-   place. Flagged as needing "a legal read" — out of this agent's competence to resolve alone;
-   surface to the owner as an accepted-risk-or-not decision, don't silently close it.
+5. ~~CRD "order with obligation to pay" button wording~~ — **decided 2026-12-15, owner's call**:
+   rely on Stripe's hosted Checkout page (its own "Pay" button plus the existing
+   `custom_text.submit` message, "By paying, you agree to an order with an obligation to pay.")
+   to satisfy CRD Art. 8(2), rather than our own "Proceed to checkout"/"Confirm & pay" buttons —
+   those are intermediate steps before the actual payment-obligation step, not the final one Art.
+   8(2) targets. Accepted as-is; not pursuing a legal read on this specific point further.
 
 6. **Prodigi webhook signature verification** (`docs/plan.md` step 7 leftover). Blocked on Prodigi
    support actually replying with the real signing mechanism — nothing to do here until they do.
