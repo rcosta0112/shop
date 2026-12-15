@@ -12,14 +12,23 @@
    `print-pipeline.md` for known issues (a composite-stage crash at full res was still open as
    of 2026-12-09).
 5. **Fix gamut again**, same command as step 3, on the full-res output.
-6. **Decide sizes/price/paper.** Paper: `GLOBAL-FAP-*` (200gsm Enhanced Matte Art Paper) is the
-   only stock used so far. Sizes: A4–A2 are active at launch (`activeSizeLabels` in
-   `content/products.ts`); larger sizes exist in the catalog but are disabled. Price: flat €100
-   across A4–A2 is the current convention.
-7. **Add it to `content/products.ts`.** New entry: slug, title, blurb, collection, the site
-   image from step 1, `aspectRatio`, and one variant per size with its Prodigi SKU. Nothing
-   needs creating on Prodigi's side — SKUs are generic paper sizes, not artwork-specific.
-
-**Not yet built**: the full-res print file from step 5 isn't wired into orders — the pipeline
-still sends the web-res site image as a placeholder, and there's no hosting decided for the
-~14MB print masters yet. See `../plan.md` step 6.
+6. **Export per-size print files.** `tools/print-sizing/export_sizes.py <print-master>
+   --web-slug <slug> --web-mat-slug <slug>` — generates every size's print export (mat baked in)
+   alongside the master, plus the web catalog image and per-size mat previews into
+   `site/content/media/products/`.
+7. **Add the product to `docs/agent/print-production-files.md`** (slug, full-res print master
+   path) — this is what `scripts/upload-print-assets.mjs` reads to find the files from step 6.
+8. **Decide sizes/price.** The shop uses 3 fixed sizes — 13×18cm, 32×32cm, 50×70cm (`GLOBAL-FAP-*`
+   SKUs, 200gsm Enhanced Matte Art Paper) — per-size pricing comes from
+   `docs/ecommerce/price-table.md`. Nothing needs creating on Prodigi's side — SKUs are generic
+   paper sizes, not artwork-specific.
+9. **Add it to `docs/ecommerce/products.md`** (title, blurb, card image, SKUs) — `content/
+   products.ts` is a generated file (`npm run sync:products` in `site/`, also runs automatically
+   on `predev`/`prebuild`), don't hand-edit it.
+10. **Upload the print assets.** `node site/scripts/upload-print-assets.mjs` (needs
+    `BLOB_READ_WRITE_TOKEN` in `site/.env.local`) — uploads every size found for every product
+    listed in `print-production-files.md` to Vercel Blob and writes `site/content/
+    print-assets.json`. Re-run `sync:products` after. If this step is skipped, `generate-
+    products.mjs` prints a loud warning (not a silent fallback) for any size missing a print
+    asset, and that size's Prodigi orders get the web-resolution image instead of a print-ready
+    one.

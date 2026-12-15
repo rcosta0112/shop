@@ -205,11 +205,10 @@ Deferred (no route at v1): `/account`, `/orders`, admin/CMS routes, blog.
 - [ ] Get exact Prodigi callback event-name strings for the order-status handler — v4 callback event names are still only partially known (see Findings above, no documented Complete/Cancelled order-level event). v5's distinct webhook event-type enum is now fully known (see v5 findings above) but doesn't apply to v4's callback format.
 - [ ] Confirm whether Prodigi's v4 callbacks can be verified at all (no signature/shared secret documented on v4, see Findings above) — asked Prodigi support (2026-12-08), awaiting reply. **Mitigated in the meantime** (`app/api/webhooks/prodigi/route.ts`, done 2026-12-08): the handler never trusts the callback payload's status data, only its order ID, and re-fetches the authoritative status from Prodigi's API before writing to Neon. Revisit if Prodigi offers a real signing mechanism — add it on top, don't remove the re-fetch.
 - [ ] Confirm current Neon free-tier limits on Neon's live pricing page before relying on a specific number.
-- [ ] **Product images are web-display resolution, not print-ready** (found 2026-12-08: e.g.
-  `broth-is-the-soul-of-ramen.png` is 1600×900px; an A2 print wants ~3500×2480px+ at 150 DPI). The
-  order pipeline currently sends these to Prodigi as a deliberate placeholder (owner's call,
-  `docs/plan.md` step 6) — must be swapped for real print-resolution source files before any live
-  order ships, or posters will print visibly soft/pixelated.
+- [x] ~~**Product images are web-display resolution, not print-ready**~~ — done 2026-12-15. The
+  order pipeline now sends each variant's real print-ready export (`printAssetUrl` in
+  `content/products.ts`, hosted on a new Vercel Blob store) instead of the web catalog image. See
+  `../agent/decision-log.md` 2026-12-15 for detail.
 - [ ] Stripe's hosted "Pay" button label can't be renamed to the CRD "order with obligation to pay"
   wording via the API — `custom_text.submit` message added as a mitigation (see `docs/plan.md` step
   3), but this still needs a legal read on whether it's sufficient.
