@@ -11,7 +11,7 @@ import {
 } from "@/lib/cart";
 import { QuantityStepper } from "@/components/QuantityStepper";
 
-export function CartView() {
+export function CartView({ storeOpen }: { storeOpen: boolean }) {
   const [items, setItems] = useState<CartItem[] | null>(null);
   const [isCheckingOut, setIsCheckingOut] = useState(false);
   const [checkoutError, setCheckoutError] = useState<string | null>(null);
@@ -93,15 +93,16 @@ export function CartView() {
         <Button
           href="#"
           className="btn-solid btn-solid-light"
-          disabled={isCheckingOut}
+          disabled={isCheckingOut || !storeOpen}
           onClick={(e) => {
             e.preventDefault();
-            handleCheckout();
+            if (storeOpen) handleCheckout();
           }}
         >
           {isCheckingOut ? "Redirecting to checkout…" : "Proceed to checkout"}
         </Button>
       </div>
+      {!storeOpen && <p className="text-caption">The shop isn't open yet — check back soon.</p>}
       {checkoutError && <p className="text-caption">{checkoutError}</p>}
     </Stack>
   );

@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { Icon, Section } from "cataplasma-ui-kit";
 import { getProduct, products } from "@/content/products";
 import { ProductDetail } from "@/components/ProductDetail";
+import { isStoreOpen } from "@/lib/store-status";
 
 export function generateStaticParams() {
   return products.map((p) => ({ illustration: p.slug }));
@@ -32,7 +33,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
         <Icon name="caret-left" size={12} />
         Back
       </NextLink>
-      <ProductDetail product={product} />
+      <ProductDetail product={product} storeOpen={isStoreOpen()} />
     </Section>
   );
 }

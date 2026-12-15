@@ -10,7 +10,7 @@ import { ImageZoomModal } from "@/components/ImageZoomModal";
 import { addToCart } from "@/lib/cart";
 import { getActiveVariants, type Product } from "@/content/products";
 
-export function ProductDetail({ product }: { product: Product }) {
+export function ProductDetail({ product, storeOpen }: { product: Product; storeOpen: boolean }) {
   const variants = getActiveVariants(product);
   const [variantId, setVariantId] = useState(variants[0]?.id);
   const [quantity, setQuantity] = useState(1);
@@ -135,10 +135,19 @@ export function ProductDetail({ product }: { product: Product }) {
             <Button
               href="#"
               className="btn-solid max-w-50"
-              onClick={(e) => (e.preventDefault(), handleAddToCart())}
+              disabled={!storeOpen}
+              onClick={(e) => {
+                e.preventDefault();
+                if (storeOpen) handleAddToCart();
+              }}
             >
               Add to cart
             </Button>
+            {!storeOpen && (
+              <p className="text-caption text-inverse" role="status">
+                The shop isn't open yet — check back soon.
+              </p>
+            )}
             {added && (
               <p className="text-caption text-inverse" role="status">
                 Added to cart. <Link href="/cart" className="text-link-inverse underline-offset-2 hover:underline">View cart</Link>
