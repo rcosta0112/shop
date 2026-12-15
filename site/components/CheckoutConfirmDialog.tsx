@@ -38,11 +38,11 @@ export function CheckoutConfirmDialog({
         <p className="text-heading-name">Before you pay</p>
         <p className="text-body">
           Each print is made to order. Once payment is confirmed, your order goes into
-          production immediately and can't be cancelled or changed — even if you contact us
+          production immediately and can&apos;t be cancelled or changed — even if you contact us
           right away.
         </p>
         <p className="text-body">
-          You're still covered by your 14-day right of withdrawal after the order is
+          You&apos;re still covered by your 14-day right of withdrawal after the order is
           delivered — see{" "}
           <a href="/shipping-returns" className="text-link-inverse underline-offset-2 hover:underline">
             Shipping &amp; returns

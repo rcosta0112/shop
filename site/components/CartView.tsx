@@ -70,24 +70,30 @@ export function CartView({ storeOpen }: { storeOpen: boolean }) {
         {items.map((item) => (
           <div
             key={item.variantId}
-            className="flex flex-wrap items-center justify-between gap-md border-b border-disabled/30 pb-lg"
+            className="flex flex-wrap items-center gap-md border-b border-disabled/30 pb-lg"
           >
-            <div>
+            <div className="min-w-0 flex-1">
               <p className="text-body-strong">{item.productTitle}</p>
               <p className="text-caption">{item.variantLabel}</p>
             </div>
-            <QuantityStepper
-              quantity={item.quantity}
-              onChange={(q) => updateQuantity(item.variantId, q)}
-            />
-            <p className="text-body-strong">€{(item.unitPrice * item.quantity).toFixed(2)}</p>
-            <button
-              type="button"
-              className="text-caption underline"
-              onClick={() => removeFromCart(item.variantId)}
-            >
-              Remove
-            </button>
+            <div className="w-28 shrink-0">
+              <QuantityStepper
+                quantity={item.quantity}
+                onChange={(q) => updateQuantity(item.variantId, q)}
+              />
+            </div>
+            <p className="w-20 shrink-0 text-right text-body-strong">
+              €{(item.unitPrice * item.quantity).toFixed(2)}
+            </p>
+            <div className="w-16 shrink-0 text-right">
+              <button
+                type="button"
+                className="text-caption underline"
+                onClick={() => removeFromCart(item.variantId)}
+              >
+                Remove
+              </button>
+            </div>
           </div>
         ))}
       </Stack>
@@ -105,7 +111,7 @@ export function CartView({ storeOpen }: { storeOpen: boolean }) {
           {isCheckingOut ? "Redirecting to checkout…" : "Proceed to checkout"}
         </Button>
       </div>
-      {!storeOpen && <p className="text-caption">The shop isn't open yet — check back soon.</p>}
+      {!storeOpen && <p className="text-caption">The shop isn&apos;t open yet — check back soon.</p>}
       {checkoutError && <p className="text-caption">{checkoutError}</p>}
       {showConfirm && (
         <CheckoutConfirmDialog onConfirm={handleCheckout} onCancel={() => setShowConfirm(false)} />

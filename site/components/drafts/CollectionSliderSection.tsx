@@ -6,6 +6,7 @@ import {
   useLayoutEffect,
   useRef,
   useState,
+  useSyncExternalStore,
   type MouseEvent,
   type PointerEvent,
 } from "react";
@@ -46,20 +47,25 @@ export function CollectionSliderSection({
   // once settled), and with loop: true that rebuilds the clone slides each time, visibly
   // snapping/flashing while a window edge is being dragged. Debounced manual reInit below instead.
   const [emblaRef, emblaApi] = useEmblaCarousel({ loop: true, duration: 43, watchResize: false });
-  const [selectedIndex, setSelectedIndex] = useState(0);
   const sectionRef = useRef<HTMLElement>(null);
 
-  const onSelect = useCallback(() => {
-    if (!emblaApi) return;
-    setSelectedIndex(emblaApi.selectedScrollSnap());
-  }, [emblaApi]);
-
-  useEffect(() => {
-    if (!emblaApi) return;
-    onSelect();
-    emblaApi.on("select", onSelect);
-    emblaApi.on("reInit", onSelect);
-  }, [emblaApi, onSelect]);
+  // Synced straight from Embla's own imperative API (an external store, not React state it owns)
+  // via useSyncExternalStore rather than an effect + setState — avoids the extra synchronous
+  // render-after-mount that the mirrored-state version caused.
+  const subscribeToEmblaSelect = useCallback(
+    (callback: () => void) => {
+      if (!emblaApi) return () => {};
+      emblaApi.on("select", callback);
+      emblaApi.on("reInit", callback);
+      return () => {
+        emblaApi.off("select", callback);
+        emblaApi.off("reInit", callback);
+      };
+    },
+    [emblaApi],
+  );
+  const getSelectedIndex = useCallback(() => emblaApi?.selectedScrollSnap() ?? 0, [emblaApi]);
+  const selectedIndex = useSyncExternalStore(subscribeToEmblaSelect, getSelectedIndex, () => 0);
 
   // Manual resize handling (watchResize: false above) — reInit once 150ms after resizing settles,
   // instead of on every resize tick while a window edge is still being dragged.
@@ -167,11 +173,12 @@ export function CollectionSliderSection({
     const moved = pointerDownX.current === null ? 0 : Math.abs(e.clientX - pointerDownX.current);
     return moved >= 10;
   };
-  const makeClickHandler = (action: () => void) => (e: MouseEvent) => {
-    if (!wasDrag(e)) action();
+  const goPrev = (e: MouseEvent) => {
+    if (!wasDrag(e)) emblaApi?.scrollPrev();
   };
-  const goPrev = makeClickHandler(() => emblaApi?.scrollPrev());
-  const goNext = makeClickHandler(() => emblaApi?.scrollNext());
+  const goNext = (e: MouseEvent) => {
+    if (!wasDrag(e)) emblaApi?.scrollNext();
+  };
 
   // The image itself now links straight to `/shop/[slug]` — the zoom/pan view moved to the
   // detail page (see `docs/website/product-detail-page-plan.md`). A drag that ends back over the

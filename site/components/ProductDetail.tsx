@@ -145,7 +145,7 @@ export function ProductDetail({ product, storeOpen }: { product: Product; storeO
             </Button>
             {!storeOpen && (
               <p className="text-caption text-inverse" role="status">
-                The shop isn't open yet — check back soon.
+                The shop isn&apos;t open yet — check back soon.
               </p>
             )}
             {added && (

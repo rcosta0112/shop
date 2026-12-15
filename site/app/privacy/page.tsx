@@ -20,7 +20,7 @@ export default function PrivacyPage() {
       ]}
     >
       <p>
-        Baka Kaiju, operated by Ricardo Caetano Costa de Sousa ("we," "us"),
+        Baka Kaiju, operated by Ricardo Caetano Costa de Sousa (&quot;we,&quot; &quot;us&quot;),
         is the data controller for personal data collected through this
         website. This policy explains what we collect, why, who we share it
         with, and the rights you have over it.
@@ -77,11 +77,11 @@ export default function PrivacyPage() {
         personal data, and you can object to or restrict certain processing. To
         exercise any of these rights, contact us at info@bakakaiju.com. You also
         have the right to lodge a complaint with the Comissão Nacional de
-        Proteção de Dados (CNPD), Portugal's data protection authority.
+        Proteção de Dados (CNPD), Portugal&apos;s data protection authority.
       </p>
       <h2 className="text-heading-name">Cookies</h2>
       <p>
-        We only load analytics or marketing cookies after you've given consent
+        We only load analytics or marketing cookies after you&apos;ve given consent
         via the cookie banner; strictly necessary cookies (e.g. for the shopping
         cart) run without consent, as GDPR allows.
       </p>

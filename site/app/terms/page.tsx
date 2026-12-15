@@ -24,7 +24,7 @@ export default function TermsPage() {
       <p>
         These terms apply to any order placed on this website with Baka
         Kaiju, operated by Ricardo Caetano Costa de Sousa, NIF 275865533,
-        registered at [pending address] ("we," "us"). By placing an order,
+        registered at [pending address] (&quot;we,&quot; &quot;us&quot;). By placing an order,
         you agree to them.
       </p>
       <h2 className="text-heading-name">Products and pricing</h2>
@@ -32,7 +32,7 @@ export default function TermsPage() {
         We sell original illustration prints (posters, multiple sizes) and
         related merchandise, produced to order. All prices shown include VAT.
         The total price shown at checkout — goods, VAT, and shipping — is the
-        full amount you'll be charged; no cost is added after payment.
+        full amount you&apos;ll be charged; no cost is added after payment.
       </p>
       <h2 className="text-heading-name">Payment</h2>
       <p>
@@ -43,8 +43,8 @@ export default function TermsPage() {
       <p>
         Orders are produced on demand by our print partner and shipped directly
         to you from the facility nearest your delivery address. Most orders are
-        dispatched within 1–4 days of being placed; we'll show an estimated
-        delivery window at checkout. If we haven't delivered within 30 days of
+        dispatched within 1–4 days of being placed; we&apos;ll show an estimated
+        delivery window at checkout. If we haven&apos;t delivered within 30 days of
         your order and no later date was agreed, you can ask us to deliver
         within a reasonable extra period, and cancel for a full refund if we
         still miss it.
@@ -63,7 +63,7 @@ export default function TermsPage() {
         Products are covered by the legal guarantee of conformity for 3 years
         from delivery, as required under Portuguese law. If a product arrives
         damaged, defective, or not matching its description, contact us and
-        we'll arrange a repair, replacement, or refund.
+        we&apos;ll arrange a repair, replacement, or refund.
       </p>
       <h2 className="text-heading-name">Complaints</h2>
       <p>

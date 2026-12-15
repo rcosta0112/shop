@@ -39,20 +39,20 @@ export default function ShippingReturnsPage() {
         Prodigi, from whichever of its facilities is nearest your delivery
         address. Most orders are dispatched within 1–4 days of being placed;
         shipping time is added on top of that and depends on your destination —
-        we'll show an estimated delivery window at checkout.
+        we&apos;ll show an estimated delivery window at checkout.
       </p>
       <p>
-        If your order hasn't arrived within two weeks of dispatch, contact us and
-        we'll arrange a replacement. If it arrives damaged or incorrect, contact
+        If your order hasn&apos;t arrived within two weeks of dispatch, contact us and
+        we&apos;ll arrange a replacement. If it arrives damaged or incorrect, contact
         us within 30 days with your order number and photos of the
-        problem, and we'll arrange a replacement or refund at no cost to you.
+        problem, and we&apos;ll arrange a replacement or refund at no cost to you.
       </p>
       <h2 className="text-heading-name">Cancelling an order</h2>
       <p>
         Each print is made to order, and production starts as soon as your
         payment is confirmed — we show a warning about this at checkout before
-        you pay. Because of that, we can't cancel or change an order once
-        it's placed, even if you contact us right away.
+        you pay. Because of that, we can&apos;t cancel or change an order once
+        it&apos;s placed, even if you contact us right away.
       </p>
       <h2 className="text-heading-name">Right of withdrawal (14 days)</h2>
       <p>
@@ -61,18 +61,18 @@ export default function ShippingReturnsPage() {
         email to info@bakakaiju.com before the 14 days are up.
       </p>
       <p>
-        You'll need to send the item back within 14 days of telling us. Unless
-        we've agreed otherwise, return shipping is at your own cost. We'll
+        You&apos;ll need to send the item back within 14 days of telling us. Unless
+        we&apos;ve agreed otherwise, return shipping is at your own cost. We&apos;ll
         refund the full amount you paid, including the original delivery cost,
         within 14 days of being notified — using the same payment method you
-        used to pay, and only once we've received the item back (or you've shown
+        used to pay, and only once we&apos;ve received the item back (or you&apos;ve shown
         proof of posting it).
       </p>
       <h2 className="text-heading-name">Model withdrawal form</h2>
       <p>
-        You don't have to use this form — any clear statement that you're
+        You don&apos;t have to use this form — any clear statement that you&apos;re
         withdrawing is enough — but you can copy it into an email to
-        info@bakakaiju.com if you'd rather:
+        info@bakakaiju.com if you&apos;d rather:
       </p>
       <p>
         To Baka Kaiju, info@bakakaiju.com — I hereby give notice that I
@@ -84,8 +84,8 @@ export default function ShippingReturnsPage() {
       <p>
         Separately from the 14-day withdrawal right above, every order is
         covered by the legal guarantee of conformity for 3 years from delivery.
-        If a product is faulty or doesn't match its description, contact us and
-        we'll arrange a repair, replacement, or refund at no cost to you.
+        If a product is faulty or doesn&apos;t match its description, contact us and
+        we&apos;ll arrange a repair, replacement, or refund at no cost to you.
       </p>
     </TextPage>
   );
