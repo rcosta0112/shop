@@ -117,7 +117,7 @@ export function ProductDetail({ product }: { product: Product }) {
         )}
       </div>
       <div className="flex w-full flex-col gap-lg md:w-[420px] md:shrink-0">
-        <h1 className="text-heading-project text-inverse uppercase">{product.title}</h1>
+        <h1 className="text-heading-project text-inverse">{product.title}</h1>
         <p className="text-inverse">{product.blurb}</p>
 
         {variants.length === 0 || !variant ? (
