@@ -16,9 +16,8 @@ import skateparkPreview50x70cm from "./media/products/skatepark--50x70cm.jpg";
 import letsDenshaPreview13x18cm from "./media/products/lets-densha--13x18cm.jpg";
 import letsDenshaPreview32x32cm from "./media/products/lets-densha--32x32cm.jpg";
 import letsDenshaPreview50x70cm from "./media/products/lets-densha--50x70cm.jpg";
-import sugarcrushPreview13x18cm from "./media/products/sugarcrush--13x18cm.jpg";
 import sugarcrushPreview32x32cm from "./media/products/sugarcrush--32x32cm.jpg";
-import sugarcrushPreview50x70cm from "./media/products/sugarcrush--50x70cm.jpg";
+import sugarcrushPreview50x50cm from "./media/products/sugarcrush--50x50cm.jpg";
 
 export type ProductType = "poster" | "t-shirt" | "mug";
 
@@ -111,11 +110,10 @@ export const products: Product[] = [
     type: "poster",
     collection: "baka-kaiju",
     image: sugarcrush,
-    aspectRatio: 2.31,
+    aspectRatio: 1,
     variants: [
-      { id: "sugarcrush-5x7", label: "13 × 18 cm", price: 40, prodigiSku: "GLOBAL-FAP-5X7", previewImage: sugarcrushPreview13x18cm, printAssetUrl: "https://dni2bk9ljgq9vbcl.public.blob.vercel-storage.com/print-assets/sugarcrush--13x18cm.jpg", },
       { id: "sugarcrush-12x12", label: "32 × 32 cm", price: 60, prodigiSku: "GLOBAL-FAP-12X12", previewImage: sugarcrushPreview32x32cm, printAssetUrl: "https://dni2bk9ljgq9vbcl.public.blob.vercel-storage.com/print-assets/sugarcrush--32x32cm.jpg", },
-      { id: "sugarcrush-20x28", label: "50 × 70 cm", price: 100, prodigiSku: "GLOBAL-FAP-20X28", previewImage: sugarcrushPreview50x70cm, printAssetUrl: "https://dni2bk9ljgq9vbcl.public.blob.vercel-storage.com/print-assets/sugarcrush--50x70cm.jpg", },
+      { id: "sugarcrush-20x20", label: "50 × 50 cm", price: 100, prodigiSku: "GLOBAL-FAP-20X20", previewImage: sugarcrushPreview50x50cm, printAssetUrl: "https://dni2bk9ljgq9vbcl.public.blob.vercel-storage.com/print-assets/sugarcrush--50x50cm.jpg", },
     ],
   },
 ];

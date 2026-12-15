@@ -33,9 +33,14 @@ human-facing catalog page, not a working-files index.
 
 ### Sugarcrush (`sugarcrush`)
 - Full-res print master: `resources/Print Files/Baka Kaiju/Sugarcrush/Sugarcrush_print-master.jpg`
-  (7016×3036 source, promoted directly from `Sugarcrush 300dpi.jpg` — no Blender composite
-  pipeline for this illustration).
+  (6000×6000 source, 1:1 — promoted directly from `Sugarcrush 300dpi.jpg`, re-rendered square; no
+  Blender composite pipeline for this illustration). The illustration was previously a 7016×3036
+  landscape render; this re-render replaced it and the catalog now only offers 1:1 (square)
+  formats.
 - Per-size exports and the site catalog/mat-preview images generated with
   `tools/print-sizing/export_sizes.py --web-slug sugarcrush --web-mat-slug sugarcrush`,
-  landing alongside the master as `Sugarcrush_print-master_<size>.jpg`. This replaced a
-  pre-existing placeholder `sugarcrush.jpg` in the repo (used before the real artwork existed).
+  landing alongside the master as `Sugarcrush_print-master_<size>.jpg`. Only the two square
+  sizes (`32x32cm`, `50x50cm`) are kept on disk and used by the catalog — the script also
+  produces the non-square sizes (13x18cm/21x30cm/40x50cm/50x70cm), but on a square source those
+  get treated as a landscape crop of a square image, which isn't meaningful here, so those exports
+  and their web-mat previews were deleted after generation.

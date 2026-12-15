@@ -57,8 +57,7 @@ The ride to Kamakura by the ocean. People looking quietly at their phones. Some 
 
 This is named after the Joanna Gruesome song because of reasons. Just try to hang on.
 
-- **Card image:** site/content/media/products/sugarcrush.jpg, aspect ratio 2.31
+- **Card image:** site/content/media/products/sugarcrush.jpg, aspect ratio 1
 - **SKUs**
-  - GLOBAL-FAP-5X7
   - GLOBAL-FAP-12X12
-  - GLOBAL-FAP-20X28
+  - GLOBAL-FAP-20X20
