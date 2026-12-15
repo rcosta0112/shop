@@ -8,23 +8,24 @@ export const metadata: Metadata = { title: "Terms & conditions — Print Shop" }
 // Prodigi's public FAQ (prodigi.com/faq/shipping) — dispatch within 1-4 days generally, 24-48h
 // for wall art, orders routed to the nearest of its facilities, no guaranteed country-level
 // transit time. Withdrawal rights are covered separately on the shipping-returns page, not
-// duplicated here. Still [pending]: seller identity/address, VAT number, final payment processor.
+// duplicated here. Still [pending]: registered address (owner choice, see decision-log).
 // Needs legal sign-off before launch — this is a structural draft, not reviewed copy.
 export default function TermsPage() {
   return (
     <TextPage
       title="Terms & conditions"
       meta={[
-        { label: "Seller", value: "[pending]" },
+        { label: "Seller", value: "Ricardo Caetano Costa de Sousa, trading as Baka Kaiju" },
         { label: "Governing law", value: "Portuguese and EU consumer law" },
-        { label: "Contact", value: "[pending email]" },
-        { label: "Last updated", value: "[pending]" },
+        { label: "Contact", value: "info@bakakaiju.com" },
+        { label: "Last updated", value: "2026-12-15" },
       ]}
     >
       <p>
-        These terms apply to any order placed on this website with [trading
-        name], NIF [pending], registered at [pending address] ("we," "us"). By
-        placing an order, you agree to them.
+        These terms apply to any order placed on this website with Baka
+        Kaiju, operated by Ricardo Caetano Costa de Sousa, NIF 275865533,
+        registered at [pending address] ("we," "us"). By placing an order,
+        you agree to them.
       </p>
       <h2 className="text-heading-name">Products and pricing</h2>
       <p>
@@ -35,7 +36,7 @@ export default function TermsPage() {
       </p>
       <h2 className="text-heading-name">Payment</h2>
       <p>
-        Payment is taken at the time of order via [pending — Stripe or Mollie].
+        Payment is taken at the time of order via Stripe.
         Clicking the order button confirms an order with an obligation to pay.
       </p>
       <h2 className="text-heading-name">Production and delivery</h2>
@@ -66,7 +67,7 @@ export default function TermsPage() {
       </p>
       <h2 className="text-heading-name">Complaints</h2>
       <p>
-        If something goes wrong, contact us first at [pending email]. You can
+        If something goes wrong, contact us first at info@bakakaiju.com. You can
         also use our Livro de Reclamações Eletrónico (electronic complaints
         book, required by Portuguese law) or refer unresolved complaints to an
         alternative dispute resolution entity — see our{" "}

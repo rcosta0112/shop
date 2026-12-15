@@ -2,6 +2,7 @@
 
 import { useRef, useState } from "react";
 import { Avatar, IconButton, NavGroup, NavLink, showModalWithoutRing, cx } from "cataplasma-ui-kit";
+import { IntroText } from "@/components/IntroText";
 import { collectionLabels, collectionOrder } from "@/content/products";
 import { contactLinks, legalLinks, profile } from "@/content/site";
 
@@ -14,14 +15,13 @@ const SLIDE_MS = 300;
  * - The identity (avatar/name/title) is always shown in the bar, not revealed only once an
  *   `#intro` section scrolls out of view (there's no such section outside the home page).
  * - Links are real routes, so closing the menu on click is enough — no scrollIntoView/pushState.
- * Content below the identity now mirrors `SiteNav`'s structure (Prints/Contact pinned to the top,
- * legal links pinned to the bottom via `justify-between`) instead of the old single "Shop"
- * (mainLinks) + "Legal" layout, so the two menus stay in sync. The legal-links group renders
- * without a heading, matching `SiteFooter`. One deliberate addition `SiteNav`
- * doesn't have: a standalone "About" link, since `/about` has no other nav entry point on this
- * site (`SiteNav`'s `Profile` renders it with `showAbout={false}`) — dropping it here would make
- * the page unreachable from navigation entirely. No "Cart" link either: cart is reachable instead
- * via the floating `CartButton` (see `layout.tsx`), which replaces the old always-present link.
+ * Content below the identity now mirrors `SiteNav`'s structure (bio copy, then Prints/Contact
+ * pinned to the top, legal links pinned to the bottom via `justify-between`) instead of the old
+ * single "Shop" (mainLinks) + "Legal" layout, so the two menus stay in sync. The legal-links group
+ * renders without a heading, matching `SiteFooter`. No standalone "About" nav link (removed per
+ * owner's request to match `SiteNav`) — `/about` is reachable via the inline link in the bio copy,
+ * same as on desktop. No "Cart" link either: cart is reachable instead via the floating `CartButton` (see
+ * `layout.tsx`), which replaces the old always-present link.
  */
 export function SiteMobileNav() {
   const dialogRef = useRef<HTMLDialogElement>(null);
@@ -90,11 +90,7 @@ export function SiteMobileNav() {
           />
           <nav aria-label="Main" className="flex min-h-0 flex-1 flex-col justify-between gap-xl">
             <div className="flex flex-col gap-xl">
-              <p>
-                <NavLink href="/about" onClick={() => close(true)}>
-                  About
-                </NavLink>
-              </p>
+              <IntroText text={profile.intro} className="text-body text-inverse whitespace-pre-wrap" />
               <NavGroup title="Prints">
                 {collectionOrder.map((slug) => (
                   <NavLink key={slug} href={`/#${slug}`} onClick={() => close(true)}>

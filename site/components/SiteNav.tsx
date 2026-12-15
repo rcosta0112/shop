@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { NavGroup, NavLink } from "cataplasma-ui-kit";
 import { BakaKaijuLogo } from "@/components/BakaKaijuLogo";
+import { IntroText } from "@/components/IntroText";
 import { collectionLabels, collectionOrder } from "@/content/products";
 import { contactLinks, profile } from "@/content/site";
 
@@ -11,10 +12,8 @@ import { contactLinks, profile } from "@/content/site";
  * "Legal stuff" no longer lives here (per owner's call, it moved to the new `SiteFooter`, visible
  * on every page, instead of being pinned to the bottom of this sidebar) — still shown in
  * `SiteMobileNav` since that sidebar has no footer equivalent on mobile. No standalone "About me"
- * link — Figma's Bio node doesn't have one in this
- * version (`/about` is still reachable from `SiteMobileNav`'s `mainLinks`, just not from this
- * sidebar — it's a standalone `NavLink` in `SiteMobileNav` instead, since that's its only nav
- * entry point anywhere on the site). "Prints" links to the Home page's in-page anchors (see
+ * nav link — Figma's Bio node doesn't have one in this version — but `/about` is reachable via the
+ * inline link in the bio copy itself (see `IntroText`/`profile.intro`). "Prints" links to the Home page's in-page anchors (see
  * `products.ts`'s `collectionOrder`/`collectionLabels`); unlike the Figma prototype's SCROLL_TO
  * reactions these are plain route/anchor links, so they reload the page when navigated to from
  * elsewhere — same as every other nav link here. Figma's own "Prints" group only lists 2 of the
@@ -36,7 +35,7 @@ export function SiteNav() {
         <Link href="/" className="mb-xs block w-full">
           <BakaKaijuLogo className="w-full" />
         </Link>
-        <p className="text-body text-inverse whitespace-pre-wrap">{profile.intro}</p>
+        <IntroText text={profile.intro} className="text-body text-inverse whitespace-pre-wrap" />
       </div>
       <nav aria-label="Main" className="flex min-h-0 flex-1 flex-col gap-2xl">
         <NavGroup title="Prints">

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { NavGroup, NavLink } from "cataplasma-ui-kit";
 import { BakaKaijuLogo } from "@/components/BakaKaijuLogo";
+import { IntroText } from "@/components/IntroText";
 import { collectionLabels, collectionOrder } from "@/content/products";
 import { contactLinks, profile } from "@/content/site";
 
@@ -17,7 +18,7 @@ export function CollectionSliderSidebar({ onNavigate }: { onNavigate?: () => voi
         <Link href="/" className="csd-logo mb-xs block w-full" onClick={onNavigate}>
           <BakaKaijuLogo className="w-full" />
         </Link>
-        <p className="text-body text-inverse whitespace-pre-wrap">{profile.intro}</p>
+        <IntroText text={profile.intro} className="text-body text-inverse whitespace-pre-wrap" />
       </div>
       <nav aria-label="Collections" className="flex min-h-0 flex-1 flex-col gap-2xl">
         <NavGroup title="Prints">

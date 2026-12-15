@@ -6,25 +6,24 @@ export const metadata: Metadata = { title: "Privacy policy — Print Shop" };
 // Boilerplate covering the GDPR Art. 13 disclosure set, drafted from docs/legal/gdpr-and-privacy.md
 // and docs/tech/stack.md (confirmed recipients: Prodigi as fulfillment processor — see its DPA at
 // prodigi.com/dpa and sub-processor notice; Neon as database host; Vercel as hosting). Still
-// [pending]: controller identity/contact, final payment processor (Stripe vs. Mollie, see
-// docs/tech/stack.md), and the retention-vs-erasure resolution for invoice data (see
-// docs/legal/legal.md). Needs legal sign-off before launch — this is a structural draft, not
-// reviewed copy.
+// [pending]: the retention-vs-erasure resolution for invoice data (see docs/legal/legal.md).
+// Needs legal sign-off before launch — this is a structural draft, not reviewed copy.
 export default function PrivacyPage() {
   return (
     <TextPage
       title="Privacy policy"
       meta={[
-        { label: "Data controller", value: "[pending]" },
-        { label: "Contact", value: "[pending email]" },
-        { label: "Data protection contact", value: "[pending]" },
-        { label: "Last updated", value: "[pending]" },
+        { label: "Data controller", value: "Ricardo Caetano Costa de Sousa (trading as Baka Kaiju)" },
+        { label: "Contact", value: "info@bakakaiju.com" },
+        { label: "Data protection contact", value: "info@bakakaiju.com" },
+        { label: "Last updated", value: "2026-12-15" },
       ]}
     >
       <p>
-        [Trading name] ("we," "us") is the data controller for personal data
-        collected through this website. This policy explains what we collect,
-        why, who we share it with, and the rights you have over it.
+        Baka Kaiju, operated by Ricardo Caetano Costa de Sousa ("we," "us"),
+        is the data controller for personal data collected through this
+        website. This policy explains what we collect, why, who we share it
+        with, and the rights you have over it.
       </p>
       <h2 className="text-heading-name">What we collect and why</h2>
       <p>
@@ -51,7 +50,7 @@ export default function PrivacyPage() {
         dispatch.
       </p>
       <p>
-        Payment is processed by [pending — Stripe or Mollie], who receive your
+        Payment is processed by Stripe, who receive your
         payment details directly and act as an independent controller for that
         data under their own privacy policy. Our database is hosted with Neon,
         and the site itself is hosted on Vercel; both process data on our behalf
@@ -69,7 +68,7 @@ export default function PrivacyPage() {
       <p>
         Under GDPR, you can ask to access, correct, delete, or export your
         personal data, and you can object to or restrict certain processing. To
-        exercise any of these rights, contact us at [pending email]. You also
+        exercise any of these rights, contact us at info@bakakaiju.com. You also
         have the right to lodge a complaint with the Comissão Nacional de
         Proteção de Dados (CNPD), Portugal's data protection authority.
       </p>

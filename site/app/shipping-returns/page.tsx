@@ -24,7 +24,7 @@ export default function ShippingReturnsPage() {
         { label: "Ships to", value: "Portugal and the EU" },
         { label: "Fulfillment partner", value: "Prodigi" },
         { label: "Withdrawal period", value: "14 days" },
-        { label: "Contact", value: "[pending email]" },
+        { label: "Contact", value: "info@bakakaiju.com" },
       ]}
     >
       <h2 className="text-heading-name">Shipping</h2>
@@ -36,9 +36,9 @@ export default function ShippingReturnsPage() {
         we'll show an estimated delivery window at checkout.
       </p>
       <p>
-        If your order hasn't arrived within 30 days of dispatch, contact us and
+        If your order hasn't arrived within two weeks of dispatch, contact us and
         we'll arrange a replacement. If it arrives damaged or incorrect, contact
-        us within [pending] days with your order number and photos of the
+        us within 30 days with your order number and photos of the
         problem, and we'll arrange a replacement or refund at no cost to you.
       </p>
       <h2 className="text-heading-name">Cancelling before dispatch</h2>
@@ -51,9 +51,7 @@ export default function ShippingReturnsPage() {
       <p>
         You have the right to withdraw from your order within 14 days of
         receiving it, without giving a reason. To withdraw, tell us clearly — by
-        email to [pending email], using a model withdrawal form [pending — not
-        yet published], or any other clear statement — before the 14 days are
-        up.
+        email to info@bakakaiju.com before the 14 days are up.
       </p>
       <p>
         You'll need to send the item back within 14 days of telling us. Unless

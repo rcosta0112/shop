@@ -10,14 +10,14 @@ export const profile = {
   name: "Ricardo Costa",
   title: "",
   intro:
-    "This page has some of my illustration work. It’s all done in Blender with some bits of Photoshop and Figma here and there.\n\nThe prints are really nice.",
+    "This page has some of my recent illustration work. It's all done in Blender for the most part. I have a really good time working on them.\n\nA bit more <a>about me</a> in case you're curious.",
   avatar,
 };
 
 // Real values, confirmed against cataplasma.net's own live Contact links (Figma's Home nav
 // doesn't carry real hrefs — these buttons had none in the file).
 export const contactLinks = [
-  { href: "mailto:rcosta@cataplasma.net", label: "Email", icon: "email" as const },
+  { href: "mailto:info@bakakaiju.com", label: "Email", icon: "email" as const },
   { href: "https://mastodon.art/@rcosta0112", label: "Mastodon", icon: "mastodon" as const },
 ];
 
