@@ -42,8 +42,12 @@ export default defineConfig({
     },
   ],
   webServer: {
-    command: `pnpm dev -- --port ${PORT}`,
+    // Pass the port via env var, not `pnpm dev -- --port`: on Windows, pnpm forwards the
+    // literal "--" into the script instead of stripping it, so `next dev` sees it as the
+    // (invalid) project directory argument. `next dev` honors PORT directly.
+    command: "pnpm dev",
     url: `http://localhost:${PORT}`,
     reuseExistingServer: !CI,
+    env: { PORT: String(PORT) },
   },
 });
