@@ -122,6 +122,50 @@ export function CollectionSliderSection({
     sectionRef.current?.scrollIntoView({ behavior: "instant", block: "start" });
   }, [emblaApi, products, stopAutoplay]);
 
+  // Keep the URL reflecting whatever's actually on screen, so the current view is always
+  // bookmarkable/shareable: the hash tracks this section's active slide (product slugs are
+  // unique across collections, so no separate collection segment is needed), but only while
+  // *this* section is the one in view. An IntersectionObserver (not a scroll-position
+  // calculation) decides that — `.csd-main` is the real scroll container (same one autoplay's
+  // scroll listener above uses), and each full-height section crosses the 50% threshold roughly
+  // when it becomes the dominant one on screen, matching the page's scroll-snap behavior. Plain
+  // `history.replaceState` (not `location.hash =`) updates the URL without firing `hashchange` or
+  // adding a history entry — scrolling through a whole collection shouldn't produce dozens of
+  // Back-button stops.
+  const isSectionActiveRef = useRef(false);
+  const selectedIndexRef = useRef(selectedIndex);
+  useEffect(() => {
+    selectedIndexRef.current = selectedIndex;
+  }, [selectedIndex]);
+
+  const syncHashToActiveSlide = useCallback(() => {
+    if (!isSectionActiveRef.current) return;
+    const activeSlug = products[selectedIndexRef.current]?.slug;
+    if (!activeSlug) return;
+    if (decodeURIComponent(window.location.hash.slice(1)) !== activeSlug) {
+      window.history.replaceState(null, "", `#${activeSlug}`);
+    }
+  }, [products]);
+
+  useEffect(() => {
+    const section = sectionRef.current;
+    if (!section) return;
+    const root = section.closest(".csd-main");
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        isSectionActiveRef.current = entry.intersectionRatio > 0.5;
+        syncHashToActiveSlide();
+      },
+      { root, threshold: 0.5 },
+    );
+    observer.observe(section);
+    return () => observer.disconnect();
+  }, [syncHashToActiveSlide]);
+
+  useEffect(() => {
+    syncHashToActiveSlide();
+  }, [selectedIndex, syncHashToActiveSlide]);
+
   useEffect(() => {
     if (!emblaApi) return;
 
