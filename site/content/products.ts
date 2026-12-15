@@ -65,7 +65,7 @@ export const products: Product[] = [
   {
     slug: "broth-is-the-soul-of-ramen",
     title: "Broth is the soul of ramen",
-    blurb: "lorem ipsum",
+    blurb: "Last time we were in Japan we went to this place near Ueno station. Nothing to it. You buy the little ticket at the door. The guy brings you water. Your order comes almost immediately. I usually order aka miso if they have it.",
     type: "poster",
     collection: "baka-kaiju",
     image: brothIsTheSoulOfRamen,
@@ -78,8 +78,8 @@ export const products: Product[] = [
   },
   {
     slug: "skatepark",
-    title: "Lorem ipsum dolor sit amet",
-    blurb: "lorem ipsum",
+    title: "Skatepark",
+    blurb: "When you start, the cement looks oh so very hard and I'm surely going to die. Slowly, you gain a bit of confidence and after a couple spills you learn that it's not that bad. Just get up. Dust yourself off and keep riding. Just, please wear a helmet.",
     type: "poster",
     collection: "baka-kaiju",
     image: skatepark,
@@ -92,8 +92,8 @@ export const products: Product[] = [
   },
   {
     slug: "lets-densha",
-    title: "Lorem ipsum dolor sit amet",
-    blurb: "lorem ipsum",
+    title: "Let's Densha!",
+    blurb: "The ride to Kamakura by the ocean. People looking quietly at their phones. Some of the illustrations on the ads I made on an iPad, riding the train to Kichijōji in the morning.",
     type: "poster",
     collection: "baka-kaiju",
     image: letsDensha,
@@ -106,8 +106,8 @@ export const products: Product[] = [
   },
   {
     slug: "sugarcrush",
-    title: "Lorem ipsum dolor sit amet",
-    blurb: "lorem ipsum",
+    title: "Sugarcrush",
+    blurb: "This is named after the Joanna Gruesome song because of reasons. Just try to hang on.",
     type: "poster",
     collection: "baka-kaiju",
     image: sugarcrush,

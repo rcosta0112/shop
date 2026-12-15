@@ -78,7 +78,12 @@ function parseProductsMd(md) {
   let currentProduct = null;
 
   function flushProduct() {
-    if (currentProduct) products.push(currentProduct);
+    if (currentProduct) {
+      if (!currentProduct.slug) {
+        throw new Error(`[generate-products] product "${currentProduct.title}" is missing a **Slug:** bullet`);
+      }
+      products.push(currentProduct);
+    }
     currentProduct = null;
   }
 
@@ -92,11 +97,11 @@ function parseProductsMd(md) {
       continue;
     }
 
-    const productHeading = line.match(/^###\s+(.+)\s+\(([^)]+)\)\s*$/);
+    const productHeading = line.match(/^###\s+(.+?)\s*$/);
     if (productHeading) {
       flushProduct();
       currentProduct = {
-        slug: productHeading[2].trim(),
+        slug: null,
         title: productHeading[1].trim(),
         collection: currentCollection,
         type: null,
@@ -110,6 +115,12 @@ function parseProductsMd(md) {
 
     if (!currentProduct) continue;
 
+    const slugMatch = line.match(/^\s*-\s+\*\*Slug:\*\*\s+(.+)$/);
+    if (slugMatch) {
+      currentProduct.slug = slugMatch[1].trim();
+      continue;
+    }
+
     const typeMatch = line.match(/^\s*-\s+\*\*Type:\*\*\s+(.+)$/);
     if (typeMatch) {
       currentProduct.type = typeMatch[1].trim();
@@ -119,6 +130,22 @@ function parseProductsMd(md) {
     const blurbMatch = line.match(/^\s*-\s+\*\*Blurb:\*\*\s+(.+)$/);
     if (blurbMatch) {
       currentProduct.blurb = blurbMatch[1].trim();
+      continue;
+    }
+
+    // "- **Blurb:**" with the text as a separate paragraph below (blank line, then one or more
+    // non-blank lines, ending at the next blank line or bullet).
+    const blurbHeading = line.match(/^\s*-\s+\*\*Blurb:\*\*\s*$/);
+    if (blurbHeading) {
+      let j = i + 1;
+      while (j < lines.length && lines[j].trim() === "") j++;
+      const blurbLines = [];
+      while (j < lines.length && lines[j].trim() !== "" && !lines[j].match(/^\s*-\s+\*\*/)) {
+        blurbLines.push(lines[j].trim());
+        j++;
+      }
+      currentProduct.blurb = blurbLines.join(" ").trim();
+      i = j - 1;
       continue;
     }
 

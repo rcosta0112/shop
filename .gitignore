@@ -1,4 +1,5 @@
 resources/
+.vercel
 
 site/node_modules
 site/.next/
