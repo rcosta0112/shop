@@ -11,6 +11,12 @@ type CheckoutItem = {
 
 // Line item prices are recomputed from content/products.ts here, never trusted from the client.
 export async function POST(request: Request) {
+  // Hard gate: no real checkout session may be created until the owner has explicitly
+  // flipped the store open, independent of whether Stripe/Prodigi keys are live or sandbox.
+  if (process.env.STORE_OPEN !== "true") {
+    return NextResponse.json({ error: "The store is not open yet." }, { status: 503 });
+  }
+
   const { items } = (await request.json()) as { items: CheckoutItem[] };
 
   if (!Array.isArray(items) || items.length === 0) {
