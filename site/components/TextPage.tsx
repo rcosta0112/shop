@@ -40,7 +40,8 @@ type TextPageProps = {
  *
  * Back link: identical markup/style to `/shop/[illustration]`'s own (same `Icon`/classes/`-mt-2xl
  * pt-lg` offset — that combo is what lines its text up with the floating `CartButton`, which is
- * `fixed top-[11px]` regardless of page), minus its `mb-lg` — this wrapper's own `gap-[13px]`
+ * `lg:top-[11px]` on desktop (below `lg` it drops under `SiteMobileNav`'s sticky header instead,
+ * so the two don't overlap)), minus its `mb-lg` — this wrapper's own `gap-[13px]`
  * already spaces it from the title, so keeping both would double up. Also adds `self-start`:
  * unlike `/shop/[illustration]`'s plain block `<Section>`, this wrapper is a column flex
  * container, whose default `align-items: stretch` would otherwise stretch the link's box to the

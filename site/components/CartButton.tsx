@@ -46,10 +46,10 @@ export function CartButton() {
     <Link
       href="/cart"
       className={cx(
-        "fixed top-[11px] right-lg z-30 inline-flex items-center gap-xs rounded-full bg-accent px-lg py-[10.8px]",
+        "fixed top-[calc(4rem+11px)] right-lg z-30 inline-flex items-center gap-xs rounded-full bg-accent px-lg py-[10.8px]",
         "text-label text-icon-inverse shadow-lg transition-colors hover:bg-accent-hover",
         "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-link",
-        "md:right-[calc(var(--page-bar-width)_+_var(--spacing-md))]",
+        "lg:top-[11px] lg:right-[calc(var(--page-bar-width)_+_var(--spacing-md))]",
       )}
     >
       <CartIcon />
