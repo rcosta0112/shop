@@ -30,6 +30,10 @@ const ibmPlexMono = IBM_Plex_Mono({
 export const metadata: Metadata = {
   title: "Baka Kaiju - Illustrations",
   description: "Illustration prints by Ricardo Costa.",
+  // Advisory opt-out some AI crawlers check, alongside the user-agent rules in app/robots.ts.
+  other: {
+    robots: "noai, noimageai",
+  },
 };
 
 export const viewport: Viewport = {

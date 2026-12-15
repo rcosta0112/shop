@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { TextPage } from "@/components/TextPage";
+import { EmailLink } from "@/components/EmailLink";
 
 export const metadata: Metadata = { title: "Privacy policy — Print Shop" };
 
@@ -14,8 +15,8 @@ export default function PrivacyPage() {
       title="Privacy policy"
       meta={[
         { label: "Data controller", value: "Ricardo Caetano Costa de Sousa (trading as Baka Kaiju)" },
-        { label: "Contact", value: "info@bakakaiju.com" },
-        { label: "Data protection contact", value: "info@bakakaiju.com" },
+        { label: "Contact", value: <EmailLink /> },
+        { label: "Data protection contact", value: <EmailLink /> },
         { label: "Last updated", value: "2026-12-15" },
       ]}
     >
@@ -75,7 +76,7 @@ export default function PrivacyPage() {
       <p>
         Under GDPR, you can ask to access, correct, delete, or export your
         personal data, and you can object to or restrict certain processing. To
-        exercise any of these rights, contact us at info@bakakaiju.com. You also
+        exercise any of these rights, contact us at <EmailLink />. You also
         have the right to lodge a complaint with the Comissão Nacional de
         Proteção de Dados (CNPD), Portugal&apos;s data protection authority.
       </p>

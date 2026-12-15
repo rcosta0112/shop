@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { TextPage } from "@/components/TextPage";
+import { RevealAddress } from "@/components/RevealAddress";
+import { EmailLink } from "@/components/EmailLink";
 
 export const metadata: Metadata = { title: "Terms & conditions — Print Shop" };
 
@@ -8,7 +10,8 @@ export const metadata: Metadata = { title: "Terms & conditions — Print Shop" }
 // Prodigi's public FAQ (prodigi.com/faq/shipping) — dispatch within 1-4 days generally, 24-48h
 // for wall art, orders routed to the nearest of its facilities, no guaranteed country-level
 // transit time. Withdrawal rights are covered separately on the shipping-returns page, not
-// duplicated here. Still [pending]: registered address (owner choice, see decision-log).
+// duplicated here. Registered address is disclosed via RevealAddress (see
+// app/legal-notice/page.tsx for rationale) rather than printed directly — owner's call.
 // Needs legal sign-off before launch — this is a structural draft, not reviewed copy.
 export default function TermsPage() {
   return (
@@ -17,15 +20,15 @@ export default function TermsPage() {
       meta={[
         { label: "Seller", value: "Ricardo Caetano Costa de Sousa, trading as Baka Kaiju" },
         { label: "Governing law", value: "Portuguese and EU consumer law" },
-        { label: "Contact", value: "info@bakakaiju.com" },
+        { label: "Contact", value: <EmailLink /> },
         { label: "Last updated", value: "2026-12-15" },
       ]}
     >
       <p>
         These terms apply to any order placed on this website with Baka
         Kaiju, operated by Ricardo Caetano Costa de Sousa, NIF 275865533,
-        registered at [pending address] (&quot;we,&quot; &quot;us&quot;). By placing an order,
-        you agree to them.
+        registered at <RevealAddress /> (&quot;we,&quot; &quot;us&quot;). By placing
+        an order, you agree to them.
       </p>
       <h2 className="text-heading-name">Products and pricing</h2>
       <p>
@@ -67,7 +70,7 @@ export default function TermsPage() {
       </p>
       <h2 className="text-heading-name">Complaints</h2>
       <p>
-        If something goes wrong, contact us first at info@bakakaiju.com. You can
+        If something goes wrong, contact us first at <EmailLink />. You can
         also use our Livro de Reclamações Eletrónico (electronic complaints
         book, required by Portuguese law) or refer unresolved complaints to an
         alternative dispute resolution entity — see our{" "}

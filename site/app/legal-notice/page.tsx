@@ -1,10 +1,15 @@
 import type { Metadata } from "next";
 import { TextPage } from "@/components/TextPage";
+import { RevealAddress } from "@/components/RevealAddress";
+import { EmailLink } from "@/components/EmailLink";
 
 export const metadata: Metadata = { title: "Legal notice — Print Shop" };
 
-// Real copy pending: registered address still not set (owner choice, see decision-log) — see
-// docs/legal/portugal-specific.md §2 (RAL/ADR) and §4 (trader identification, DL 7/2004 Art. 10).
+// Address is disclosed via RevealAddress (fetched client-side on click, see
+// app/api/address/route.ts) rather than printed in the server-rendered HTML, to keep it out of
+// search/AI-crawler indexes while still satisfying trader-identification requirements
+// (DL 7/2004 Art. 10) — owner's call, see decision-log. See also docs/legal/portugal-specific.md
+// §2 (RAL/ADR) and §4.
 export default function LegalNoticePage() {
   return (
     <TextPage
@@ -12,15 +17,16 @@ export default function LegalNoticePage() {
       meta={[
         { label: "Trading name", value: "Baka Kaiju" },
         { label: "NIF", value: "275865533" },
-        { label: "Registered address", value: "[pending]" },
-        { label: "Contact email", value: "info@bakakaiju.com" },
+        { label: "Registered address", value: <RevealAddress /> },
+        { label: "Contact email", value: <EmailLink /> },
       ]}
     >
       <p>
         Baka Kaiju, operated by Ricardo Caetano Costa de Sousa, NIF 275865533,
-        with registered address at [pending], is the operator of this website
-        and the seller of the products listed on it. For any questions,
-        complaints, or requests, you can reach us at info@bakakaiju.com.
+        with registered address as shown in the panel on this page, is the
+        operator of this website and the seller of the products listed on it.
+        For any questions, complaints, or requests, you can reach us at{" "}
+        <EmailLink />.
       </p>
       <h2 className="text-heading-name">Alternative dispute resolution</h2>
       <p>
