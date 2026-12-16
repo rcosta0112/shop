@@ -1,7 +1,12 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { Avatar, IconButton, NavGroup, NavLink, showModalWithoutRing, cx } from "cataplasma-ui-kit";
+import Link from "next/link";
+import { NavGroup, NavLink, showModalWithoutRing, cx } from "cataplasma-ui-kit";
+import { BakaKaijuLogo } from "@/components/BakaKaijuLogo";
+import { BakaKaijuLogoHorizontal } from "@/components/BakaKaijuLogoHorizontal";
+import { BurgerMenuIcon } from "@/components/BurgerMenuIcon";
+import { CloseIcon } from "@/components/CloseIcon";
 import { IntroText } from "@/components/IntroText";
 import { collectionLabels, collectionOrder } from "@/content/products";
 import { contactLinks, legalLinks, profile } from "@/content/site";
@@ -12,13 +17,18 @@ const SLIDE_MS = 300;
  * Adapted from cataplasma-ui-kit's `MobileNav` (itself ported from cataplasma.net): same sticky
  * TopBar + slide-in SideMenu `<dialog>` structure and animation. Differences, all because there's
  * no single-page "intro" to scroll past on a multi-route shop:
- * - The identity (avatar/name/title) is always shown in the bar, not revealed only once an
- *   `#intro` section scrolls out of view (there's no such section outside the home page).
+ * - The identity is the horizontal wordmark (`BakaKaijuLogoHorizontal`), left-aligned opposite the
+ *   burger button per Figma (file iUrwNx193V93fuD0vhkrT7, node 185:733), nudged 4px down from
+ *   vertical center (`mt-1`) to match the design's optical balance against the burger's 4px
+ *   stroke weight, always shown rather than revealed only once an `#intro` section scrolls out of
+ *   view (there's no such section outside the home page).
  * - Links are real routes, so closing the menu on click is enough — no scrollIntoView/pushState.
- * Content below the identity now mirrors `SiteNav`'s structure (bio copy, then Prints/Contact
- * pinned to the top, legal links pinned to the bottom via `justify-between`) instead of the old
- * single "Shop" (mainLinks) + "Legal" layout, so the two menus stay in sync. The legal-links group
- * renders without a heading, matching `SiteFooter`. No standalone "About" nav link (removed per
+ * Content below the sticky bar now mirrors `SiteNav`'s structure (square `BakaKaijuLogo` at
+ * 100% width, then bio copy, then Prints/Contact pinned to the top, legal links pinned to the
+ * bottom via `justify-between`) instead of the old single "Shop" (mainLinks) + "Legal" layout, so
+ * the two menus stay in sync — the drawer's own square logo (distinct from the sticky bar's
+ * horizontal wordmark above) is per owner's request, for tablet widths too (`md:w-90` drawer).
+ * The legal-links group renders without a heading, matching `SiteFooter`. No standalone "About" nav link (removed per
  * owner's request to match `SiteNav`) — `/about` is reachable via the inline link in the bio copy,
  * same as on desktop. No "Cart" link either: cart is reachable instead via the floating `CartButton` (see
  * `layout.tsx`), which replaces the old always-present link.
@@ -43,21 +53,22 @@ export function SiteMobileNav() {
   return (
     <>
       <header className="sticky top-0 z-20 flex h-16 items-center justify-between bg-nav px-lg md:px-md lg:hidden">
-        <div className="flex items-center gap-sm">
-          <Avatar src={profile.avatar} width={40} className="size-10" />
-          <div className="flex flex-col text-inverse">
-            <span className="text-heading-bar">{profile.name}</span>
-            <span className="text-caption">{profile.title}</span>
-          </div>
-        </div>
-        <IconButton
-          icon="menu"
-          label="Open menu"
-          variant="ghost"
+        <Link href="/" className="mt-1">
+          <BakaKaijuLogoHorizontal className="h-8 w-auto" />
+        </Link>
+        <button
+          type="button"
+          aria-label="Open menu"
           aria-haspopup="dialog"
           aria-controls="side-menu"
           onClick={open}
-        />
+          className={cx(
+            "flex size-10 cursor-pointer items-center justify-center",
+            "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-link",
+          )}
+        >
+          <BurgerMenuIcon className="h-5 w-auto" />
+        </button>
       </header>
 
       <dialog
@@ -80,16 +91,26 @@ export function SiteMobileNav() {
           shown ? "translate-x-0 backdrop:opacity-100" : "translate-x-full backdrop:opacity-0",
         )}
       >
-        <div className="relative flex h-full flex-col gap-xl px-lg py-2xl md:px-2xl">
-          <IconButton
-            icon="close"
-            label="Close menu"
-            variant="ghost"
+        <div className="relative flex h-full flex-col gap-xl px-lg pt-2xl md:px-2xl">
+          <button
+            type="button"
+            aria-label="Close menu"
             onClick={() => close()}
-            className="absolute top-3 right-lg md:right-md"
-          />
-          <nav aria-label="Main" className="flex min-h-0 flex-1 flex-col justify-between gap-xl">
+            className={cx(
+              "absolute top-3 right-lg flex size-10 cursor-pointer items-center justify-center md:right-md",
+              "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-link",
+            )}
+          >
+            <CloseIcon />
+          </button>
+          <nav
+            aria-label="Main"
+            className="flex min-h-0 flex-1 flex-col justify-between gap-xl overflow-y-auto"
+          >
             <div className="flex flex-col gap-xl">
+              <Link href="/" className="mb-xs block w-full" onClick={() => close(true)}>
+                <BakaKaijuLogo className="w-full" />
+              </Link>
               <IntroText text={profile.intro} className="text-body text-inverse whitespace-pre-wrap" />
               <NavGroup title="Prints">
                 {collectionOrder.map((slug) => (
@@ -111,15 +132,23 @@ export function SiteMobileNav() {
                 ))}
               </NavGroup>
             </div>
-            <ul className="flex flex-col items-start gap-nav-item">
-              {legalLinks.map((link) => (
-                <li key={link.href}>
-                  <NavLink href={link.href} onClick={() => close(true)}>
-                    {link.label}
-                  </NavLink>
-                </li>
-              ))}
-            </ul>
+            <div>
+              <ul className="flex flex-col items-start gap-nav-item">
+                {legalLinks.map((link) => (
+                  <li key={link.href}>
+                    <NavLink href={link.href} onClick={() => close(true)}>
+                      {link.label}
+                    </NavLink>
+                  </li>
+                ))}
+              </ul>
+              {/* Explicit spacer, not padding: trailing padding on a scroll container is dropped
+                  from its scrollable overflow in some browsers once content needs scrolling — a
+                  real sized element's height always counts instead. Nested one level inside this
+                  `justify-between` group (rather than a third sibling of `nav`) so it stays
+                  attached to the legal links instead of splitting the `justify-between` gap. */}
+              <div aria-hidden className="h-2xl shrink-0" />
+            </div>
           </nav>
         </div>
       </dialog>
