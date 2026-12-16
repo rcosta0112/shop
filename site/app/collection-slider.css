@@ -164,8 +164,29 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  /* --spacing-2xl is an exact 40px in the design system's scale — not just the closest token. */
-  padding: var(--spacing-2xl);
+  /* Vertical inset is a flat 40px (clearance from the header/footer bars) at every breakpoint.
+     Horizontal inset instead matches the site's edge-spacing scale (20px mobile → 40px tablet+,
+     same as SiteMobileNav/MainSurface) so the image's left/right edges line up with the logo and
+     page text instead of sitting in a wider, unrelated 24px gutter. */
+  padding: var(--spacing-2xl) var(--spacing-lg);
+}
+
+@media (min-width: 768px) {
+  .csd-slide {
+    padding-left: var(--spacing-2xl);
+    padding-right: var(--spacing-2xl);
+  }
+}
+
+/* Upper-bounded (not min-width: 768px like .csd-slide above): .csd-footer's horizontal padding
+   was already var(--spacing-xl) (24px) on desktop before this change, unlike .csd-slide's 40px —
+   so matching .csd-slide's pattern only through the tablet range (<1024px, where .csd-root
+   switches to its desktop row layout) leaves desktop's existing 24px untouched. */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .csd-footer {
+    padding-left: var(--spacing-2xl);
+    padding-right: var(--spacing-2xl);
+  }
 }
 
 /* Wraps the image in a real link to its /shop/[slug] page without affecting layout at all —
@@ -187,9 +208,10 @@
    * BakaKaijuLogo's pixel grid is 19 columns × 15 rows across its native 300×236.842 viewBox —
    * every stroke in the wordmark, including the "i" stem, is exactly one grid cell wide:
    * 300 / 19 = 15.789px, which rounds to 16px. Using that (not an arbitrary round number) so the
-   * border reads as "drawn with the same pen" as the logo.
+   * border reads as "drawn with the same pen" as the logo — full weight from `lg` (1024px) up;
+   * halved below that, where the smaller on-screen image made the full stroke read too heavy.
    */
-  border: 16px solid var(--white);
+  border: 8px solid var(--white);
   box-sizing: border-box;
   /* Positioned + above the click zones (z-index 1) so clicking the picture itself opens its
      detail page; the click zones still catch anything outside the image's own box (the gray
@@ -197,6 +219,12 @@
   position: relative;
   z-index: 2;
   cursor: pointer;
+}
+
+@media (min-width: 1024px) {
+  .csd-slide-img {
+    border-width: 16px;
+  }
 }
 
 /* Half-image click zones for prev/next — sit above the viewport's own drag handling, below the
@@ -270,7 +298,10 @@
   justify-content: space-between;
   flex-wrap: wrap;
   gap: var(--spacing-sm) var(--spacing-md);
-  padding: var(--spacing-md) var(--spacing-xl);
+  /* Horizontal inset matches the site's edge-spacing scale (20px mobile → 40px tablet+, same as
+     .csd-slide/SiteMobileNav/MainSurface) instead of the unrelated 24px (--spacing-xl) it had
+     before, so the title/buy-bar text lines up with the logo and slide image above it. */
+  padding: var(--spacing-md) var(--spacing-lg);
   /* --spacing-lg is an exact 20px in the design system's scale — not just the closest token.
      Stacked with the safe-area inset (0 on devices without one) so the bar clears the home
      indicator / gesture area on notched phones instead of sitting underneath it. */
