@@ -1,0 +1,29 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="320" height="320" viewBox="0 0 320 320" fill="none" xmlns="http://www.w3.org/2000/svg">
+<style>
+.theme-dark { display: none; }
+@media (prefers-color-scheme: dark) {
+  .theme-light { display: none; }
+  .theme-dark { display: inline; }
+}
+</style>
+<g class="theme-light" id="Favicon Light">
+<path d="M116.364 102.166H58.1821V131.333H116.364V160.499H58.1821V218.833H116.364V247.999H0V73H116.364V102.166Z" fill="#181B20"/>
+<path d="M145.455 218.833H116.364V160.499H145.455V218.833Z" fill="#181B20"/>
+<path d="M145.455 131.333H116.364V102.166H145.455V131.333Z" fill="#181B20"/>
+<path d="M232.728 160.5H261.818V189.668H232.728V248H174.546V73H232.728V160.5Z" fill="#89C9D0"/>
+<path d="M320 248H290.91V218.834H320V248Z" fill="#89C9D0"/>
+<path d="M290.91 218.834H261.818V189.668H290.91V218.834Z" fill="#89C9D0"/>
+<path d="M290.91 160.5H261.818V131.334H290.91V160.5Z" fill="#89C9D0"/>
+<path d="M320 131.334H290.91V102.166H320V131.334Z" fill="#89C9D0"/>
+</g>
+<g class="theme-dark" id="Favicon Dark">
+<path d="M116.364 102.166H58.1821V131.333H116.364V160.499H58.1821V218.833H116.364V247.999H0V73H116.364V102.166Z" fill="white"/>
+<path d="M145.455 218.833H116.364V160.499H145.455V218.833Z" fill="white"/>
+<path d="M145.455 131.333H116.364V102.166H145.455V131.333Z" fill="white"/>
+<path d="M232.728 160.5H261.818V189.668H232.728V248H174.546V73H232.728V160.5Z" fill="#89C9D0"/>
+<path d="M320 248H290.91V218.834H320V248Z" fill="#89C9D0"/>
+<path d="M290.91 218.834H261.818V189.668H290.91V218.834Z" fill="#89C9D0"/>
+<path d="M290.91 160.5H261.818V131.334H290.91V160.5Z" fill="#89C9D0"/>
+<path d="M320 131.334H290.91V102.166H320V131.334Z" fill="#89C9D0"/>
+</g>
+</svg>
