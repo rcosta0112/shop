@@ -46,7 +46,7 @@
 @media (min-width: 1024px) {
   .csd-sidebar-desktop {
     display: block;
-    width: 320px;
+    width: 420px;
     height: 100%;
     flex-shrink: 0;
   }
