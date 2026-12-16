@@ -3,7 +3,7 @@ import { TextPage } from "@/components/TextPage";
 import { RevealAddress } from "@/components/RevealAddress";
 import { EmailLink } from "@/components/EmailLink";
 
-export const metadata: Metadata = { title: "Terms & conditions — Print Shop" };
+export const metadata: Metadata = { title: "Terms & conditions" };
 
 // Boilerplate covering the CRD Art. 6(1) pre-contractual disclosure set, drafted from
 // docs/legal/consumer-protection.md §§2-4, §8-9. Production/shipping description reflects

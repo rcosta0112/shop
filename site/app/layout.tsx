@@ -27,9 +27,41 @@ const ibmPlexMono = IBM_Plex_Mono({
   display: "block",
 });
 
+const siteUrl = "https://bakakaiju.com";
+const siteDescription =
+  "Baka Kaiju: illustration prints by Ricardo Costa. Posters, art prints, and more, printed on demand and shipped worldwide.";
+
 export const metadata: Metadata = {
-  title: "Baka Kaiju - Illustrations",
-  description: "Illustration prints by Ricardo Costa.",
+  metadataBase: new URL(siteUrl),
+  title: {
+    default: "Baka Kaiju - Illustrations",
+    template: "%s | Baka Kaiju",
+  },
+  description: siteDescription,
+  keywords: [
+    "Baka Kaiju",
+    "illustration prints",
+    "art prints",
+    "posters",
+    "Ricardo Costa illustration",
+  ],
+  authors: [{ name: "Ricardo Costa" }],
+  alternates: {
+    canonical: "/",
+  },
+  openGraph: {
+    title: "Baka Kaiju - Illustrations",
+    description: siteDescription,
+    url: siteUrl,
+    siteName: "Baka Kaiju",
+    locale: "en_US",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Baka Kaiju - Illustrations",
+    description: siteDescription,
+  },
   // Advisory opt-out some AI crawlers check, alongside the user-agent rules in app/robots.ts.
   other: {
     robots: "noai, noimageai",

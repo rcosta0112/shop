@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { Container, Section, Stack } from "cataplasma-ui-kit";
 import { CollectionGrid } from "@/components/CollectionGrid";
 import { collectionCopy } from "@/content/home";
@@ -6,6 +7,7 @@ import { collectionOrder, getCollectionProducts } from "@/content/products";
 // Preserved copy of the original grid-based homepage, kept reachable at this route after the
 // real homepage (app/page.tsx) was swapped to the collection-slider variant. See
 // docs/agent/decision-log.md for context.
+export const metadata: Metadata = { robots: { index: false, follow: false } };
 export default function OriginalHomeDraftPage() {
   return (
     <Section py="2xl" className="pt-0">

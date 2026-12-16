@@ -3,7 +3,10 @@ import NextLink from "next/link";
 import { Button, Container, Section, Stack } from "cataplasma-ui-kit";
 import { BackIcon } from "@/components/BackIcon";
 
-export const metadata: Metadata = { title: "Checkout cancelled — Print Shop" };
+export const metadata: Metadata = {
+  title: "Checkout cancelled",
+  robots: { index: false, follow: false },
+};
 
 // Dark-canvas treatment matching `TextPage`/`/cart` — see cart/page.tsx's comment.
 export default function CheckoutCancelPage() {

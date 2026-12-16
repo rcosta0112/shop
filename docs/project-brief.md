@@ -16,6 +16,7 @@ Determine financial viability of an online shop selling illustrations as:
 - **Branding:** Should the shop sell under the existing studio brand "Studio Cataplasma," or a separate name?
   Lean so far: probably separate (**not sourced** — owner's initial instinct, to be tested against research, not treated as a conclusion).
   → Tracked in its own doc once we get to it: `docs/branding.md`.
+  → Domain: **bakakaiju.com** — decided, used as `metadataBase`/canonical/sitemap/OG URL in `site/app/layout.tsx`.
 - **Company setup:** Which registration path (recibos verdes / ENI / Sociedade Unipessoal Lda) to use, optimizing for lowest cost/complexity.
   → Tracked in [Business — registration & taxes](business/business.md).
 - **Sales scope:** Which markets to sell into (Portugal only vs. EU-wide vs. UK/US), and in what order.

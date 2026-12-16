@@ -5,7 +5,10 @@ import { BackIcon } from "@/components/BackIcon";
 import { CartView } from "@/components/CartView";
 import { isStoreOpen } from "@/lib/store-status";
 
-export const metadata: Metadata = { title: "Cart — Print Shop" };
+export const metadata: Metadata = {
+  title: "Cart",
+  robots: { index: false, follow: false },
+};
 
 // Dark-canvas treatment matching `TextPage` (about, privacy, etc.): same back link, same
 // `text-heading-project text-inverse` title. Not `TextPage` itself — that component's two-column

@@ -4,6 +4,22 @@ Not for human reading — see `docs/` topic pages for current state. One entry p
 
 ---
 
+### 2026-12-16 — Domain decided: bakakaiju.com; SEO/share metadata added
+**Decision:** Owner confirmed the production domain as `bakakaiju.com` (logged in
+`docs/project-brief.md`'s branding bullet). Used it to wire up `metadataBase`, canonical URL,
+`openGraph`/`twitter` tags, `keywords`, a title template (`%s | Baka Kaiju`), a generated
+`app/opengraph-image.tsx`/`twitter-image.tsx` (brand mark + wordmark, 1200×630), and
+`app/sitemap.ts` (static pages + all product slugs) in `site/app/layout.tsx` and
+`site/app/robots.ts`. Also replaced leftover "— Print Shop" page titles (about/terms/privacy/
+legal-notice/shipping-returns/cart/checkout) with the new title-template form, gave product pages
+(`app/shop/[illustration]/page.tsx`) per-product descriptions and OG images from the product's own
+artwork, and added `robots: {index: false, follow: false}` to cart/checkout/draft-original-home
+(no SEO value, would otherwise duplicate/clutter search results).
+**Why:** None of this existed before — no `metadataBase`, no OG/Twitter tags, no sitemap, and
+several page titles still said "Print Shop" despite the site having shipped as "Baka Kaiju".
+**Status:** Done. Verified via dev server: head tags, `/sitemap.xml`, and the rendered
+opengraph-image PNG.
+
 ### 2026-12-15 — Prodigi webhook signature verification: not pursuing further
 **Decision:** Closed `checkout-completion-plan.md` item 6. Re-checked for a Prodigi support reply
 (asked 2026-12-08, still none) and fresh public sources — found nothing new: Prodigi's own docs

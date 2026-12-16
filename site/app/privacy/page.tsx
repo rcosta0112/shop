@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { TextPage } from "@/components/TextPage";
 import { EmailLink } from "@/components/EmailLink";
 
-export const metadata: Metadata = { title: "Privacy policy — Print Shop" };
+export const metadata: Metadata = { title: "Privacy policy" };
 
 // Boilerplate covering the GDPR Art. 13 disclosure set, drafted from docs/legal/gdpr-and-privacy.md
 // and docs/tech/stack.md (confirmed recipients: Prodigi as fulfillment processor — see its DPA at

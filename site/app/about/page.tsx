@@ -1,7 +1,10 @@
 import type { Metadata } from "next";
 import { TextPage } from "@/components/TextPage";
 
-export const metadata: Metadata = { title: "About — Print Shop" };
+export const metadata: Metadata = {
+  title: "About",
+  description: "About the artist.",
+};
 
 // Body copy is real (owner-written). `meta` entries are still Lorem ipsum placeholders — see
 // docs/website/website.md sitemap.

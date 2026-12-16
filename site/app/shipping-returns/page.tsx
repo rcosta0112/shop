@@ -3,7 +3,7 @@ import { TextPage } from "@/components/TextPage";
 import { EmailLink } from "@/components/EmailLink";
 import { ProdigiLink } from "@/components/ProdigiLink";
 
-export const metadata: Metadata = { title: "Shipping & returns — Print Shop" };
+export const metadata: Metadata = { title: "Shipping & returns" };
 
 // Boilerplate drafted from docs/legal/consumer-protection.md §§5-7 (14-day withdrawal mechanics)
 // and Prodigi's own FAQs (prodigi.com/faq/shipping, prodigi.com/faq/returns-and-cancellations):

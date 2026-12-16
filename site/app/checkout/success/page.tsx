@@ -3,7 +3,10 @@ import NextLink from "next/link";
 import { Button, Container, Section, Stack } from "cataplasma-ui-kit";
 import { BackIcon } from "@/components/BackIcon";
 
-export const metadata: Metadata = { title: "Order confirmed — Print Shop" };
+export const metadata: Metadata = {
+  title: "Order confirmed",
+  robots: { index: false, follow: false },
+};
 
 // Dark-canvas treatment matching `TextPage`/`/cart` — see cart/page.tsx's comment. `.btn-solid`
 // (not `.btn-solid-light`, which is for the white page body) matches the dark-canvas convention

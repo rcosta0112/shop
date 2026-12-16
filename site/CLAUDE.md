@@ -23,3 +23,19 @@ For any spacing/size value (padding, gap, width, etc.), check the theme's scale
 they've checked against the scale themselves. If nothing on the scale is close, or snapping to the
 scale would meaningfully change the result, flag the gap and ask rather than silently picking one
 or the other.
+
+# Never invent content — hard rule
+
+Do not add any content to the site without direct instruction from the owner. This covers every
+content type: copy/descriptions/titles, images, sound — anything user-facing or crawlable (meta
+descriptions, OG/Twitter text, alt text, keyword lists, on-image text, placeholder-looking fields
+included). A task that clearly implies some text is needed ("add SEO meta tags") does not license
+writing new description copy to fill the gap.
+
+When a task needs content that doesn't already exist verbatim in the project (docs, existing copy,
+product data, the owner's own words), stop and either:
+1. Flag the gap and ask the owner for the real content, or
+2. Use an obvious placeholder (e.g. `"TODO: description"`) and flag it clearly as a placeholder
+   that needs the owner's real content before ship.
+
+Never silently write finished-sounding copy, pick images, or generate audio to fill the gap.

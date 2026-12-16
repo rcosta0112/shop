@@ -3,7 +3,7 @@ import { TextPage } from "@/components/TextPage";
 import { RevealAddress } from "@/components/RevealAddress";
 import { EmailLink } from "@/components/EmailLink";
 
-export const metadata: Metadata = { title: "Legal notice — Print Shop" };
+export const metadata: Metadata = { title: "Legal notice" };
 
 // Address is disclosed via RevealAddress (fetched client-side on click, see
 // app/api/address/route.ts) rather than printed in the server-rendered HTML, to keep it out of

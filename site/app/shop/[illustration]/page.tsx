@@ -17,7 +17,13 @@ type ProductPageProps = {
 export async function generateMetadata({ params }: ProductPageProps) {
   const { illustration } = await params;
   const product = getProduct(illustration);
-  return { title: product ? `${product.title} — Print Shop` : "Print Shop" };
+  if (!product) return { title: "Not found" };
+  return {
+    title: product.title,
+    description: product.blurb,
+    openGraph: { images: [product.image.src] },
+    twitter: { card: "summary_large_image", images: [product.image.src] },
+  };
 }
 
 export default async function ProductPage({ params }: ProductPageProps) {
