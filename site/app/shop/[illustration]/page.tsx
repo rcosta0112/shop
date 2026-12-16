@@ -1,7 +1,8 @@
 import NextLink from "next/link";
 import { notFound } from "next/navigation";
-import { Icon, Section } from "cataplasma-ui-kit";
+import { Section } from "cataplasma-ui-kit";
 import { getProduct, products } from "@/content/products";
+import { BackIcon } from "@/components/BackIcon";
 import { ProductDetail } from "@/components/ProductDetail";
 import { isStoreOpen } from "@/lib/store-status";
 
@@ -25,13 +26,13 @@ export default async function ProductPage({ params }: ProductPageProps) {
   if (!product) notFound();
 
   return (
-    <Section key={product.slug} py="3xl" className="-mt-2xl pt-lg">
+    <Section key={product.slug} py="3xl" className="pt-0 md:-mt-2xl md:pt-lg">
       <NextLink
         href="/shop"
-        className="mb-lg inline-flex items-center gap-xs text-body text-link-inverse"
+        className="mb-lg inline-flex items-center"
+        aria-label="Back"
       >
-        <Icon name="caret-left" size={12} />
-        Back
+        <BackIcon className="h-[22px] w-[14px]" />
       </NextLink>
       <ProductDetail product={product} storeOpen={isStoreOpen()} />
     </Section>

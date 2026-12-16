@@ -1,31 +1,9 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useSwappedDots } from "@/lib/useSwappedDots";
 
 const WHITE = "#FFFFFF";
 const TEAL = "#89C9D0";
-
-function nextDelay() {
-  return 60_000 + Math.random() * 60_000;
-}
-
-function useSwappedDots() {
-  const [swapped, setSwapped] = useState(false);
-
-  useEffect(() => {
-    let timeout: ReturnType<typeof setTimeout>;
-    const schedule = () => {
-      timeout = setTimeout(() => {
-        setSwapped((current) => !current);
-        schedule();
-      }, nextDelay());
-    };
-    schedule();
-    return () => clearTimeout(timeout);
-  }, []);
-
-  return swapped;
-}
 
 /**
  * Figma: Bio > Avatar > "Baka Kaiju Logo" (Store file, node 36:959) — white pixel wordmark, used

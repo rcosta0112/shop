@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Pixelify_Sans, IBM_Plex_Mono } from "next/font/google";
 import { SiteNav } from "@/components/SiteNav";
 import { SiteMobileNav } from "@/components/SiteMobileNav";
-import { SiteFooter } from "@/components/SiteFooter";
+import { SiteFooterSlot } from "@/components/SiteFooterSlot";
 import { CartButton } from "@/components/CartButton";
 import { CookieConsentBanner } from "@/components/CookieConsentBanner";
 import { MainSurface } from "@/components/MainSurface";
@@ -58,7 +58,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <CartButton />
         <div className="page-cap lg:flex lg:min-h-screen lg:flex-col lg:pl-105">
           <MainSurface>{children}</MainSurface>
-          <SiteFooter />
+          <SiteFooterSlot />
         </div>
         <CookieConsentBanner />
       </body>

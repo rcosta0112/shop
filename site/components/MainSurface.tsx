@@ -36,11 +36,18 @@ import { isDarkCanvasRoute } from "@/lib/pageSurface";
 export function MainSurface({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const isDarkCanvas = isDarkCanvasRoute(pathname);
+  // Home's content (CollectionSliderHome) is a `position: fixed; inset: 0` overlay that already
+  // fills the viewport on its own — it contributes no flow height here, so `min-h-screen` would
+  // only add dead space below `lg` (on top of the sticky mobile-nav header's own height, pushing
+  // the document past the viewport — a second, non-interactive scrollbar hidden under the
+  // overlay; see SiteFooterSlot's comment for the matching footer-duplication issue).
+  const isHome = pathname === "/";
 
   return (
     <main
       className={cx(
-        "flex min-h-screen flex-col p-lg md:p-2xl lg:min-h-0 lg:w-full lg:flex-1",
+        "flex flex-col p-lg md:p-2xl lg:min-h-0 lg:w-full lg:flex-1",
+        isHome ? "min-h-0 p-0 md:p-0" : "min-h-screen",
         isDarkCanvas ? "bg-canvas" : "bg-surface lg:mx-auto lg:max-w-240",
       )}
     >

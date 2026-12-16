@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Image, { type StaticImageData } from "next/image";
+import { CloseIcon } from "@/components/CloseIcon";
 
 type DragState = { startX: number; startY: number; originX: number; originY: number };
 
@@ -86,13 +87,9 @@ export function ImageZoomModal({
         type="button"
         onClick={onClose}
         aria-label="Close full-size view"
-        className="absolute top-lg right-lg z-10 text-link-inverse"
+        className="absolute top-lg right-lg z-10 flex size-10 cursor-pointer items-center justify-center"
       >
-        {/* Open-path X (not the kit's filled `close` icon) so stroke weight is a real knob. Sized
-            36px — 1.5x the 24px (`text-heading-name`) the previous `&times;` glyph rendered at. */}
-        <svg width={36} height={36} viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
-          <path d="M5 5l14 14M19 5L5 19" stroke="currentColor" strokeWidth={1} strokeLinecap="round" />
-        </svg>
+        <CloseIcon />
       </button>
       <div
         className="relative h-full w-full touch-none overflow-hidden select-none"

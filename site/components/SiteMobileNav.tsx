@@ -2,6 +2,7 @@
 
 import { useRef, useState } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { NavGroup, NavLink, showModalWithoutRing, cx } from "cataplasma-ui-kit";
 import { BakaKaijuLogo } from "@/components/BakaKaijuLogo";
 import { BakaKaijuLogoHorizontal } from "@/components/BakaKaijuLogoHorizontal";
@@ -34,6 +35,7 @@ const SLIDE_MS = 300;
  * `layout.tsx`), which replaces the old always-present link.
  */
 export function SiteMobileNav() {
+  const pathname = usePathname();
   const dialogRef = useRef<HTMLDialogElement>(null);
   const [shown, setShown] = useState(false);
 
@@ -49,6 +51,14 @@ export function SiteMobileNav() {
     const delay = immediate || reducedMotion() ? 0 : SLIDE_MS;
     window.setTimeout(() => dialogRef.current?.close(), delay);
   };
+
+  // Home (CollectionSliderHome) is a `position: fixed; inset: 0` overlay that renders its own
+  // mobile top bar + drawer (CollectionSliderNav) — without this guard this header still mounted
+  // underneath it, invisible but focusable: tabbing from the top of the page reached this burger
+  // button before the overlay's own, and activating it opened *this* dialog, which rendered on
+  // top of (not behind) the overlay, showing the old nav drawer instead of the real one. See
+  // SiteFooterSlot's doc comment for the matching footer-duplication issue.
+  if (pathname === "/") return null;
 
   return (
     <>

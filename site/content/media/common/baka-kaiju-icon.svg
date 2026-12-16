@@ -1,0 +1,15 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="320" height="320" viewBox="0 0 320 320" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Icon">
+<rect width="320" height="320" fill="#181B20"/>
+<g id="Vector">
+<path d="M130 119.999H90.0002V140H130V159.999H90.0002V199.999H130V219.999H50V100H130V119.999Z" fill="white"/>
+<path d="M150 199.999H130V159.999H150V199.999Z" fill="white"/>
+<path d="M150 140H130V119.999H150V140Z" fill="white"/>
+<path d="M210 160H230V180.001H210V220H170V100H210V160Z" fill="#89C9D0"/>
+<path d="M270 220H250V200H270V220Z" fill="#89C9D0"/>
+<path d="M250 200H230V180.001H250V200Z" fill="#89C9D0"/>
+<path d="M250 160H230V140H250V160Z" fill="#89C9D0"/>
+<path d="M270 140H250V120H270V140Z" fill="#89C9D0"/>
+</g>
+</g>
+</svg>

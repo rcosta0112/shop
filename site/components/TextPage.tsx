@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import NextLink from "next/link";
-import { Icon } from "cataplasma-ui-kit";
+import { BackIcon } from "@/components/BackIcon";
 
 type MetaEntry = {
   label?: ReactNode;
@@ -38,10 +38,14 @@ type TextPageProps = {
  * (unrelated) breakpoint. 768px is a judgment call (no container-width tokens exist to pick from)
  * chosen so the body column doesn't flip into a cramped row before it has reasonable room.
  *
- * Back link: identical markup/style to `/shop/[illustration]`'s own (same `Icon`/classes/`-mt-2xl
- * pt-lg` offset — that combo is what lines its text up with the floating `CartButton`, which is
- * `lg:top-[11px]` on desktop (below `lg` it drops under `SiteMobileNav`'s sticky header instead,
- * so the two don't overlap)), minus its `mb-lg` — this wrapper's own `gap-[13px]`
+ * Back link: identical markup/style to `/shop/[illustration]`'s own (same `BackIcon`/classes/
+ * `md:-mt-2xl md:pt-lg` offset — that combo is what lines it up with the floating `CartButton` at
+ * `lg:top-[11px]` on desktop. Below `lg`, `CartButton` instead sits at a fixed `top-[calc(4rem+11px)]`
+ * (just under `SiteMobileNav`'s sticky header) regardless of `md`, but `<main>`'s own top padding
+ * jumps from `p-lg` to `md:p-2xl` at that same breakpoint — so the `-mt-2xl`/`pt-lg` pair, sized to
+ * cancel that jump back out, must itself only kick in from `md` up: applied unconditionally it
+ * overcorrects below `md`, landing the link noticeably above `CartButton` instead of level with
+ * it), minus its `mb-lg` — this wrapper's own `gap-[13px]`
  * already spaces it from the title, so keeping both would double up. Also adds `self-start`:
  * unlike `/shop/[illustration]`'s plain block `<Section>`, this wrapper is a column flex
  * container, whose default `align-items: stretch` would otherwise stretch the link's box to the
@@ -58,13 +62,13 @@ type TextPageProps = {
  */
 export function TextPage({ title, meta, children }: TextPageProps) {
   return (
-    <div className="-mt-2xl flex flex-col gap-[13px] pt-lg pb-4xl">
+    <div className="flex flex-col gap-[13px] pb-4xl md:-mt-2xl md:pt-lg">
       <NextLink
         href="/"
-        className="inline-flex items-center gap-xs self-start text-body text-link-inverse"
+        className="inline-flex items-center self-start"
+        aria-label="Back"
       >
-        <Icon name="caret-left" size={12} />
-        Back
+        <BackIcon className="h-[22px] w-[14px]" />
       </NextLink>
       <div className="@container">
         <div className="flex flex-col gap-[13px]">

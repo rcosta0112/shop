@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import NextLink from "next/link";
-import { Button, Container, Icon, Section, Stack } from "cataplasma-ui-kit";
+import { Button, Container, Section, Stack } from "cataplasma-ui-kit";
+import { BackIcon } from "@/components/BackIcon";
 
 export const metadata: Metadata = { title: "Checkout cancelled — Print Shop" };
 
@@ -10,10 +11,10 @@ export default function CheckoutCancelPage() {
     <Section py="2xl" className="flex flex-1 flex-col pt-0">
       <NextLink
         href="/"
-        className="mb-lg inline-flex items-center gap-xs self-start text-body text-link-inverse"
+        className="mb-lg inline-flex items-center self-start"
+        aria-label="Back"
       >
-        <Icon name="caret-left" size={12} />
-        Back
+        <BackIcon className="h-[22px] w-[14px]" />
       </NextLink>
       {/* `pt-4xl` offsets the centering for `SiteFooter`'s own `pt-4xl` — see cart/page.tsx's
           comment. */}

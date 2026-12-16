@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import NextLink from "next/link";
-import { Container, Icon, Section } from "cataplasma-ui-kit";
+import { Container, Section } from "cataplasma-ui-kit";
+import { BackIcon } from "@/components/BackIcon";
 import { CartView } from "@/components/CartView";
 import { isStoreOpen } from "@/lib/store-status";
 
@@ -16,10 +17,10 @@ export default function CartPage() {
     <Section py="2xl" className="flex flex-1 flex-col pt-0">
       <NextLink
         href="/"
-        className="mb-lg inline-flex items-center gap-xs self-start text-body text-link-inverse"
+        className="mb-lg inline-flex items-center self-start"
+        aria-label="Back"
       >
-        <Icon name="caret-left" size={12} />
-        Back
+        <BackIcon className="h-[22px] w-[14px]" />
       </NextLink>
       {/* This box's own bottom edge sits at the top of `SiteFooter`, which still has its own
           `pt-4xl` (120px) before any visible content — so centering plainly within this box looks
