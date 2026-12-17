@@ -444,6 +444,20 @@
   text-decoration: underline;
 }
 
+/* Right column of the footer — dots on top (aligned with .csd-section-title), share links on the
+   bottom (aligned with .csd-buy/"Buy print"), both right-aligned against .csd-footer's own right
+   edge. `align-self: stretch` (overriding .csd-footer's own flex-start) gives this column the
+   same height as `.csd-footer-info` so `justify-content: space-between` can push the share row
+   all the way down to line up with the last line over there, instead of sitting right under the
+   dots. */
+.csd-footer-right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: space-between;
+  align-self: stretch;
+}
+
 .csd-dots {
   display: flex;
   gap: var(--spacing-xs);

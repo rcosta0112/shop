@@ -7,9 +7,12 @@ import { Button, Stack } from "cataplasma-ui-kit";
 import { VariantPicker } from "@/components/VariantPicker";
 import { QuantityStepper } from "@/components/QuantityStepper";
 import { ImageZoomModal } from "@/components/ImageZoomModal";
+import { ShareLinks } from "@/components/ShareLinks";
 import { ProdigiLink } from "@/components/ProdigiLink";
 import { addToCart } from "@/lib/cart";
 import { getActiveVariants, type Product } from "@/content/products";
+
+const siteUrl = "https://bakakaiju.com";
 
 export function ProductDetail({ product, storeOpen }: { product: Product; storeOpen: boolean }) {
   const variants = getActiveVariants(product);
@@ -172,6 +175,12 @@ export function ProductDetail({ product, storeOpen }: { product: Product; storeO
           </p>
           <p className="text-caption text-inverse">Free shipping within the EU and Portugal.</p>
         </Stack>
+
+        <ShareLinks
+          url={`${siteUrl}/shop/${product.slug}`}
+          title={product.title}
+          image={`${siteUrl}${product.image.src}`}
+        />
       </div>
       {zoomOpen && (
         <ImageZoomModal image={previewImage} alt={product.title} onClose={() => setZoomOpen(false)} />

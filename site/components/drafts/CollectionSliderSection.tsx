@@ -15,6 +15,9 @@ import Link from "next/link";
 import useEmblaCarousel from "embla-carousel-react";
 import type { Product } from "@/content/products";
 import { CollectionSliderBuyBar } from "./CollectionSliderBuyBar";
+import { ShareLinks } from "@/components/ShareLinks";
+
+const siteUrl = "https://bakakaiju.com";
 
 /**
  * One collection's full-height slider section — scrolled to via the sidebar's `#slug` anchors,
@@ -303,20 +306,30 @@ export function CollectionSliderSection({
             </>
           )}
         </div>
-        <div className="csd-dots">
-          {products.map((product, i) => (
-            <button
-              key={product.slug}
-              type="button"
-              className="csd-dot"
-              aria-current={i === selectedIndex}
-              aria-label={`Go to ${product.title}`}
-              onClick={() => {
-                stopAutoplay();
-                emblaApi?.scrollTo(i);
-              }}
+        <div className="csd-footer-right">
+          <div className="csd-dots">
+            {products.map((product, i) => (
+              <button
+                key={product.slug}
+                type="button"
+                className="csd-dot"
+                aria-current={i === selectedIndex}
+                aria-label={`Go to ${product.title}`}
+                onClick={() => {
+                  stopAutoplay();
+                  emblaApi?.scrollTo(i);
+                }}
+              />
+            ))}
+          </div>
+          {activeProduct && (
+            <ShareLinks
+              key={activeProduct.slug}
+              url={`${siteUrl}/shop/${activeProduct.slug}`}
+              title={activeProduct.title}
+              image={`${siteUrl}${activeProduct.image.src}`}
             />
-          ))}
+          )}
         </div>
       </div>
       {hoveredSlug && (

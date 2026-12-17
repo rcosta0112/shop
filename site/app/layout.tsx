@@ -29,7 +29,7 @@ const ibmPlexMono = IBM_Plex_Mono({
 
 const siteUrl = "https://bakakaiju.com";
 const siteDescription =
-  "Baka Kaiju: illustration prints by Ricardo Costa. Posters, art prints, and more, printed on demand and shipped worldwide.";
+  "Illustrations by Ricardo Costa.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
