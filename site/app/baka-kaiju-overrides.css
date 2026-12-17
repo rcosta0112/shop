@@ -94,6 +94,20 @@
   --color-border-accent: var(--teal-light);
 }
 
+/* Disabled `.btn-solid` (e.g. "Add to cart" while the store isn't open yet): Button.tsx swaps to
+   `border-disabled text-disabled` on disable, which ignores the `--color-border-accent`/
+   `--color-text-link` this class already redefines above — so a disabled solid button lost its
+   teal fill's border/text color entirely and fell back to gray. Restore the same enabled colors
+   and dim with opacity instead, so disabled looks identical to enabled but faded (per owner's
+   call, 20% instead of the kit's default disabled opacity-50). Attribute selector outweighs the
+   single-class `border-disabled`/`text-disabled`/`opacity-50` utilities on specificity alone, no
+   `!important` needed. */
+.btn-solid[aria-disabled="true"] {
+  border-color: var(--color-border-accent);
+  color: var(--color-text-link);
+  opacity: 0.2;
+}
+
 /* Hover feedback for every solid/filled button (CartButton's `bg-accent`, `IconButton`'s filled
    variant, and `.btn-solid` above): a flat 5%-opacity white wash layered over whatever's already
    there, instead of a second named hover color per fill. Layering as `background-image` (not
