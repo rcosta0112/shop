@@ -7,6 +7,7 @@ import { Button, Stack } from "cataplasma-ui-kit";
 import { VariantPicker } from "@/components/VariantPicker";
 import { QuantityStepper } from "@/components/QuantityStepper";
 import { ImageZoomModal } from "@/components/ImageZoomModal";
+import { ProdigiLink } from "@/components/ProdigiLink";
 import { addToCart } from "@/lib/cart";
 import { getActiveVariants, type Product } from "@/content/products";
 
@@ -158,16 +159,16 @@ export function ProductDetail({ product, storeOpen }: { product: Product; storeO
 
         <Stack gap="xs">
           <p className="text-caption text-inverse">
-            Printed by Prodigi on Enhanced Matte Art paper (EMA) 200g — an archival-quality fine
-            art stock, color-matched to what you see here rather than a generic poster print.{" "}
+            Printed by <ProdigiLink /> on{" "}
             <a
               href="https://www.prodigi.com/products/prints-and-posters/art-prints/enhanced-matte-art/"
               target="_blank"
               rel="noopener noreferrer"
               className="text-link-inverse underline-offset-2 hover:underline"
             >
-              More info
-            </a>
+              Enhanced Matte Art paper (EMA) 200g
+            </a>{" "}
+            — an archival-quality fine art stock.
           </p>
           <p className="text-caption text-inverse">Free shipping within the EU and Portugal.</p>
         </Stack>
